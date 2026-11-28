@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FC MOBILE TOPUP BD | অফিশিয়াল এফসি পয়েন্টস ও স্টার পাস স্টোর</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Hind Siliguri, Rajdhani & Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Configure Tailwind theme palette and typography for luxury obsidian + gold + pitch-green + cyan UI
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'sans-serif'],
+                        gaming: ['Rajdhani', 'sans-serif'],
+                        cyber: ['Orbitron', 'Rajdhani', 'sans-serif']
+                    },
+                    colors: {
+                        fcDark: '#03050A',
+                        fcCard: '#090F1D',
+                        fcCardHover: '#0F182E',
+                        fcGreen: '#00FF87',
+                        fcCyan: '#00E5FF',
+                        fcGold: '#FACC15'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base page styling and luxury cyber-grid obsidian background */
+        body {
+            background-color: #03050A;
+            color: #F8FAFC;
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .luxury-bg {
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.14), transparent 38%),
+                radial-gradient(circle at 88% 16%, rgba(0, 255, 135, 0.12), transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(0, 229, 255, 0.08), transparent 48%),
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(3, 5, 10, 0.92) 0%, rgba(6, 10, 20, 0.99) 100%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+        }
+
+        .luxury-panel {
+            background: linear-gradient(145deg, rgba(13, 21, 39, 0.92), rgba(6, 10, 19, 0.96));
+            border: 1px solid rgba(250, 204, 21, 0.28);
+            box-shadow:
+                0 20px 45px -18px rgba(0, 0, 0, 0.95),
+                0 0 28px -12px rgba(250, 204, 21, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .pkg-card-lux {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(14, 23, 42, 0.95), rgba(6, 10, 18, 0.98));
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        /* Light sweep across package cards on hover */
+        .pkg-card-lux::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+
+        .pkg-card-lux:hover::before {
+            left: 150%;
+        }
+
+        .pkg-card-lux:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.9), 0 0 22px -6px rgba(0, 255, 135, 0.22);
+        }
+
+        .gold-text {
+            background: linear-gradient(120deg, #FEF9C3 0%, #FACC15 48%, #EA580C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-bar {
+            background: rgba(5, 8, 16, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .wheel-pointer {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 26px solid #FACC15;
+            filter: drop-shadow(0 4px 12px rgba(250, 204, 21, 0.55));
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-fcDark luxury-bg min-h-screen flex flex-col selection:bg-fcGold selection:text-fcDark">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 glass-bar border-b border-amber-400/20">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fcGold via-amber-400 to-amber-600 text-fcDark flex items-center justify-center shadow-lg shadow-fcGold/30 shrink-0">
+                    <i data-lucide="trophy" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-cyber font-extrabold text-base sm:text-xl tracking-wider leading-none text-white">
+                        FC MOBILE <span class="gold-text">TOPUP BD</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-400 mt-0.5">অফিশিয়াল এফসি পয়েন্টস ও স্টার পাস স্টোর</p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Active Discount Badge + User Login/Signup -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+                <div onclick="switchTab('spin')" title="স্পিন করে ডিসকাউন্ট বাড়ান" class="cursor-pointer bg-slate-900/90 hover:bg-slate-800 border border-fcGold/45 px-2.5 sm:px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all shadow-sm shadow-fcGold/10">
+                    <i data-lucide="badge-percent" class="w-4 h-4 text-fcGold"></i>
+                    <span class="text-[11px] text-slate-300 hidden md:inline">ডিসকাউন্ট:</span>
+                    <span id="nav-discount-balance" class="font-cyber font-bold text-xs sm:text-sm text-fcGold">৳0</span>
+                </div>
+
+                <div id="nav-auth-area" class="flex items-center gap-1.5">
+                    <button type="button" id="nav-signup-btn" onclick="openAuthModal('signup')" class="bg-slate-900 hover:bg-slate-800 text-fcGreen border border-fcGreen/45 font-bold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 transition-all cursor-pointer">
+                        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                        <span>সাইন আপ</span>
+                    </button>
+                    <button type="button" id="nav-login-btn" onclick="openAuthModal('login')" class="bg-gradient-to-r from-fcGreen to-emerald-400 hover:from-emerald-300 hover:to-green-300 text-fcDark font-extrabold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-md shadow-fcGreen/25 transition-all cursor-pointer">
+                        <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                        <span>লগইন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category & Lucky Spin Navigation Strip -->
+        <div class="border-t border-slate-800/80 bg-slate-950/80">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button type="button" data-nav="ALL" onclick="selectTopCategory('ALL')" class="top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-fcGreen text-fcDark transition-all cursor-pointer">
+                    সব প্যাকেজ
+                </button>
+                <button type="button" data-nav="FC Points" onclick="selectTopCategory('FC Points')" class="top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all cursor-pointer">
+                    FC Points
+                </button>
+                <button type="button" data-nav="Silver FC Points" onclick="selectTopCategory('Silver FC Points')" class="top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all cursor-pointer">
+                    Silver FC Points
+                </button>
+                <button type="button" data-nav="Star Pass" onclick="selectTopCategory('Star Pass')" class="top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all cursor-pointer">
+                    Star Pass
+                </button>
+                <button type="button" data-nav="Gems & Packs" onclick="selectTopCategory('Gems & Packs')" class="top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all cursor-pointer">
+                    Gems & Packs
+                </button>
+                <button type="button" id="top-nav-spin-btn" onclick="switchTab('spin')" class="top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-fcGold/15 hover:bg-fcGold/25 text-fcGold border border-fcGold/45 flex items-center gap-1.5 transition-all cursor-pointer">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>লাকি স্পিন</span>
+                    <span id="spin-badge-count" class="bg-fcGold text-fcDark font-cyber font-extrabold text-[10px] px-1.5 py-0.2 rounded-full">1</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 pt-5 pb-24 space-y-6">
+
+        <!-- Hero & Payment Numbers Banner -->
+        <section class="relative rounded-3xl overflow-hidden luxury-panel p-5 sm:p-7">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fcGreen/10 border border-fcGreen/35 text-fcGreen text-xs font-bold mb-3">
+                        <span class="w-2 h-2 rounded-full bg-fcGreen animate-pulse"></span>
+                        ১০০% অফিশিয়াল রেট • 40+40 বোনাস টপ-আপ ও সিলভার পয়েন্টস
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
+                        EA SPORTS <span class="gold-text font-cyber">FC MOBILE</span> অফিশিয়াল টপ-আপ স্টোর
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
+                        অফিশিয়াল স্টোর ও Codashop-স্টাইল রিটেইল রেটে <strong class="text-fcGold">40+40 FC Points Bonus Top-Up (৳৭৫)</strong>, <strong class="text-fcCyan">40 Silver FC Points (৳৬০)</strong> থেকে <strong class="text-fcCyan">9,999 Silver FC Points (৳১২,৭০০)</strong>, <strong class="text-fcGold">Star Pass</strong> এবং <strong class="text-fcGreen">Gems & Packs</strong> নিন। প্রতিদিন ১ বার ফ্রি স্পিনে ৳১ বা ৳২ জিতে সরাসরি ডিসকাউন্টে রূপান্তর করুন।
+                    </p>
+                </div>
+
+                <!-- Official Nagad & Upay Personal Numbers -->
+                <div class="bg-slate-950/90 border border-amber-400/20 rounded-2xl p-4 space-y-2.5 shrink-0">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">অফিশিয়াল পেমেন্ট নম্বর (Send Money)</p>
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2">
+                        <div class="flex items-center justify-between gap-3 bg-[#E2136E]/10 border border-[#E2136E]/35 px-3 py-2 rounded-xl">
+                            <div>
+                                <span class="text-xs font-bold text-pink-200 block">নগদ (Nagad)</span>
+                                <span id="banner-nagad" class="font-cyber font-bold text-xs sm:text-sm text-white">01968409111</span>
+                            </div>
+                            <button type="button" onclick="copyTextValue(appConfig.nagad, 'নগদ নম্বর কপি হয়েছে!')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-pink-300 border border-pink-500/30 px-2.5 py-1 rounded-lg font-semibold cursor-pointer">
+                                কপি
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-[#FFD100]/10 border border-[#FFD100]/35 px-3 py-2 rounded-xl">
+                            <div>
+                                <span class="text-xs font-bold text-yellow-200 block">উপায় (Upay)</span>
+                                <span id="banner-upay" class="font-cyber font-bold text-xs sm:text-sm text-white">01347865550</span>
+                            </div>
+                            <button type="button" onclick="copyTextValue(appConfig.upay, 'উপায় নম্বর কপি হয়েছে!')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-yellow-300 border border-yellow-500/30 px-2.5 py-1 rounded-lg font-semibold cursor-pointer">
+                                কপি
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Step Bengali Top-Up Guide -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div onclick="switchTab('spin')" class="cursor-pointer luxury-panel hover:border-fcGold/60 rounded-2xl p-4 flex items-start gap-3 transition-all">
+                <span class="w-8 h-8 rounded-xl bg-fcGold text-fcDark font-cyber font-extrabold flex items-center justify-center text-sm shrink-0">১</span>
+                <div>
+                    <h3 class="text-sm font-bold text-white">ধাপ ১: প্রতিদিন ১ বার স্পিন করে ডিসকাউন্ট নিন</h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        লাকি স্পিনে ৳১ বা ৳২ জিতলে তা কোনো আলাদা ওয়ালেটে না গিয়ে সরাসরি আপনার <strong class="text-fcGold">অ্যাক্টিভ ডিসকাউন্টে</strong> যোগ হবে।
+                    </p>
+                </div>
+            </div>
+
+            <div onclick="openAuthModal(currentUser ? 'login' : 'signup')" class="cursor-pointer luxury-panel hover:border-fcCyan/60 rounded-2xl p-4 flex items-start gap-3 transition-all">
+                <span class="w-8 h-8 rounded-xl bg-fcCyan text-fcDark font-cyber font-extrabold flex items-center justify-center text-sm shrink-0">২</span>
+                <div>
+                    <h3 class="text-sm font-bold text-white">ধাপ ২: আগে সাইন আপ, তারপর লগইন করুন</h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        সব প্যাকেজ আগে থেকেই দেখা যায়, তবে কেনার আগে <strong class="text-fcCyan">সাইন আপ</strong> করে <strong class="text-fcGreen">লগইন</strong> করতে হবে।
+                    </p>
+                </div>
+            </div>
+
+            <div onclick="scrollToStoreStep()" class="cursor-pointer luxury-panel hover:border-fcGreen/60 rounded-2xl p-4 flex items-start gap-3 transition-all">
+                <span class="w-8 h-8 rounded-xl bg-fcGreen text-fcDark font-cyber font-extrabold flex items-center justify-center text-sm shrink-0">৩</span>
+                <div>
+                    <h3 class="text-sm font-bold text-white">ধাপ ৩: UID ও পেমেন্ট Txn ID দিয়ে অর্ডার দিন</h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        ডিসকাউন্ট মাইনাস হওয়া টাকা নগদ বা উপায়ে পাঠিয়ে সেন্ডার নম্বর ও Txn ID দিলে অর্ডার ট্র্যাকারে যুক্ত হবে।
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Order Status Tracker -->
+        <section id="live-order-tracker-section" class="luxury-panel rounded-2xl p-4 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold text-fcCyan mb-1">
+                        <i data-lucide="radar" class="w-4 h-4"></i>
+                        <span>লাইভ অর্ডার স্ট্যাটাস ট্র্যাকার</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white">অর্ডার ID দিয়ে স্ট্যাটাস চেক ও কপি করুন</h3>
+                </div>
+
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <input type="text" id="order-tracker-search" oninput="renderOrderTracker()" placeholder="Order ID খুঁজুন (উদাঃ FC102938)" class="w-full md:w-60 bg-slate-950 border border-slate-700 focus:border-fcCyan rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white font-cyber focus:outline-none" />
+                    <button type="button" onclick="document.getElementById('order-tracker-search').value=''; renderOrderTracker();" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                        রিসেট
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-4 text-center text-xs">
+                <div class="bg-slate-950/90 border border-fcGold/30 rounded-xl p-2.5">
+                    <span class="font-bold text-fcGold block">Pending</span>
+                    <span class="text-[11px] text-slate-400">অর্ডার গৃহীত</span>
+                </div>
+                <div class="bg-slate-950/90 border border-fcCyan/30 rounded-xl p-2.5">
+                    <span class="font-bold text-fcCyan block">Verifying</span>
+                    <span class="text-[11px] text-slate-400">পেমেন্ট ও UID যাচাই</span>
+                </div>
+                <div class="bg-slate-950/90 border border-fcGreen/30 rounded-xl p-2.5">
+                    <span class="font-bold text-fcGreen block">Delivered</span>
+                    <span class="text-[11px] text-slate-400">ডেলিভারি সম্পন্ন</span>
+                </div>
+            </div>
+
+            <div id="live-orders-tracker-list" class="space-y-3"></div>
+        </section>
+
+        <!-- VIEW 1: STORE VIEW -->
+        <div id="view-store" class="space-y-6">
+            <div id="uid-input-card" class="luxury-panel rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-fcGreen text-fcDark font-cyber font-extrabold flex items-center justify-center text-xs">UID</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white">প্লেয়ার UID / EA অ্যাকাউন্ট আইডি</h3>
+                    </div>
+                    <span id="auth-status-chip" class="text-xs px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold">
+                        কিনতে আগে সাইন আপ ও লগইন করুন
+                    </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <i data-lucide="gamepad-2" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="player-uid-input" placeholder="আপনার FC Mobile UID লিখুন (উদাঃ 8492019482)" class="w-full bg-slate-950 border border-slate-700 focus:border-fcGreen rounded-xl pl-11 pr-4 py-3 text-white placeholder-slate-500 text-sm focus:outline-none font-cyber tracking-wider" />
+                    </div>
+                    <button type="button" onclick="verifyPlayerUID()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-fcCyan font-bold px-5 py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-all shrink-0 cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>UID যাচাই করুন</span>
+                    </button>
+                </div>
+
+                <div id="uid-verified-banner" class="hidden mt-3 p-3 rounded-xl bg-fcGreen/10 border border-fcGreen/30 flex items-center justify-between text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 text-fcGreen">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>ভেরিফাইড UID: <strong id="verified-uid-text" class="font-cyber tracking-wider"></strong></span>
+                    </div>
+                    <span class="text-slate-400 text-xs">Global / Asia</span>
+                </div>
+            </div>
+
+            <div class="luxury-panel rounded-2xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 id="store-section-heading" class="text-lg sm:text-xl font-bold text-white">সব প্যাকেজ ও অফিশিয়াল প্রাইস</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">অফিশিয়াল স্টোর ও Codashop-স্টাইল রিটেইল প্রাইসিং — সব ক্যাটাগরি আপডেটেড</p>
+                    </div>
+                    <span class="text-xs bg-slate-900 text-fcGold px-3 py-1.5 rounded-full border border-fcGold/35 font-semibold">
+                        অ্যাক্টিভ ডিসকাউন্ট অটো-অ্যাপ্লাই হবে
+                    </span>
+                </div>
+
+                <div id="packages-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: DAILY LUCKY SPIN VIEW -->
+        <div id="view-spin" class="hidden">
+            <div class="luxury-panel rounded-2xl p-5 sm:p-8">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <button type="button" onclick="switchTab('store')" class="text-xs font-bold text-slate-300 hover:text-white bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>স্টোরে ফিরুন</span>
+                    </button>
+                    <span class="text-xs px-3 py-1 rounded-full bg-fcGold/15 border border-fcGold/35 text-fcGold font-bold">
+                        দিনে মাত্র ১ বার স্পিন
+                    </span>
+                </div>
+
+                <div class="text-center max-w-xl mx-auto mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                        লাকি স্পিন ঘুরান — <span class="text-fcGold">৳১ বা ৳২</span> ডিসকাউন্ট জিতুন!
+                    </h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1.5">
+                        প্রতিদিন ইউজার/ডিভাইস প্রতি মাত্র ১টি স্পিন অনুমোদিত। জেতা ৳১ বা ৳২ আলাদা ওয়ালেটে না গিয়ে সরাসরি আপনার <strong class="text-fcGreen">অ্যাক্টিভ ডিসকাউন্টে</strong> রূপান্তরিত হবে।
+                    </p>
+
+                    <div id="daily-spin-status-banner" class="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/70 border border-fcGreen/40 text-xs text-fcGreen font-bold">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                        <span id="daily-spin-status-text">আজকের ১টি ফ্রি স্পিন প্রস্তুত</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 flex flex-col items-center justify-center">
+                        <div class="wheel-pointer z-20 -mb-3"></div>
+                        <div class="relative p-2.5 rounded-full bg-gradient-to-b from-fcGold via-amber-600 to-slate-800 shadow-[0_0_38px_rgba(250,204,21,0.28)]">
+                            <div id="wheel-rotator" class="rounded-full overflow-hidden will-change-transform" style="transform: rotate(0deg);">
+                                <canvas id="spin-wheel-canvas" width="320" height="320" class="rounded-full bg-slate-950 block max-w-full h-auto"></canvas>
+                            </div>
+                            <button type="button" id="spin-now-btn" onclick="startSpin()" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-fcGreen to-emerald-600 text-fcDark font-extrabold text-xs leading-tight shadow-lg border-4 border-slate-950 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center text-center cursor-pointer z-10">
+                                স্পিন<br>করুন
+                            </button>
+                        </div>
+
+                        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                            <button type="button" id="spin-action-btn" onclick="startSpin()" class="bg-gradient-to-r from-fcGreen to-emerald-500 hover:from-emerald-400 hover:to-green-400 text-fcDark font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-fcGreen/20 flex items-center gap-2 transition-transform active:scale-95 cursor-pointer">
+                                <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                                <span>স্পিন ঘোরান</span>
+                            </button>
+                            <div class="bg-slate-900 border border-slate-800 px-4 py-2 rounded-xl text-xs sm:text-sm">
+                                <span class="text-slate-400">আজকের বাকি স্পিন:</span>
+                                <strong id="remaining-spins-text" class="text-fcGreen font-cyber text-base ml-1">1</strong>
+                            </div>
+                        </div>
+                        <p id="daily-spin-countdown-note" class="mt-2.5 text-xs text-slate-400 text-center">
+                            প্রতিদিন ১ বার স্পিন করতে পারবেন। পরবর্তী স্পিন সময়: হিসাব হচ্ছে...
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="spin-win-box" class="hidden bg-gradient-to-br from-fcGreen/20 to-emerald-950/40 border-2 border-fcGreen rounded-2xl p-5 text-center">
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-fcGreen/20 text-fcGreen text-xs font-bold mb-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                ডিসকাউন্টে রূপান্তরিত হয়েছে!
+                            </span>
+                            <div class="text-3xl font-cyber font-extrabold text-white mb-1">
+                                +৳<span id="won-amount-display">2</span> ডিসকাউন্ট
+                            </div>
+                            <p class="text-xs text-slate-300 mb-3">আপনার অ্যাক্টিভ ডিসকাউন্টে যুক্ত হয়েছে। চেকআউটে স্বয়ংক্রিয়ভাবে কমবে।</p>
+                            <button type="button" onclick="switchTab('store')" class="w-full bg-fcGreen hover:bg-emerald-400 text-fcDark font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm cursor-pointer">
+                                প্যাকেজ কিনতে স্টোরে যান
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-slate-400 text-xs sm:text-sm">বর্তমান অ্যাক্টিভ ডিসকাউন্ট</span>
+                                <i data-lucide="badge-percent" class="w-5 h-5 text-fcGold"></i>
+                            </div>
+                            <div class="text-3xl font-cyber font-extrabold text-fcGold mb-2">
+                                ৳<span id="spin-tab-discount">0</span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                স্পিন হিস্ট্রি অনুযায়ী পালাক্রমে <strong class="text-fcGold">৳২</strong> ও <strong class="text-fcGreen">৳১</strong> সরাসরি অ্যাক্টিভ ডিসকাউন্টে রূপান্তরিত হয়।
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">সাম্প্রতিক ডিসকাউন্ট স্পিন হিস্ট্রি</h4>
+                            <div id="spin-history-list" class="space-y-2 text-xs text-slate-400">
+                                <p class="text-slate-500 italic">এখনো কোনো স্পিন করা হয়নি।</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: ADMIN PANEL (Unlocked exclusively via the single bottom-left "•" 6-digit PIN trigger) -->
+        <div id="view-admin" class="hidden space-y-6">
+            <div class="bg-gradient-to-r from-amber-950/75 via-slate-900 to-slate-900 border border-fcGold/40 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-fcGold/20 border border-fcGold/40 flex items-center justify-center text-fcGold">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-white">এডমিন কন্ট্রোল প্যানেল</h2>
+                        <p class="text-xs text-slate-400">অর্ডার স্ট্যাটাস আপডেট, নগদ/উপায় নম্বর ও প্যাকেজের দাম নিয়ন্ত্রণ</p>
+                    </div>
+                </div>
+                <button type="button" onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>লক ও প্রস্থান</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="luxury-panel p-4 rounded-2xl">
+                    <p class="text-xs text-slate-400">মোট অর্ডার</p>
+                    <p id="admin-stat-total" class="text-2xl font-cyber font-bold text-white mt-1">0</p>
+                </div>
+                <div class="luxury-panel p-4 rounded-2xl">
+                    <p class="text-xs text-slate-400">পেন্ডিং অর্ডার</p>
+                    <p id="admin-stat-pending" class="text-2xl font-cyber font-bold text-fcGold mt-1">0</p>
+                </div>
+                <div class="luxury-panel p-4 rounded-2xl">
+                    <p class="text-xs text-slate-400">ডেলিভারড অর্ডার</p>
+                    <p id="admin-stat-delivered" class="text-2xl font-cyber font-bold text-fcGreen mt-1">0</p>
+                </div>
+                <div class="luxury-panel p-4 rounded-2xl">
+                    <p class="text-xs text-slate-400">মোট আয় (Delivered)</p>
+                    <p id="admin-stat-revenue" class="text-2xl font-cyber font-bold text-fcCyan mt-1">৳0</p>
+                </div>
+            </div>
+
+            <div class="luxury-panel rounded-2xl p-5">
+                <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                    <i data-lucide="settings" class="w-4 h-4 text-fcGreen"></i>
+                    <span>নগদ / উপায় নম্বর ও ৬-ডিজিট এডমিন পিন</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">নগদ নম্বর</label>
+                        <input type="text" id="admin-nagad-input" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-cyber" />
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">উপায় নম্বর</label>
+                        <input type="text" id="admin-upay-input" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-cyber" />
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">নতুন ৬-ডিজিট পিন</label>
+                        <input type="password" id="admin-pin-input" maxlength="6" placeholder="৬ সংখ্যা" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-cyber tracking-widest" />
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button type="button" onclick="saveAdminSettings()" class="bg-fcGreen hover:bg-emerald-400 text-fcDark font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl cursor-pointer">
+                        সেটিংস সেভ করুন
+                    </button>
+                </div>
+            </div>
+
+            <div class="luxury-panel rounded-2xl p-5">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="tags" class="w-4 h-4 text-fcGold"></i>
+                        <span>প্যাকেজের দাম পরিবর্তন করুন (BDT)</span>
+                    </h3>
+                    <button type="button" onclick="savePackagePrices()" class="bg-fcGold hover:bg-yellow-400 text-fcDark font-bold text-xs px-4 py-2 rounded-xl cursor-pointer">
+                        দাম আপডেট করুন
+                    </button>
+                </div>
+                <div id="admin-packages-editor" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <div class="luxury-panel rounded-2xl p-5">
+                <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                    <i data-lucide="clipboard-list" class="w-4 h-4 text-fcCyan"></i>
+                    <span>কাস্টমার অর্ডার ম্যানেজমেন্ট (Pending → Verifying → Delivered)</span>
+                </h3>
+                <div id="admin-orders-container" class="space-y-3"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Clean Footer without Admin Button -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 py-5 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <p>© ২০২৬ FC MOBILE TOPUP BD. সর্বস্বত্ব সংরক্ষিত।</p>
+            <span>নগদ • উপায় • দ্রুত UID ডেলিভারি</span>
+        </div>
+    </footer>
+
+    <!-- ONLY ADMIN TRIGGER ON ENTIRE PAGE: Small "•" at Bottom-Left -->
+    <button type="button" id="corner-dot-admin-trigger" onclick="openAdminGate()" aria-label="•" title="•" class="fixed bottom-3 left-3 z-40 w-7 h-7 rounded-full bg-slate-950/90 hover:bg-slate-900 text-fcGold/70 hover:text-fcGold border border-fcGold/25 hover:border-fcGold/60 text-base font-bold leading-none flex items-center justify-center shadow-md backdrop-blur-md transition-all cursor-pointer">
+        •
+    </button>
+
+    <!-- MODAL 1: CHECKOUT & PAYMENT -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-fcCard border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative my-auto">
+            <button type="button" onclick="closeModal('checkout-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800/80 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <h3 class="text-lg font-bold text-white mb-1">চেকআউট ও পেমেন্ট</h3>
+            <p class="text-xs text-slate-400 mb-4">নগদ বা উপায় পার্সোনাল নম্বরে Send Money করে তথ্য দিন</p>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 mb-4 flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400">প্যাকেজ</p>
+                    <p id="modal-pkg-name" class="font-bold text-white text-sm sm:text-base">40+40 FC Points Bonus Top-Up</p>
+                    <p class="text-xs text-fcCyan font-cyber mt-0.5">UID: <span id="modal-player-uid"></span></p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-slate-400">মূল মূল্য</p>
+                    <p class="font-cyber font-bold text-lg text-white">৳<span id="modal-original-price">75</span></p>
+                </div>
+            </div>
+
+            <div class="bg-fcGold/10 border border-fcGold/30 rounded-xl p-3.5 mb-4 space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-fcGold cursor-pointer">
+                        <input type="checkbox" id="use-discount-checkbox" onchange="updateCheckoutTotal()" class="w-4 h-4 accent-fcGold rounded cursor-pointer" />
+                        <span>স্পিন ডিসকাউন্ট ব্যবহার করুন</span>
+                    </label>
+                    <span class="text-xs font-cyber font-bold text-fcGold">ব্যালেন্স: ৳<span id="modal-available-discount">0</span></span>
+                </div>
+                <div id="checkout-discount-line" class="flex items-center justify-between text-xs text-fcGreen pt-1 border-t border-fcGold/20">
+                    <span>অ্যাক্টিভ ডিসকাউন্ট মাইনাস:</span>
+                    <span class="font-cyber font-bold">-৳<span id="modal-applied-discount">0</span></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <button type="button" id="pay-btn-nagad" onclick="selectPaymentMethod('Nagad')" class="border-2 border-[#E2136E] bg-[#E2136E]/15 p-3 rounded-xl flex flex-col items-center gap-1 transition-all cursor-pointer">
+                    <span class="font-bold text-sm text-white">নগদ (Nagad)</span>
+                    <span class="text-[11px] text-pink-300">Personal Send Money</span>
+                </button>
+                <button type="button" id="pay-btn-upay" onclick="selectPaymentMethod('Upay')" class="border border-slate-700 bg-slate-900 p-3 rounded-xl flex flex-col items-center gap-1 transition-all cursor-pointer">
+                    <span class="font-bold text-sm text-white">উপায় (Upay)</span>
+                    <span class="text-[11px] text-yellow-300">Personal Send Money</span>
+                </button>
+            </div>
+
+            <div class="bg-slate-950 border border-dashed border-slate-700 rounded-xl p-3.5 mb-4 flex items-center justify-between">
+                <div>
+                    <p id="payment-instruction-label" class="text-xs text-slate-400">নগদ পার্সোনাল নম্বরে Send Money করুন:</p>
+                    <p id="payment-target-number" class="font-cyber font-bold text-base sm:text-lg text-fcCyan tracking-wider mt-0.5">01968409111</p>
+                </div>
+                <button type="button" onclick="copyPaymentNumber()" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 border border-slate-700 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-fcGreen"></i>
+                    <span>কপি</span>
+                </button>
+            </div>
+
+            <form onsubmit="submitOrder(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender Number)</label>
+                    <input type="text" id="sender-number-input" required placeholder="01XXXXXXXXX" class="w-full bg-slate-950 border border-slate-700 focus:border-fcGreen rounded-xl px-3.5 py-2.5 text-sm text-white font-cyber focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">ট্রানজেকশন আইডি (Txn ID / TrxID)</label>
+                    <input type="text" id="trx-id-input" required placeholder="উদাঃ TXN89K2L1P" class="w-full bg-slate-950 border border-slate-700 focus:border-fcGreen rounded-xl px-3.5 py-2.5 text-sm text-white font-cyber uppercase focus:outline-none" />
+                </div>
+
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between mb-2">
+                    <span class="text-sm font-bold text-slate-300">সর্বমোট পরিশোধযোগ্য:</span>
+                    <span class="font-cyber font-extrabold text-2xl text-fcGreen">৳<span id="modal-final-price">75</span></span>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-fcGreen to-emerald-500 hover:from-emerald-400 hover:to-green-400 text-fcDark font-extrabold py-3 rounded-xl shadow-lg shadow-fcGreen/20 flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    <span>অর্ডার কনফার্ম করুন</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: USER LOGIN & SIGN UP -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-fcCard border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+            <button type="button" onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg bg-slate-800/80 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-fcGreen/15 border border-fcGreen/30 text-fcGreen flex items-center justify-center mx-auto mb-2">
+                    <i data-lucide="user-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">প্লেয়ার অ্যাকাউন্ট</h3>
+                <p class="text-xs text-slate-400">কেনার আগে সাইন আপ করুন, তারপর লগইন করুন</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 mb-4">
+                <button type="button" id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">
+                    ১. সাইন আপ
+                </button>
+                <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-fcGreen text-fcDark cursor-pointer">
+                    ২. লগইন
+                </button>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
+                <div id="login-not-registered-alert" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 text-xs text-amber-200 space-y-2">
+                    <p class="font-semibold">এই নম্বর বা ইমেইল দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি। আগে সাইন আপ করুন, তারপর লগইন করুন।</p>
+                    <button type="button" onclick="switchAuthMode('signup', document.getElementById('login-identifier').value.trim())" class="w-full bg-amber-400 hover:bg-amber-300 text-fcDark font-extrabold py-1.5 rounded-lg text-xs cursor-pointer">
+                        এখন সাইন আপ ট্যাবে যান
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">মোবাইল নম্বর বা ইমেইল</label>
+                    <input type="text" id="login-identifier" required placeholder="017XXXXXXXX বা email@example.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-fcGreen focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">পাসওয়ার্ড</label>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-fcGreen focus:outline-none" />
+                </div>
+                <button type="submit" id="login-submit-btn" class="w-full bg-fcGreen hover:bg-emerald-400 text-fcDark font-extrabold py-2.5 rounded-xl text-sm shadow-md cursor-pointer">
+                    লগইন করুন
+                </button>
+            </form>
+
+            <form id="signup-form" onsubmit="handleSignup(event)" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">আপনার নাম</label>
+                    <input type="text" id="signup-name" required placeholder="উদাঃ রাফি আহমেদ" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-fcGreen focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">মোবাইল নম্বর বা ইমেইল</label>
+                    <input type="text" id="signup-identifier" required placeholder="017XXXXXXXX বা email@example.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-fcGreen focus:outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">নতুন পাসওয়ার্ড</label>
+                    <input type="password" id="signup-password" required minlength="4" placeholder="কমপক্ষে ৪ অক্ষর" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-fcGreen focus:outline-none" />
+                </div>
+                <button type="submit" class="w-full bg-fcCyan hover:bg-cyan-300 text-fcDark font-extrabold py-2.5 rounded-xl text-sm shadow-md cursor-pointer">
+                    সাইন আপ সম্পন্ন করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: 6-DIGIT ADMIN PIN GATE -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-fcCard border border-amber-500/40 rounded-2xl max-w-xs w-full p-6 shadow-2xl relative text-center">
+            <button type="button" onclick="closeModal('admin-pin-modal')" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800/80 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-fcGold flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="key-round" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">৬-ডিজিট সিকিউরিটি পিন</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-4">৬ সংখ্যার পিন দিয়ে প্রবেশ করুন</p>
+
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                <input type="password" id="secret-pin-input" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="••••••" class="w-full bg-slate-950 border border-slate-700 focus:border-fcGold rounded-xl px-4 py-3 text-center text-xl font-cyber tracking-[0.45em] text-fcGold focus:outline-none" />
+                <button type="submit" class="w-full bg-gradient-to-r from-fcGold to-amber-500 hover:from-amber-400 hover:to-yellow-400 text-fcDark font-extrabold py-2.5 rounded-xl text-sm shadow-lg cursor-pointer">
+                    ভেরিফাই করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. BD RETAIL & CODASHOP-STYLE CATALOG & SAFE STORAGE HELPERS
+        // =====================================================================
+        const DEFAULT_PACKAGES = [
+            { id: 'fc_bonus_40_40', name: '40+40 FC Points Bonus Top-Up', category: 'FC Points', price: 75, badge: 'Bonus 40+40' },
+            { id: 'fc_25', name: '25 FC Points', category: 'FC Points', price: 40, badge: 'Mini' },
+            { id: 'fc_40', name: '40 FC Points', category: 'FC Points', price: 55, badge: 'Starter' },
+            { id: 'fc_100', name: '100 FC Points', category: 'FC Points', price: 155, badge: 'Popular' },
+            { id: 'fc_250', name: '250 FC Points', category: 'FC Points', price: 330, badge: 'Value' },
+            { id: 'fc_520', name: '520 FC Points', category: 'FC Points', price: 640, badge: 'Mid Tier' },
+            { id: 'fc_1070', name: '1,070 FC Points', category: 'FC Points', price: 1325, badge: 'Best Value' },
+            { id: 'fc_2200', name: '2,200 FC Points', category: 'FC Points', price: 2600, badge: 'Pro Tier' },
+            { id: 'fc_5750', name: '5,750 FC Points', category: 'FC Points', price: 6400, badge: 'High Tier' },
+            { id: 'fc_12000', name: '12,000 FC Points', category: 'FC Points', price: 12700, badge: 'Mega Tier' },
+
+            { id: 'slv_40', name: '40 Silver FC Points', category: 'Silver FC Points', price: 60, badge: 'Silver' },
+            { id: 'slv_99', name: '99 Silver FC Points', category: 'Silver FC Points', price: 155, badge: 'Silver' },
+            { id: 'slv_499', name: '499 Silver FC Points', category: 'Silver FC Points', price: 640, badge: 'Silver Mid' },
+            { id: 'slv_999', name: '999 Silver FC Points', category: 'Silver FC Points', price: 1325, badge: 'Silver Plus' },
+            { id: 'slv_1999', name: '1,999 Silver FC Points', category: 'Silver FC Points', price: 2600, badge: 'Silver Pro' },
+            { id: 'slv_4999', name: '4,999 Silver FC Points', category: 'Silver FC Points', price: 6400, badge: 'Silver High' },
+            { id: 'slv_9999', name: '9,999 Silver FC Points', category: 'Silver FC Points', price: 12700, badge: 'Silver Max' },
+
+            { id: 'sp_reg', name: 'Star Pass (Regular)', category: 'Star Pass', price: 1325, badge: 'Season' },
+            { id: 'sp_prem', name: 'Star Pass Premium', category: 'Star Pass', price: 2600, badge: 'VIP' },
+
+            { id: 'gems_500', name: '500 Gems Pack', category: 'Gems & Packs', price: 210, badge: 'Gems' },
+            { id: 'gems_1200', name: '1,200 Gems Pack', category: 'Gems & Packs', price: 460, badge: 'Popular' }
+        ];
+
+        const memoryStore = {};
+
+        function safeGet(key, fallback = null) {
+            try {
+                const v = window.localStorage.getItem(key);
+                if (v !== null) return v;
+            } catch (e) {}
+            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+        }
+
+        function safeSet(key, value) {
+            const str = String(value);
+            memoryStore[key] = str;
+            try {
+                window.localStorage.setItem(key, str);
+            } catch (e) {}
+        }
+
+        function safeRemove(key) {
+            try { delete memoryStore[key]; } catch (e) {}
+            try { window.localStorage.removeItem(key); } catch (e) {}
+        }
+
+        function safeJSON(raw, fallback) {
+            if (!raw) return fallback;
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function normalizeIdentifier(raw) {
+            const s = String(raw || '').trim().replace(/\s+/g, '');
+            if (!s) return '';
+            if (s.includes('@')) return s.toLowerCase();
+            const digits = s.replace(/[^0-9+]/g, '');
+            if (digits.startsWith('+8801') && digits.length === 14) return '0' + digits.slice(4);
+            if (digits.startsWith('8801') && digits.length === 13) return '0' + digits.slice(3);
+            return digits;
+        }
+
+        function getTodayKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // =====================================================================
+        // 2. PERSISTENT APPLICATION STATE (_v6 CLEAN KEYS)
+        // =====================================================================
+        let packages = safeJSON(safeGet('fc_store_packages_v6'), DEFAULT_PACKAGES);
+        if (!Array.isArray(packages) || packages.length === 0) {
+            packages = DEFAULT_PACKAGES.slice();
+        } else {
+            DEFAULT_PACKAGES.forEach(defPkg => {
+                const existingIdx = packages.findIndex(p => p.id === defPkg.id);
+                if (existingIdx === -1) {
+                    packages.push(defPkg);
+                } else {
+                    packages[existingIdx] = { ...packages[existingIdx], price: defPkg.price, category: defPkg.category, name: defPkg.name, badge: defPkg.badge };
+                }
+            });
+        }
+
+        let appConfig = safeJSON(safeGet('fc_store_config_v6'), null) || {
+            nagad: '01968409111',
+            upay: '01347865550',
+            adminPin: '786550'
+        };
+
+        let users = safeJSON(safeGet('fc_store_users_v6'), []);
+        if (!Array.isArray(users)) users = [];
+
+        let currentUser = safeJSON(safeGet('fc_store_current_user_v6'), null);
+        if (currentUser && typeof currentUser !== 'object') currentUser = null;
+
+        let guestDiscount = Number(safeGet('fc_store_guest_discount_v6', 0)) || 0;
+        let spinHistory = safeJSON(safeGet('fc_store_spin_history_v6'), []);
+        if (!Array.isArray(spinHistory)) spinHistory = [];
+
+        let orders = safeJSON(safeGet('fc_store_orders_v6'), []);
+        if (!Array.isArray(orders)) orders = [];
+
+        let activeCategory = 'ALL';
+        let selectedPackage = null;
+        let selectedPaymentMethod = 'Nagad';
+        let isAdminLoggedIn = false;
+
+        // Spin wheel segments alternating ৳2 and ৳1 discounts
+        const wheelSegments = [
+            { label: '৳২', value: 2, color: '#1E293B', textColor: '#FACC15' },
+            { label: '৳১', value: 1, color: '#0F172A', textColor: '#00FF87' },
+            { label: '৳২', value: 2, color: '#1E293B', textColor: '#FACC15' },
+            { label: '৳১', value: 1, color: '#0F172A', textColor: '#00E5FF' },
+            { label: '৳২', value: 2, color: '#1E293B', textColor: '#FACC15' },
+            { label: '৳১', value: 1, color: '#0F172A', textColor: '#00FF87' }
+        ];
+        let currentRotation = 0;
+        let isSpinning = false;
+        let spinFallbackTimer = null;
+        let countdownTimer = null;
+
+        function persistAllState() {
+            try {
+                if (currentUser && users.length > 0) {
+                    const idx = users.findIndex(u => u.id === currentUser.id || normalizeIdentifier(u.identifier) === normalizeIdentifier(currentUser.identifier));
+                    if (idx !== -1) {
+                        users[idx] = { ...users[idx], ...currentUser };
+                    }
+                }
+                safeSet('fc_store_packages_v6', JSON.stringify(packages));
+                safeSet('fc_store_config_v6', JSON.stringify(appConfig));
+                safeSet('fc_store_users_v6', JSON.stringify(users));
+                if (currentUser) {
+                    safeSet('fc_store_current_user_v6', JSON.stringify(currentUser));
+                } else {
+                    safeRemove('fc_store_current_user_v6');
+                }
+                safeSet('fc_store_guest_discount_v6', String(Math.max(0, Number(guestDiscount) || 0)));
+                safeSet('fc_store_spin_history_v6', JSON.stringify(spinHistory));
+                safeSet('fc_store_orders_v6', JSON.stringify(orders));
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // 3. TOASTS, MODALS & TAB NAVIGATION
+        // =====================================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styleMap = {
+                success: 'bg-slate-900/95 border-fcGreen text-fcGreen',
+                error: 'bg-slate-900/95 border-red-500 text-red-400',
+                info: 'bg-slate-900/95 border-fcCyan text-fcCyan'
+            };
+            const iconMap = {
+                success: 'check-circle-2',
+                error: 'alert-circle',
+                info: 'info'
+            };
+
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto border ${styleMap[type] || styleMap.info} px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-all duration-300`;
+            el.innerHTML = `
+                <i data-lucide="${iconMap[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
+                <span class="text-white leading-snug">${message}</span>
+            `;
+            container.appendChild(el);
+            refreshIcons();
+
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 260);
+            }, 3000);
+        }
+
+        function refreshIcons() {
+            try {
+                if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons();
+                }
+            } catch (e) {}
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function switchTab(viewName) {
+            ['store', 'spin', 'admin'].forEach(v => {
+                const viewEl = document.getElementById(`view-${v}`);
+                if (viewEl) viewEl.classList.toggle('hidden', v !== viewName);
+            });
+
+            if (viewName === 'store') {
+                updateCategoryPills(activeCategory);
+            } else {
+                document.querySelectorAll('.top-nav-pill').forEach(btn => {
+                    const isSpin = btn.id === 'top-nav-spin-btn';
+                    if (viewName === 'spin' && isSpin) {
+                        btn.className = 'top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-fcGold text-fcDark flex items-center gap-1.5 transition-all cursor-pointer';
+                    } else if (isSpin) {
+                        btn.className = 'top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-fcGold/15 hover:bg-fcGold/25 text-fcGold border border-fcGold/40 flex items-center gap-1.5 transition-all cursor-pointer';
+                    } else {
+                        btn.className = 'top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all cursor-pointer';
+                    }
+                });
+            }
+
+            if (viewName === 'spin') {
+                drawSpinWheel();
+                updateDailySpinDisplay();
+            } else if (viewName === 'admin') {
+                renderAdminDashboard();
+            }
+            refreshIcons();
+        }
+
+        function selectTopCategory(category) {
+            activeCategory = category;
+            switchTab('store');
+            updateCategoryPills(category);
+            renderPackages();
+        }
+
+        function updateCategoryPills(category) {
+            document.querySelectorAll('.top-nav-pill').forEach(btn => {
+                const catAttr = btn.getAttribute('data-nav');
+                if (!catAttr) return;
+                if (catAttr === category) {
+                    btn.className = 'top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-fcGreen text-fcDark transition-all cursor-pointer';
+                } else {
+                    btn.className = 'top-nav-pill px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all cursor-pointer';
+                }
+            });
+        }
+
+        function scrollToStoreStep() {
+            switchTab('store');
+            const target = document.getElementById('uid-input-card');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function copyTextValue(text, toastMsg) {
+            try {
+                const temp = document.createElement('input');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast(toastMsg || 'কপি হয়েছে!', 'success');
+            } catch (e) {
+                showToast('কপি করা সম্ভব হয়নি', 'error');
+            }
+        }
+
+        // =====================================================================
+        // 4. ACTIVE DISCOUNT & USER AUTHENTICATION
+        // =====================================================================
+        function getActiveDiscount() {
+            return currentUser ? Math.max(0, Number(currentUser.discount) || 0) : Math.max(0, Number(guestDiscount) || 0);
+        }
+
+        function setActiveDiscount(val) {
+            const safeVal = Math.max(0, Number(val) || 0);
+            if (currentUser) {
+                currentUser.discount = safeVal;
+                const idx = users.findIndex(u => u.id === currentUser.id || normalizeIdentifier(u.identifier) === normalizeIdentifier(currentUser.identifier));
+                if (idx !== -1) users[idx].discount = safeVal;
+            } else {
+                guestDiscount = safeVal;
+            }
+            persistAllState();
+            updateHeaderAndUserUI();
+        }
+
+        function getSpinsRemainingToday() {
+            const today = getTodayKey();
+            const lastDate = currentUser ? (currentUser.lastSpinDate || '') : (safeGet('fc_store_guest_spin_date_v6', '') || '');
+            return lastDate === today ? 0 : 1;
+        }
+
+        function recordDailySpinUsed() {
+            const today = getTodayKey();
+            if (currentUser) {
+                currentUser.lastSpinDate = today;
+                const idx = users.findIndex(u => u.id === currentUser.id || normalizeIdentifier(u.identifier) === normalizeIdentifier(currentUser.identifier));
+                if (idx !== -1) users[idx].lastSpinDate = today;
+            } else {
+                safeSet('fc_store_guest_spin_date_v6', today);
+            }
+            persistAllState();
+            updateHeaderAndUserUI();
+        }
+
+        function updateHeaderAndUserUI() {
+            const discount = getActiveDiscount();
+            const spinsLeft = getSpinsRemainingToday();
+
+            const navDisc = document.getElementById('nav-discount-balance');
+            const spinDisc = document.getElementById('spin-tab-discount');
+            const badgeCount = document.getElementById('spin-badge-count');
+            const remSpins = document.getElementById('remaining-spins-text');
+            const authChip = document.getElementById('auth-status-chip');
+            const authArea = document.getElementById('nav-auth-area');
+
+            if (navDisc) navDisc.textContent = `৳${discount}`;
+            if (spinDisc) spinDisc.textContent = String(discount);
+            if (badgeCount) badgeCount.textContent = String(spinsLeft);
+            if (remSpins) remSpins.textContent = String(spinsLeft);
+
+            if (authChip) {
+                if (currentUser) {
+                    authChip.className = 'text-xs px-3 py-1 rounded-full bg-fcGreen/15 border border-fcGreen/35 text-fcGreen font-bold';
+                    authChip.textContent = `লগইনকৃত: ${currentUser.name}`;
+                } else {
+                    authChip.className = 'text-xs px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-semibold';
+                    authChip.textContent = 'কিনতে আগে সাইন আপ ও লগইন করুন';
+                }
+            }
+
+            if (authArea) {
+                if (currentUser) {
+                    authArea.innerHTML = `
+                        <div class="flex items-center gap-2 bg-slate-900 border border-fcGreen/40 px-3 py-1.5 rounded-xl">
+                            <span class="w-2 h-2 rounded-full bg-fcGreen"></span>
+                            <span class="text-xs font-bold text-white max-w-[95px] truncate">${currentUser.name}</span>
+                            <button type="button" onclick="logoutUser()" title="লগআউট" class="text-slate-400 hover:text-red-400 ml-1 cursor-pointer">
+                                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    authArea.innerHTML = `
+                        <button type="button" id="nav-signup-btn" onclick="openAuthModal('signup')" class="bg-slate-900 hover:bg-slate-800 text-fcGreen border border-fcGreen/45 font-bold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 transition-all cursor-pointer">
+                            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                            <span>সাইন আপ</span>
+                        </button>
+                        <button type="button" id="nav-login-btn" onclick="openAuthModal('login')" class="bg-gradient-to-r from-fcGreen to-emerald-400 hover:from-emerald-300 hover:to-green-300 text-fcDark font-extrabold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-md shadow-fcGreen/25 transition-all cursor-pointer">
+                            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                            <span>লগইন</span>
+                        </button>
+                    `;
+                }
+            }
+
+            updateDailySpinDisplay();
+            refreshIcons();
+        }
+
+        function openAuthModal(mode = 'login', prefill = '') {
+            switchAuthMode(mode, prefill);
+            openModal('auth-modal');
+        }
+
+        function switchAuthMode(mode, prefill = '') {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabSignup = document.getElementById('auth-tab-signup');
+            const alertBox = document.getElementById('login-not-registered-alert');
+
+            if (mode === 'signup') {
+                if (loginForm) loginForm.classList.add('hidden');
+                if (signupForm) signupForm.classList.remove('hidden');
+                if (tabSignup) tabSignup.className = 'py-2 rounded-lg text-xs font-bold bg-fcGreen text-fcDark cursor-pointer';
+                if (tabLogin) tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+                if (alertBox) alertBox.classList.add('hidden');
+                const sId = document.getElementById('signup-identifier');
+                if (prefill && sId) sId.value = prefill;
+            } else {
+                if (signupForm) signupForm.classList.add('hidden');
+                if (loginForm) loginForm.classList.remove('hidden');
+                if (tabLogin) tabLogin.className = 'py-2 rounded-lg text-xs font-bold bg-fcGreen text-fcDark cursor-pointer';
+                if (tabSignup) tabSignup.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+                const lId = document.getElementById('login-identifier');
+                if (prefill && lId) lId.value = prefill;
+            }
+        }
+
+        function handleSignup(e) {
+            if (e) e.preventDefault();
+            const nameEl = document.getElementById('signup-name');
+            const idEl = document.getElementById('signup-identifier');
+            const passEl = document.getElementById('signup-password');
+
+            const name = (nameEl ? nameEl.value : '').trim();
+            const rawId = (idEl ? idEl.value : '').trim();
+            const normId = normalizeIdentifier(rawId);
+            const password = (passEl ? passEl.value : '').trim();
+
+            if (!name || !normId || password.length < 4) {
+                showToast('নাম, সঠিক নম্বর/ইমেইল এবং অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন!', 'error');
+                return;
+            }
+
+            const exists = users.find(u => normalizeIdentifier(u.identifier) === normId);
+            if (exists) {
+                showToast('এই অ্যাকাউন্ট আগেই আছে! এখন লগইন করুন।', 'info');
+                switchAuthMode('login', rawId);
+                return;
+            }
+
+            users.push({
+                id: 'USR_' + Date.now(),
+                name,
+                identifier: rawId,
+                password,
+                discount: guestDiscount,
+                lastSpinDate: getSpinsRemainingToday() === 0 ? getTodayKey() : ''
+            });
+            guestDiscount = 0;
+            persistAllState();
+
+            if (nameEl) nameEl.value = '';
+            if (idEl) idEl.value = '';
+            if (passEl) passEl.value = '';
+
+            switchAuthMode('login', rawId);
+            const passInput = document.getElementById('login-password');
+            if (passInput) {
+                passInput.value = '';
+                setTimeout(() => passInput.focus(), 60);
+            }
+            showToast('সাইন আপ সম্পন্ন হয়েছে! এখন লগইন করুন।', 'success');
+        }
+
+        function handleLogin(e) {
+            if (e) e.preventDefault();
+            const idEl = document.getElementById('login-identifier');
+            const passEl = document.getElementById('login-password');
+            const alertBox = document.getElementById('login-not-registered-alert');
+
+            const rawId = (idEl ? idEl.value : '').trim();
+            const normId = normalizeIdentifier(rawId);
+            const password = (passEl ? passEl.value : '').trim();
+
+            const found = users.find(u => normalizeIdentifier(u.identifier) === normId);
+            if (!found) {
+                if (alertBox) alertBox.classList.remove('hidden');
+                showToast('আগে সাইন আপ করুন, তারপর লগইন করুন!', 'error');
+                return;
+            }
+
+            if (found.password !== password) {
+                showToast('ভুল পাসওয়ার্ড দিয়েছেন!', 'error');
+                return;
+            }
+
+            if (alertBox) alertBox.classList.add('hidden');
+            const mergedDisc = (Number(found.discount) || 0) + (Number(guestDiscount) || 0);
+            currentUser = { ...found, discount: mergedDisc };
+            guestDiscount = 0;
+
+            persistAllState();
+            updateHeaderAndUserUI();
+            renderOrderTracker();
+            closeModal('auth-modal');
+            if (passEl) passEl.value = '';
+            showToast(`স্বাগতম, ${currentUser.name}! লগইন সফল হয়েছে।`, 'success');
+        }
+
+        function logoutUser() {
+            persistAllState();
+            currentUser = null;
+            safeRemove('fc_store_current_user_v6');
+            updateHeaderAndUserUI();
+            renderOrderTracker();
+            showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
+        }
+
+        // =====================================================================
+        // 5. STORE PACKAGES, UID & CHECKOUT
+        // =====================================================================
+        function verifyPlayerUID() {
+            const input = document.getElementById('player-uid-input');
+            const banner = document.getElementById('uid-verified-banner');
+            const text = document.getElementById('verified-uid-text');
+            if (!input) return;
+
+            const uid = input.value.trim();
+            if (uid.length < 5) {
+                showToast('সঠিক প্লেয়ার UID লিখুন (অন্তত ৫ অক্ষর)!', 'error');
+                input.focus();
+                return;
+            }
+
+            if (text) text.textContent = uid;
+            if (banner) banner.classList.remove('hidden');
+            showToast(`UID (${uid}) যাচাই করা হয়েছে!`, 'success');
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById('packages-grid');
+            const heading = document.getElementById('store-section-heading');
+            if (!grid) return;
+
+            if (heading) {
+                heading.textContent = activeCategory === 'ALL'
+                    ? 'সব প্যাকেজ ও অফিশিয়াল প্রাইস'
+                    : `${activeCategory} প্যাকেজসমূহ`;
+            }
+
+            const list = activeCategory === 'ALL'
+                ? packages
+                : packages.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = list.map(pkg => {
+                const isSilver = pkg.category === 'Silver FC Points';
+                const isPass = pkg.category === 'Star Pass';
+                const isBonus = pkg.id === 'fc_bonus_40_40';
+                const accentClass = isPass
+                    ? 'text-fcGold border-fcGold/40 hover:border-fcGold'
+                    : isBonus
+                        ? 'text-fcGold border-fcGold/60 hover:border-fcGold'
+                        : isSilver
+                            ? 'text-fcCyan border-fcCyan/40 hover:border-fcCyan'
+                            : 'text-fcGreen border-slate-800 hover:border-fcGreen';
+
+                return `
+                    <div onclick="selectPackage('${pkg.id}')" class="cursor-pointer pkg-card-lux border ${accentClass} rounded-2xl p-4 flex flex-col justify-between">
+                        ${pkg.badge ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/95 text-fcGold border border-fcGold/30">${pkg.badge}</span>` : ''}
+                        <div class="mt-1 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-center mb-3 ${isPass || isBonus ? 'text-fcGold' : isSilver ? 'text-fcCyan' : 'text-fcGreen'}">
+                                <i data-lucide="${isPass ? 'crown' : isBonus ? 'gift' : isSilver ? 'sparkles' : 'gem'}" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-cyber font-bold text-xs sm:text-sm text-white leading-snug pr-2">${pkg.name}</h4>
+                            <p class="text-[11px] text-slate-400 mt-1">${pkg.category}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block">অফিশিয়াল মূল্য</span>
+                                <span class="font-cyber font-extrabold text-base sm:text-lg ${isPass || isBonus ? 'text-fcGold' : isSilver ? 'text-fcCyan' : 'text-fcGreen'}">৳${pkg.price}</span>
+                            </div>
+                            <span class="w-8 h-8 rounded-lg bg-slate-900 text-slate-300 flex items-center justify-center">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        function selectPackage(pkgId) {
+            if (!currentUser) {
+                showToast('প্যাকেজ কিনতে আগে সাইন আপ করুন, তারপর লগইন করুন!', 'error');
+                openAuthModal('login');
+                return;
+            }
+
+            const uidInput = document.getElementById('player-uid-input');
+            const uid = uidInput ? uidInput.value.trim() : '';
+            if (uid.length < 5) {
+                showToast('প্রথমে আপনার সঠিক প্লেয়ার UID লিখুন!', 'error');
+                if (uidInput) uidInput.focus();
+                return;
+            }
+
+            selectedPackage = packages.find(p => p.id === pkgId);
+            if (!selectedPackage) return;
+
+            const discount = getActiveDiscount();
+            const pkgNameEl = document.getElementById('modal-pkg-name');
+            const uidEl = document.getElementById('modal-player-uid');
+            const origPriceEl = document.getElementById('modal-original-price');
+            const availDiscEl = document.getElementById('modal-available-discount');
+            const checkbox = document.getElementById('use-discount-checkbox');
+
+            if (pkgNameEl) pkgNameEl.textContent = selectedPackage.name;
+            if (uidEl) uidEl.textContent = uid;
+            if (origPriceEl) origPriceEl.textContent = String(selectedPackage.price);
+            if (availDiscEl) availDiscEl.textContent = String(discount);
+
+            if (checkbox) {
+                checkbox.checked = discount > 0;
+                checkbox.disabled = discount <= 0;
+            }
+
+            updateCheckoutTotal();
+            selectPaymentMethod('Nagad');
+            openModal('checkout-modal');
+        }
+
+        function updateCheckoutTotal() {
+            if (!selectedPackage) return;
+            const checkbox = document.getElementById('use-discount-checkbox');
+            const discount = getActiveDiscount();
+            const useIt = checkbox ? checkbox.checked : false;
+            const applied = useIt ? Math.min(discount, Math.max(0, selectedPackage.price - 1)) : 0;
+            const finalPay = Math.max(1, selectedPackage.price - applied);
+
+            const appliedEl = document.getElementById('modal-applied-discount');
+            const finalEl = document.getElementById('modal-final-price');
+            if (appliedEl) appliedEl.textContent = String(applied);
+            if (finalEl) finalEl.textContent = String(finalPay);
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            const btnNagad = document.getElementById('pay-btn-nagad');
+            const btnUpay = document.getElementById('pay-btn-upay');
+            const label = document.getElementById('payment-instruction-label');
+            const numEl = document.getElementById('payment-target-number');
+
+            if (method === 'Nagad') {
+                if (btnNagad) btnNagad.className = 'border-2 border-[#E2136E] bg-[#E2136E]/15 p-3 rounded-xl flex flex-col items-center gap-1 cursor-pointer';
+                if (btnUpay) btnUpay.className = 'border border-slate-700 bg-slate-900 p-3 rounded-xl flex flex-col items-center gap-1 cursor-pointer';
+                if (label) label.textContent = 'নগদ পার্সোনাল নম্বরে Send Money করুন:';
+                if (numEl) numEl.textContent = appConfig.nagad;
+            } else {
+                if (btnUpay) btnUpay.className = 'border-2 border-[#FFD100] bg-[#FFD100]/15 p-3 rounded-xl flex flex-col items-center gap-1 cursor-pointer';
+                if (btnNagad) btnNagad.className = 'border border-slate-700 bg-slate-900 p-3 rounded-xl flex flex-col items-center gap-1 cursor-pointer';
+                if (label) label.textContent = 'উপায় পার্সোনাল নম্বরে Send Money করুন:';
+                if (numEl) numEl.textContent = appConfig.upay;
+            }
+        }
+
+        function copyPaymentNumber() {
+            const numEl = document.getElementById('payment-target-number');
+            const number = numEl ? numEl.textContent : appConfig.nagad;
+            copyTextValue(number, `${selectedPaymentMethod} নম্বর (${number}) কপি হয়েছে!`);
+        }
+
+        function submitOrder(e) {
+            if (e) e.preventDefault();
+            if (!currentUser) {
+                closeModal('checkout-modal');
+                showToast('অর্ডার করতে আগে সাইন আপ করুন, তারপর লগইন করুন!', 'error');
+                openAuthModal('login');
+                return;
+            }
+            if (!selectedPackage) return;
+
+            const uidInput = document.getElementById('player-uid-input');
+            const senderInput = document.getElementById('sender-number-input');
+            const txnInput = document.getElementById('trx-id-input');
+            const checkbox = document.getElementById('use-discount-checkbox');
+
+            const uid = uidInput ? uidInput.value.trim() : '';
+            const sender = senderInput ? senderInput.value.trim() : '';
+            const txnId = txnInput ? txnInput.value.trim().toUpperCase() : '';
+
+            if (uid.length < 5) {
+                showToast('সঠিক প্লেয়ার UID লিখুন!', 'error');
+                return;
+            }
+            if (sender.length < 10) {
+                showToast('সঠিক সেন্ডার নম্বর লিখুন!', 'error');
+                return;
+            }
+            if (txnId.length < 4) {
+                showToast('সঠিক Txn ID লিখুন!', 'error');
+                return;
+            }
+
+            const currentDiscount = getActiveDiscount();
+            const discountUsed = (checkbox && checkbox.checked)
+                ? Math.min(currentDiscount, Math.max(0, selectedPackage.price - 1))
+                : 0;
+            const finalPaid = Math.max(1, selectedPackage.price - discountUsed);
+
+            if (discountUsed > 0) {
+                setActiveDiscount(currentDiscount - discountUsed);
+            }
+
+            const orderId = 'FC' + Math.floor(100000 + Math.random() * 900000);
+            const newOrder = {
+                orderId,
+                userId: currentUser.id,
+                userName: currentUser.name,
+                playerUid: uid,
+                packageName: selectedPackage.name,
+                originalPrice: selectedPackage.price,
+                discountUsed,
+                finalPaid,
+                method: selectedPaymentMethod,
+                senderNumber: sender,
+                txnId,
+                status: 'Pending',
+                date: new Date().toLocaleString('bn-BD')
+            };
+
+            orders.unshift(newOrder);
+            persistAllState();
+
+            if (senderInput) senderInput.value = '';
+            if (txnInput) txnInput.value = '';
+            closeModal('checkout-modal');
+            renderOrderTracker();
+            showToast(`অর্ডার #${orderId} জমা হয়েছে! স্ট্যাটাস: Pending`, 'success');
+        }
+
+        // =====================================================================
+        // 6. LIVE ORDER STATUS TRACKER
+        // =====================================================================
+        function getStageMeta(status) {
+            if (status === 'Delivered' || status === 'Completed') {
+                return { step: 3, label: 'Delivered', cls: 'bg-fcGreen/15 text-fcGreen border-fcGreen/35', pct: '100%' };
+            }
+            if (status === 'Verifying') {
+                return { step: 2, label: 'Verifying', cls: 'bg-fcCyan/15 text-fcCyan border-fcCyan/35', pct: '66%' };
+            }
+            return { step: 1, label: 'Pending', cls: 'bg-fcGold/15 text-fcGold border-fcGold/35', pct: '33%' };
+        }
+
+        function renderOrderTracker() {
+            const listEl = document.getElementById('live-orders-tracker-list');
+            const searchEl = document.getElementById('order-tracker-search');
+            if (!listEl) return;
+
+            const query = searchEl ? searchEl.value.trim().toUpperCase() : '';
+            const visibleOrders = orders.filter(o => {
+                if (!query) return true;
+                return String(o.orderId || '').toUpperCase().includes(query) ||
+                    String(o.playerUid || '').toUpperCase().includes(query);
+            });
+
+            if (visibleOrders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 bg-slate-950/70 border border-slate-800/80 rounded-xl text-xs sm:text-sm text-slate-400">
+                        ${query ? `"${query}" এর সাথে মিলে এমন কোনো অর্ডার পাওয়া যায়নি।` : 'এখনো কোনো অর্ডার নেই। প্যাকেজ সিলেক্ট করে অর্ডার দিন।'}
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = visibleOrders.slice(0, 6).map(ord => {
+                const meta = getStageMeta(ord.status);
+                return `
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-cyber font-bold text-xs sm:text-sm text-white">${ord.orderId}</span>
+                                <button type="button" onclick="copyTextValue('${ord.orderId}', 'Order ID (${ord.orderId}) কপি হয়েছে!')" class="text-[11px] bg-slate-900 hover:bg-slate-800 text-fcCyan border border-slate-700 px-2 py-0.5 rounded-lg inline-flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="copy" class="w-3 h-3"></i>
+                                    <span>কপি ID</span>
+                                </button>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full font-bold border ${meta.cls}">${meta.label}</span>
+                            </div>
+                            <span class="font-cyber font-extrabold text-base text-fcGreen">৳${ord.finalPaid}</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                            <span><strong class="text-slate-200">${ord.packageName}</strong> • UID: <span class="font-cyber text-fcCyan">${ord.playerUid}</span></span>
+                            <span>${ord.method} • Txn: <span class="font-cyber text-slate-300">${ord.txnId}</span></span>
+                        </div>
+
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-fcGold via-fcCyan to-fcGreen transition-all duration-300" style="width: ${meta.pct};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // =====================================================================
+        // 7. DAILY ONCE-PER-DAY SPIN WHEEL
+        // =====================================================================
+        function drawSpinWheel() {
+            const canvas = document.getElementById('spin-wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const center = size / 2;
+            const radius = center - 6;
+            const arc = (2 * Math.PI) / wheelSegments.length;
+            const startOffset = -Math.PI / 2;
+
+            ctx.clearRect(0, 0, size, size);
+
+            wheelSegments.forEach((seg, idx) => {
+                const angle = startOffset + idx * arc;
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, angle, angle + arc);
+                ctx.closePath();
+                ctx.fillStyle = seg.color;
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#334155';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(angle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = seg.textColor;
+                ctx.font = 'bold 26px "Hind Siliguri", sans-serif';
+                ctx.fillText(seg.label, radius - 26, 9);
+                ctx.restore();
+            });
+        }
+
+        function formatRemainingUntilMidnight() {
+            const now = new Date();
+            const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+            const diffSec = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
+            const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+            const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+            const s = String(diffSec % 60).padStart(2, '0');
+            return `${h}ঘ ${m}মি ${s}সে`;
+        }
+
+        function updateDailySpinDisplay() {
+            const spinsLeft = getSpinsRemainingToday();
+            const banner = document.getElementById('daily-spin-status-banner');
+            const statusText = document.getElementById('daily-spin-status-text');
+            const noteText = document.getElementById('daily-spin-countdown-note');
+            const remLabel = document.getElementById('remaining-spins-text');
+            const badgeLabel = document.getElementById('spin-badge-count');
+
+            if (remLabel) remLabel.textContent = String(spinsLeft);
+            if (badgeLabel) badgeLabel.textContent = String(spinsLeft);
+
+            const countdown = formatRemainingUntilMidnight();
+            if (spinsLeft <= 0) {
+                if (statusText) statusText.textContent = `আজকের স্পিন সম্পন্ন — আগামীকাল নতুন স্পিন (${countdown} বাকি)`;
+                if (banner) banner.className = 'mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-950/75 border border-fcGold/40 text-xs text-fcGold font-bold';
+                if (noteText) noteText.textContent = `প্রতিদিন ১ বার স্পিন নিয়ম সক্রিয়। পরবর্তী স্পিন আনলক হবে: ${countdown}`;
+            } else {
+                if (statusText) statusText.textContent = 'আজকের ১টি ফ্রি স্পিন প্রস্তুত (৳১ অথবা ৳২ ডিসকাউন্ট)';
+                if (banner) banner.className = 'mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/75 border border-fcGreen/40 text-xs text-fcGreen font-bold';
+                if (noteText) noteText.textContent = `আজকের স্পিন বাকি আছে। মধ্যরাত রিসেট হতে বাকি: ${countdown}`;
+            }
+
+            const lockBtn = isSpinning || spinsLeft <= 0;
+            ['spin-now-btn', 'spin-action-btn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                btn.disabled = lockBtn;
+                btn.style.opacity = lockBtn ? '0.6' : '1';
+                btn.style.cursor = lockBtn ? 'not-allowed' : 'pointer';
+            });
+        }
+
+        function startSpin() {
+            if (isSpinning) return;
+            if (getSpinsRemainingToday() <= 0) {
+                showToast('আজকের স্পিন সম্পন্ন হয়েছে! আগামীকাল আবার স্পিন করতে পারবেন।', 'error');
+                updateDailySpinDisplay();
+                return;
+            }
+
+            const rotator = document.getElementById('wheel-rotator');
+            if (!rotator) return;
+
+            isSpinning = true;
+            recordDailySpinUsed();
+            updateDailySpinDisplay();
+
+            const rewardValue = spinHistory.length % 2 === 0 ? 2 : 1;
+            const matchingIdx = wheelSegments
+                .map((s, idx) => (s.value === rewardValue ? idx : -1))
+                .filter(idx => idx !== -1);
+            const winIdx = matchingIdx[Math.floor(Math.random() * matchingIdx.length)];
+            const segDeg = 360 / wheelSegments.length;
+            const centerDeg = winIdx * segDeg + segDeg / 2;
+            const desiredMod = (360 - centerDeg) % 360;
+            const currentMod = ((currentRotation % 360) + 360) % 360;
+            const delta = (desiredMod - currentMod + 360) % 360;
+
+            currentRotation += 6 * 360 + delta;
+            rotator.style.transition = 'transform 3.8s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+            void rotator.offsetWidth;
+            rotator.style.transform = `rotate(${currentRotation}deg)`;
+
+            let done = false;
+            const completeSpin = () => {
+                if (done) return;
+                done = true;
+                clearTimeout(spinFallbackTimer);
+                rotator.removeEventListener('transitionend', onEnd);
+                isSpinning = false;
+                updateDailySpinDisplay();
+                applySpinRewardDirectlyToDiscount(rewardValue);
+            };
+
+            const onEnd = (ev) => {
+                if (ev.target === rotator && ev.propertyName === 'transform') completeSpin();
+            };
+
+            rotator.addEventListener('transitionend', onEnd);
+            spinFallbackTimer = setTimeout(completeSpin, 4100);
+        }
+
+        function applySpinRewardDirectlyToDiscount(amount) {
+            const updated = getActiveDiscount() + amount;
+            setActiveDiscount(updated);
+
+            spinHistory.unshift({
+                amount,
+                date: getTodayKey(),
+                time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
+            });
+            if (spinHistory.length > 10) spinHistory.pop();
+            persistAllState();
+            renderSpinHistory();
+
+            const wonDisplay = document.getElementById('won-amount-display');
+            const winBox = document.getElementById('spin-win-box');
+            if (wonDisplay) wonDisplay.textContent = String(amount);
+            if (winBox) winBox.classList.remove('hidden');
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+            }
+            showToast(`৳${amount} সরাসরি ডিসকাউন্টে রূপান্তরিত হয়েছে!`, 'success');
+        }
+
+        function renderSpinHistory() {
+            const list = document.getElementById('spin-history-list');
+            if (!list || spinHistory.length === 0) return;
+
+            list.innerHTML = spinHistory.map(item => `
+                <div class="flex items-center justify-between bg-slate-900/90 px-3 py-2 rounded-lg border border-slate-800">
+                    <span class="text-slate-300">ডিসকাউন্টে যোগ হয়েছে (${item.date})</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500 text-[10px]">${item.time}</span>
+                        <span class="font-cyber font-bold text-fcGold">+৳${item.amount}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // 8. 6-DIGIT ADMIN PIN GATE & ADMIN PANEL
+        // =====================================================================
+        function openAdminGate() {
+            isAdminLoggedIn = false;
+            const pinInput = document.getElementById('secret-pin-input');
+            if (pinInput) pinInput.value = '';
+            openModal('admin-pin-modal');
+            setTimeout(() => {
+                if (pinInput) pinInput.focus();
+            }, 80);
+        }
+
+        function verifyAdminPin(e) {
+            if (e) e.preventDefault();
+            const pinInput = document.getElementById('secret-pin-input');
+            const entered = pinInput ? pinInput.value.trim() : '';
+
+            if (!/^\d{6}$/.test(entered)) {
+                showToast('দয়া করে ৬ সংখ্যার পিন লিখুন!', 'error');
+                return;
+            }
+
+            if (entered === String(appConfig.adminPin)) {
+                isAdminLoggedIn = true;
+                closeModal('admin-pin-modal');
+                switchTab('admin');
+                renderAdminDashboard();
+                showToast('৬-ডিজিট পিন যাচাই সফল হয়েছে।', 'success');
+            } else {
+                showToast('ভুল ৬-ডিজিট পিন!', 'error');
+                if (pinInput) pinInput.value = '';
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            switchTab('store');
+            showToast('এডমিন প্যানেল লক করা হয়েছে।', 'info');
+        }
+
+        function updatePaymentBannerNumbers() {
+            const nagadEl = document.getElementById('banner-nagad');
+            const upayEl = document.getElementById('banner-upay');
+            if (nagadEl) nagadEl.textContent = appConfig.nagad;
+            if (upayEl) upayEl.textContent = appConfig.upay;
+        }
+
+        function renderAdminDashboard() {
+            const nagadInput = document.getElementById('admin-nagad-input');
+            const upayInput = document.getElementById('admin-upay-input');
+            const pinInput = document.getElementById('admin-pin-input');
+            const pkgEditor = document.getElementById('admin-packages-editor');
+            const ordersBox = document.getElementById('admin-orders-container');
+
+            if (nagadInput) nagadInput.value = appConfig.nagad;
+            if (upayInput) upayInput.value = appConfig.upay;
+            if (pinInput) pinInput.value = appConfig.adminPin;
+
+            const total = orders.length;
+            const pending = orders.filter(o => o.status === 'Pending' || o.status === 'Verifying').length;
+            const delivered = orders.filter(o => o.status === 'Delivered' || o.status === 'Completed').length;
+            const revenue = orders
+                .filter(o => o.status === 'Delivered' || o.status === 'Completed')
+                .reduce((sum, o) => sum + (Number(o.finalPaid) || 0), 0);
+
+            const statTotal = document.getElementById('admin-stat-total');
+            const statPending = document.getElementById('admin-stat-pending');
+            const statDelivered = document.getElementById('admin-stat-delivered');
+            const statRevenue = document.getElementById('admin-stat-revenue');
+
+            if (statTotal) statTotal.textContent = String(total);
+            if (statPending) statPending.textContent = String(pending);
+            if (statDelivered) statDelivered.textContent = String(delivered);
+            if (statRevenue) statRevenue.textContent = `৳${revenue}`;
+
+            if (pkgEditor) {
+                pkgEditor.innerHTML = packages.map(pkg => `
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-200 truncate">${pkg.name}</span>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <span class="text-xs text-slate-400">৳</span>
+                            <input type="number" id="admin-pkg-price-${pkg.id}" value="${pkg.price}" min="1" class="w-20 bg-slate-900 border border-slate-700 focus:border-fcGold rounded-lg px-2 py-1 text-xs text-white font-cyber text-right focus:outline-none" />
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (ordersBox) {
+                if (orders.length === 0) {
+                    ordersBox.innerHTML = '<p class="text-slate-500 text-xs sm:text-sm text-center py-6">এখনো কোনো অর্ডার নেই।</p>';
+                } else {
+                    ordersBox.innerHTML = orders.map(ord => `
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-cyber font-bold text-xs text-fcCyan">${ord.orderId}</span>
+                                    <span class="text-xs text-slate-300 font-semibold">${ord.userName}</span>
+                                    <span class="text-[11px] px-2 py-0.5 rounded bg-slate-900 text-fcGold border border-fcGold/25">${ord.status}</span>
+                                </div>
+                                <p class="text-sm font-bold text-white">${ord.packageName} — <span class="text-fcGreen font-cyber">UID: ${ord.playerUid}</span></p>
+                                <p class="text-xs text-slate-400">${ord.method} | সেন্ডার: <span class="font-cyber text-slate-200">${ord.senderNumber}</span> | Txn: <span class="font-cyber text-fcCyan">${ord.txnId}</span> | পেইড: <strong class="text-white">৳${ord.finalPaid}</strong></p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="adminSetOrderStatus('${ord.orderId}', 'Pending')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-fcGold/15 hover:bg-fcGold text-fcGold hover:text-fcDark border border-fcGold/40 cursor-pointer">
+                                    Pending
+                                </button>
+                                <button type="button" onclick="adminSetOrderStatus('${ord.orderId}', 'Verifying')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-fcCyan/15 hover:bg-fcCyan text-fcCyan hover:text-fcDark border border-fcCyan/40 cursor-pointer">
+                                    Verifying
+                                </button>
+                                <button type="button" onclick="adminSetOrderStatus('${ord.orderId}', 'Delivered')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-fcGreen hover:bg-emerald-400 text-fcDark cursor-pointer">
+                                    Delivered
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            refreshIcons();
+        }
+
+        function adminSetOrderStatus(orderId, status) {
+            const idx = orders.findIndex(o => o.orderId === orderId);
+            if (idx === -1) return;
+            orders[idx].status = status;
+            persistAllState();
+            renderAdminDashboard();
+            renderOrderTracker();
+            showToast(`অর্ডার ${orderId} স্ট্যাটাস আপডেট হয়েছে: ${status}`, 'success');
+        }
+
+        function saveAdminSettings() {
+            const nagadInput = document.getElementById('admin-nagad-input');
+            const upayInput = document.getElementById('admin-upay-input');
+            const pinInput = document.getElementById('admin-pin-input');
+
+            const nextNagad = nagadInput ? nagadInput.value.trim() : appConfig.nagad;
+            const nextUpay = upayInput ? upayInput.value.trim() : appConfig.upay;
+            const nextPin = pinInput ? pinInput.value.trim() : appConfig.adminPin;
+
+            if (!/^\d{6}$/.test(nextPin)) {
+                showToast('এডমিন পিন অবশ্যই ৬ সংখ্যার হতে হবে!', 'error');
+                return;
+            }
+
+            appConfig.nagad = nextNagad || appConfig.nagad;
+            appConfig.upay = nextUpay || appConfig.upay;
+            appConfig.adminPin = nextPin;
+
+            persistAllState();
+            updatePaymentBannerNumbers();
+            showToast('পেমেন্ট নম্বর ও ৬-ডিজিট পিন সেভ হয়েছে!', 'success');
+        }
+
+        function savePackagePrices() {
+            packages = packages.map(pkg => {
+                const el = document.getElementById(`admin-pkg-price-${pkg.id}`);
+                const val = el ? Number(el.value) : pkg.price;
+                return { ...pkg, price: val > 0 ? val : pkg.price };
+            });
+            persistAllState();
+            renderPackages();
+            showToast('সব প্যাকেজের দাম আপডেট হয়েছে!', 'success');
+        }
+
+        // =====================================================================
+        // 9. INITIALIZATION & BOOTSTRAP
+        // =====================================================================
+        function bootStoreApp() {
+            updatePaymentBannerNumbers();
+            renderPackages();
+            updateHeaderAndUserUI();
+            renderOrderTracker();
+            drawSpinWheel();
+            renderSpinHistory();
+            refreshIcons();
+
+            if (countdownTimer) clearInterval(countdownTimer);
+            countdownTimer = setInterval(updateDailySpinDisplay, 1000);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootStoreApp);
+        } else {
+            bootStoreApp();
+        }
+    </script>
+</body>
+</html>
