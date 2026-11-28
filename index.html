@@ -865,7 +865,8 @@
         let isSpinning = false;
         let spinFallbackTimer = null;
         let countdownTimer = null;
-        const today = getTodayKey(); if (safeGet('last_spin_date') !== today) {   safeRemove('fc_store_guest_discount_v6');   safeRemove('fc_store_spin_history_v6');   safeSet('last_spin_date', today); }  
+    
+        safeRemove('fc_store_guest_discount_v6');   safeRemove('fc_store_spin_history_v6');   safeSet('last_spin_date', today); }  
         function persistAllState() {
             try {
                 if (currentUser && users.length > 0) {
