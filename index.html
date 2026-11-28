@@ -737,7 +737,7 @@
 
     <!-- MODAL 3: PRIVATE 6-DIGIT ADMIN PIN GATE (PIN is never displayed to customers) -->
     <div id="admin-pin-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/70 backdrop-blur-md p-4">
-        <div class="gold-luxury-card rounded-2xl max-w-xs w-full p-6 shadow-2xl relative text-center">
+        <div class="gold-luxury-card rounded-2xl max-w-xs w-full p-5 sm:p-6 shadow-2xl relative text-center">
             <button type="button" onclick="closeModal('admin-pin-modal')" class="absolute top-3.5 right-3.5 text-slate-500 hover:text-slate-900 p-1 rounded-lg bg-white border border-slate-200 cursor-pointer">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
@@ -746,11 +746,31 @@
                 <i data-lucide="key-round" class="w-6 h-6"></i>
             </div>
             <h3 class="text-base font-bold text-slate-900">এডমিন পিন ভেরিফিকেশন</h3>
-            <p class="text-xs text-slate-600 mt-1 mb-4">এডমিন প্যানেলে প্রবেশ করতে ৬ সংখ্যার পিন দিন</p>
+            <p class="text-xs text-slate-600 mt-1 mb-3">এডমিন প্যানেলে প্রবেশ করতে ৬ সংখ্যার পিন দিন</p>
+            <p id="admin-pin-feedback" class="text-[11px] font-semibold text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5 mb-3">
+                ৬ সংখ্যার পিন লিখে বা নিচের কিপ্যাড থেকে চাপুন
+            </p>
 
-            <form onsubmit="verifyAdminPin(event)" class="space-y-3.5">
-                <input type="password" id="secret-pin-input" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="••••••" class="w-full bg-white border border-amber-300 focus:border-amber-600 rounded-xl px-4 py-3 text-center text-2xl font-gaming tracking-[0.5em] text-slate-900 focus:outline-none" />
-                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 rounded-xl text-sm shadow-sm cursor-pointer">
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                <input type="password" id="secret-pin-input" maxlength="6" inputmode="numeric" pattern="\d{6}" oninput="handlePinInputChange(this)" required placeholder="••••••" class="w-full bg-white border border-amber-300 focus:border-amber-600 rounded-xl px-4 py-2.5 text-center text-2xl font-gaming tracking-[0.45em] text-slate-900 focus:outline-none" />
+
+                <!-- Quick Numeric Keypad for effortless clicking/tapping -->
+                <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+                    <button type="button" data-pin-digit="1" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">1</button>
+                    <button type="button" data-pin-digit="2" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">2</button>
+                    <button type="button" data-pin-digit="3" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">3</button>
+                    <button type="button" data-pin-digit="4" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">4</button>
+                    <button type="button" data-pin-digit="5" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">5</button>
+                    <button type="button" data-pin-digit="6" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">6</button>
+                    <button type="button" data-pin-digit="7" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">7</button>
+                    <button type="button" data-pin-digit="8" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">8</button>
+                    <button type="button" data-pin-digit="9" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">9</button>
+                    <button type="button" data-pin-clear="1" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 border border-slate-300 font-bold text-xs text-slate-700 cursor-pointer transition">ক্লিয়ার</button>
+                    <button type="button" data-pin-digit="0" class="py-2 rounded-xl bg-white hover:bg-amber-50 active:scale-95 border border-slate-200 font-gaming font-bold text-base text-slate-800 cursor-pointer transition">0</button>
+                    <button type="button" data-pin-backspace="1" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 border border-slate-300 font-bold text-xs text-slate-700 cursor-pointer transition">মুছুন</button>
+                </div>
+
+                <button type="submit" id="admin-pin-submit-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 rounded-xl text-sm shadow-sm cursor-pointer transition">
                     এডমিন প্যানেল খুলুন
                 </button>
             </form>
@@ -2186,6 +2206,63 @@
         // =========================================================================
         // 8. PRIVATE 6-DIGIT PIN ADMIN GATE & FULL ADMIN CONTROLS
         // =========================================================================
+        function setAdminPinFeedback(message, tone = 'info') {
+            const box = document.getElementById('admin-pin-feedback');
+            if (!box) return;
+            box.textContent = String(message ?? '');
+            if (tone === 'error') {
+                box.className = 'text-[11px] font-bold text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 mb-3';
+            } else if (tone === 'success') {
+                box.className = 'text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 mb-3';
+            } else {
+                box.className = 'text-[11px] font-semibold text-amber-800 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5 mb-3';
+            }
+        }
+
+        function handlePinInputChange(inputEl) {
+            if (!inputEl) return;
+            const digitsOnly = String(inputEl.value || '').replace(/\D+/g, '').slice(0, 6);
+            if (inputEl.value !== digitsOnly) {
+                inputEl.value = digitsOnly;
+            }
+            const guard = getPinSecurityState();
+            if (guard.lockedUntil > Date.now()) {
+                const secLeft = Math.ceil((guard.lockedUntil - Date.now()) / 1000);
+                setAdminPinFeedback(`পিন লক আছে। ${secLeft} সেকেন্ড পর চেষ্টা করুন।`, 'error');
+                return;
+            }
+            setAdminPinFeedback(`পিন দৈর্ঘ্য: ${digitsOnly.length}/6 সংখ্যা`, 'info');
+        }
+
+        function appendAdminPinDigit(digit) {
+            const cleanDigit = String(digit || '').replace(/\D+/g, '').slice(0, 1);
+            if (!cleanDigit) return;
+            const pinInput = document.getElementById('secret-pin-input');
+            if (!pinInput) return;
+            const current = String(pinInput.value || '').replace(/\D+/g, '');
+            if (current.length >= 6) return;
+            pinInput.value = current + cleanDigit;
+            handlePinInputChange(pinInput);
+            pinInput.focus();
+        }
+
+        function backspaceAdminPinDigit() {
+            const pinInput = document.getElementById('secret-pin-input');
+            if (!pinInput) return;
+            const current = String(pinInput.value || '').replace(/\D+/g, '');
+            pinInput.value = current.slice(0, -1);
+            handlePinInputChange(pinInput);
+            pinInput.focus();
+        }
+
+        function clearAdminPinInput() {
+            const pinInput = document.getElementById('secret-pin-input');
+            if (!pinInput) return;
+            pinInput.value = '';
+            handlePinInputChange(pinInput);
+            pinInput.focus();
+        }
+
         function resetAdminSessionTimer() {
             if (adminSessionTimer) clearTimeout(adminSessionTimer);
             if (!isAdminLoggedIn) return;
@@ -2208,6 +2285,13 @@
             }
             const pinInput = document.getElementById('secret-pin-input');
             if (pinInput) pinInput.value = '';
+            const guard = getPinSecurityState();
+            if (guard.lockedUntil > Date.now()) {
+                const secLeft = Math.ceil((guard.lockedUntil - Date.now()) / 1000);
+                setAdminPinFeedback(`অতিরিক্ত ভুল পিনের কারণে ${secLeft} সেকেন্ড পিন লক আছে।`, 'error');
+            } else {
+                setAdminPinFeedback('৬ সংখ্যার পিন লিখে বা নিচের কিপ্যাড থেকে চাপুন', 'info');
+            }
             openModal('admin-pin-modal');
             setTimeout(() => {
                 if (pinInput) pinInput.focus();
@@ -2217,23 +2301,32 @@
         function verifyAdminPin(e) {
             if (e) e.preventDefault();
             const pinInput = document.getElementById('secret-pin-input');
-            const entered = sanitizeText(pinInput ? pinInput.value : '', 6);
+            const entered = sanitizeText(pinInput ? pinInput.value : '', 6).replace(/\D+/g, '');
+            if (pinInput) pinInput.value = entered;
             const guard = getPinSecurityState();
             const now = Date.now();
 
             if (guard.lockedUntil > now) {
                 const secLeft = Math.ceil((guard.lockedUntil - now) / 1000);
+                setAdminPinFeedback(`পিন লক আছে। ${secLeft} সেকেন্ড পর চেষ্টা করুন।`, 'error');
                 showToast(`অতিরিক্ত ভুল পিন চেষ্টার কারণে পিন লক আছে। ${secLeft} সেকেন্ড পর চেষ্টা করুন।`, 'error');
                 return;
             }
 
             if (!/^\d{6}$/.test(entered)) {
+                setAdminPinFeedback('এডমিন পিন অবশ্যই ৬ সংখ্যার হতে হবে!', 'error');
                 showToast('এডমিন পিন অবশ্যই ৬ সংখ্যার হতে হবে!', 'error');
+                if (pinInput) pinInput.focus();
                 return;
             }
 
-            if (entered === String(appConfig.adminPin)) {
+            const expectedPin = (/^\d{6}$/.test(String(appConfig.adminPin || '')))
+                ? String(appConfig.adminPin)
+                : OWNER_ADMIN_PIN;
+
+            if (entered === expectedPin) {
                 setPinSecurityState({ failedAttempts: 0, lockedUntil: 0 });
+                setAdminPinFeedback('পিন সঠিক! এডমিন প্যানেল খোলা হচ্ছে...', 'success');
                 isAdminLoggedIn = true;
                 resetAdminSessionTimer();
                 closeModal('admin-pin-modal');
@@ -2248,8 +2341,10 @@
                     lockedUntil: shouldLock ? now + PIN_LOCKOUT_MS : 0
                 });
                 if (shouldLock) {
+                    setAdminPinFeedback('৫ বার ভুল পিন! ৬০ সেকেন্ডের জন্য লক করা হয়েছে।', 'error');
                     showToast('৫ বার ভুল পিন! ৬০ সেকেন্ডের জন্য এডমিন পিন লক করা হয়েছে।', 'error');
                 } else {
+                    setAdminPinFeedback(`ভুল ৬-ডিজিট পিন! বাকি চেষ্টা: ${MAX_PIN_ATTEMPTS - nextAttempts}`, 'error');
                     showToast(`ভুল ৬-ডিজিট পিন! বাকি চেষ্টা: ${MAX_PIN_ATTEMPTS - nextAttempts}`, 'error');
                 }
                 if (pinInput) {
@@ -2511,27 +2606,27 @@
             document.addEventListener('click', (event) => {
                 try {
                     const target = event.target instanceof Element ? event.target : null;
-                    if (!target) return;
-
-                    const adminActionBtn = target.closest('[data-admin-action="status"]');
-                    if (adminActionBtn) {
-                        const ordId = adminActionBtn.getAttribute('data-order-id');
-                        const nextSt = adminActionBtn.getAttribute('data-status');
-                        if (ordId && nextSt) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            adminSetOrderStatus(ordId, nextSt);
-                        }
+                    const pinDigitBtn = target.closest('[data-pin-digit]');
+                    if (pinDigitBtn) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        appendAdminPinDigit(pinDigitBtn.getAttribute('data-pin-digit'));
                         return;
                     }
 
-                    const copyOrderBtn = target.closest('[data-copy-order-id]');
-                    if (copyOrderBtn) {
-                        const ordId = copyOrderBtn.getAttribute('data-copy-order-id');
-                        if (ordId) {
-                            event.preventDefault();
-                            copyTextValue(ordId, `Order ID (${ordId}) কপি হয়েছে!`);
-                        }
+                    const pinClearBtn = target.closest('[data-pin-clear]');
+                    if (pinClearBtn) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        clearAdminPinInput();
+                        return;
+                    }
+
+                    const pinBackspaceBtn = target.closest('[data-pin-backspace]');
+                    if (pinBackspaceBtn) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        backspaceAdminPinDigit();
                         return;
                     }
 
