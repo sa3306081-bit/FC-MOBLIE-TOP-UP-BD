@@ -756,8 +756,8 @@
             { id: 'sp_reg', name: 'Star Pass (Regular)', category: 'Star Pass', price: 1325, badge: 'Season' },
             { id: 'sp_prem', name: 'Star Pass Premium', category: 'Star Pass', price: 2600, badge: 'VIP' },
 
-            { id: 'gems_500', name: '500 Gems Pack', category: 'Gems & Packs', price: 210, badge: 'Gems' },
-            { id: 'gems_1200', name: '1,200 Gems Pack', category: 'Gems & Packs', price: 460, badge: 'Popular' }
+            { id: 'gems_500', name: '500 Gems Pack', category: 'Gems & Packs', price: available false, badge: 'Gems' },
+            { id: 'gems_1200', name: '1,200 Gems Pack', category: 'Gems & Packs', price: available false, badge: 'Popular' }
         ];
 
         const memoryStore = {};
@@ -865,7 +865,7 @@
         let isSpinning = false;
         let spinFallbackTimer = null;
         let countdownTimer = null;
-
+        const today = getTodayKey(); if (safeGet('last_spin_date') !== today) {   safeRemove('fc_store_guest_discount_v6');   safeRemove('fc_store_spin_history_v6');   safeSet('last_spin_date', today); }  
         function persistAllState() {
             try {
                 if (currentUser && users.length > 0) {
