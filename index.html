@@ -21,7 +21,6 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
-        // Safely configure Tailwind CSS when available
         try {
             if (typeof tailwind !== 'undefined') {
                 tailwind.config = {
@@ -42,6 +41,9 @@
     </script>
 
     <style>
+        /* =====================================================================
+           CORE OBSIDIAN THEME & NEON SURFACE TOKENS
+           ===================================================================== */
         html,
         body {
             background-color: #000000;
@@ -51,88 +53,376 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Pure obsidian black (#000000 / #050507) with vibrant neon radial accents */
         .obsidian-bg {
             background-color: #000000;
             background-image:
-                radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.2), transparent 34%),
-                radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.2), transparent 36%),
-                radial-gradient(circle at 50% 48%, rgba(34, 211, 238, 0.11), transparent 45%),
-                radial-gradient(circle at 85% 86%, rgba(168, 85, 247, 0.2), transparent 40%),
-                radial-gradient(circle at 15% 86%, rgba(251, 191, 36, 0.15), transparent 38%);
+                radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.08), transparent 36%),
+                radial-gradient(circle at 88% 14%, rgba(236, 72, 153, 0.07), transparent 38%),
+                radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.06), transparent 42%);
         }
 
         .obsidian-panel {
-            background: linear-gradient(160deg, #07070B 0%, #030305 100%);
-            border: 1px solid rgba(34, 211, 238, 0.28);
-            box-shadow:
-                0 18px 42px -16px rgba(0, 0, 0, 1),
-                0 0 24px -12px rgba(168, 85, 247, 0.35);
-        }
-
-        .pkg-card-item {
-            background: linear-gradient(165deg, #08080D 0%, #030304 100%);
-            border: 1px solid rgba(16, 185, 129, 0.36);
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .pkg-card-item:hover {
-            transform: translateY(-3px);
-            border-color: #22D3EE;
-            box-shadow:
-                0 14px 30px -10px rgba(0, 0, 0, 1),
-                0 0 22px -6px rgba(34, 211, 238, 0.55);
-        }
-
-        /* Prevent nested icons/spans/text inside interactive elements from intercepting hit-tests */
-        [data-action] svg,
-        [data-action] i,
-        [data-action] span {
-            pointer-events: none;
-        }
-
-        .pkg-option-chip.is-selected {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(34, 211, 238, 0.32));
-            border-color: #22D3EE;
-            color: #FFFFFF;
-            box-shadow: 0 0 18px -4px rgba(34, 211, 238, 0.75);
-        }
-
-        .colorful-brand-gradient {
-            background: linear-gradient(110deg, #34D399 0%, #22D3EE 25%, #FBBF24 52%, #EC4899 78%, #C084FC 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            background-color: #050507;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 30px rgba(0, 0, 0, 0.65);
         }
 
         .neon-btn-emerald {
-            background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
-            color: #000000;
-            box-shadow: 0 0 18px -4px rgba(16, 185, 129, 0.75);
+            background: linear-gradient(135deg, #10b981 0%, #22d3ee 100%);
+            color: #020608;
+            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.28);
         }
 
         .neon-btn-amber {
-            background: linear-gradient(135deg, #FBBF24 0%, #FB923C 50%, #EC4899 100%);
-            color: #000000;
-            box-shadow: 0 0 18px -4px rgba(251, 191, 36, 0.75);
+            background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+            color: #090502;
+            box-shadow: 0 4px 18px rgba(251, 191, 36, 0.28);
         }
 
         .neon-btn-violet {
-            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
-            color: #FFFFFF;
-            box-shadow: 0 0 18px -4px rgba(168, 85, 247, 0.75);
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(168, 85, 247, 0.28);
+        }
+
+        .pkg-option-chip.is-selected {
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(16, 185, 129, 0.2));
+            border-color: #22d3ee;
+            color: #ffffff;
+            box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35);
+        }
+
+        .pkg-card-item {
+            background-color: #050507;
+            border-width: 1px;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .pkg-card-item:not(.is-unavailable):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+        }
+
+        .pkg-card-item.is-unavailable {
+            background-color: #080507;
+            border-color: rgba(244, 63, 94, 0.35);
+            opacity: 0.78;
+            cursor: not-allowed;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
         .wheel-pointer {
             width: 0;
             height: 0;
-            border-left: 14px solid transparent;
-            border-right: 14px solid transparent;
-            border-top: 24px solid #FBBF24;
-            filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.75));
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 22px solid #fbbf24;
+            filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.55));
         }
 
-        .no-scrollbar::-webkit-scrollbar {
+        /* =====================================================================
+           PSYCHOLOGY-TUNED GPU-COMPOSITABLE EDGE-TO-EDGE RGB LIGHTING (#rgb-edge-lighting)
+           Color psychology for high-trust instant gaming top-ups:
+           - Electric Cyan (#22d3ee) & Emerald (#10b981): speed, trust, instant delivery
+           - Warm Gold/Amber (#fbbf24 / #f59e0b): excitement, spin rewards, value
+           - Soft Violet/Magenta (#a855f7 / #ec4899): premium gaming depth & focus
+           Uses only transform & opacity on GPU layers with a gentle outer ambient aura
+           and strict performance guards for low-spec / 4GB RAM devices.
+           ===================================================================== */
+        #rgb-edge-lighting {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 35;
+            contain: strict;
+            transform: translateZ(0);
+        }
+
+        .rgb-edge-bar {
+            position: fixed;
+            pointer-events: none;
+            transform: translateZ(0);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+
+        .rgb-edge-top,
+        .rgb-edge-bottom {
+            left: 0;
+            right: 0;
+            height: 6.5px;
+            background: linear-gradient(
+                90deg,
+                #10b981 0%,
+                #22d3ee 22%,
+                #38bdf8 42%,
+                #fbbf24 62%,
+                #ec4899 82%,
+                #a855f7 100%
+            );
+            opacity: 0.84;
+        }
+
+        .rgb-edge-left,
+        .rgb-edge-right {
+            top: 0;
+            bottom: 0;
+            width: 6.5px;
+            background: linear-gradient(
+                180deg,
+                #22d3ee 0%,
+                #10b981 26%,
+                #fbbf24 52%,
+                #ec4899 78%,
+                #a855f7 100%
+            );
+            opacity: 0.78;
+        }
+
+        @media (min-width: 768px) {
+            .rgb-edge-top,
+            .rgb-edge-bottom {
+                height: 8.5px;
+            }
+            .rgb-edge-left,
+            .rgb-edge-right {
+                width: 8.5px;
+            }
+        }
+
+        /* Soft outer edge-hugging ambient halo without expensive blur filters */
+        .rgb-edge-top::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            height: 14px;
+            background: linear-gradient(
+                180deg,
+                rgba(34, 211, 238, 0.24) 0%,
+                rgba(16, 185, 129, 0.08) 55%,
+                transparent 100%
+            );
+        }
+
+        .rgb-edge-bottom::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            height: 14px;
+            background: linear-gradient(
+                0deg,
+                rgba(251, 191, 36, 0.22) 0%,
+                rgba(236, 72, 153, 0.08) 55%,
+                transparent 100%
+            );
+        }
+
+        .rgb-edge-left::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 100%;
+            width: 12px;
+            background: linear-gradient(
+                90deg,
+                rgba(16, 185, 129, 0.18) 0%,
+                transparent 100%
+            );
+        }
+
+        .rgb-edge-right::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 100%;
+            width: 12px;
+            background: linear-gradient(
+                270deg,
+                rgba(168, 85, 247, 0.2) 0%,
+                transparent 100%
+            );
+        }
+
+        .rgb-edge-top {
+            top: 0;
+            transform-origin: left center;
+            animation: rgbPsychologySweepTop 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .rgb-edge-bottom {
+            bottom: 0;
+            transform-origin: right center;
+            animation: rgbPsychologySweepBottom 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .rgb-edge-left {
+            left: 0;
+            transform-origin: center top;
+            animation: rgbPsychologyBreathLeft 9.5s ease-in-out infinite;
+        }
+
+        .rgb-edge-right {
+            right: 0;
+            transform-origin: center bottom;
+            animation: rgbPsychologyBreathRight 9.5s ease-in-out infinite;
+        }
+
+        @keyframes rgbPsychologySweepTop {
+            0% {
+                transform: translate3d(-10%, 0, 0) scaleX(1.2);
+                opacity: 0.72;
+            }
+            50% {
+                transform: translate3d(10%, 0, 0) scaleX(1.2);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate3d(-10%, 0, 0) scaleX(1.2);
+                opacity: 0.72;
+            }
+        }
+
+        @keyframes rgbPsychologySweepBottom {
+            0% {
+                transform: translate3d(10%, 0, 0) scaleX(1.2);
+                opacity: 0.72;
+            }
+            50% {
+                transform: translate3d(-10%, 0, 0) scaleX(1.2);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate3d(10%, 0, 0) scaleX(1.2);
+                opacity: 0.72;
+            }
+        }
+
+        @keyframes rgbPsychologyBreathLeft {
+            0%, 100% {
+                transform: translate3d(0, -5%, 0) scaleY(1.1);
+                opacity: 0.66;
+            }
+            50% {
+                transform: translate3d(0, 5%, 0) scaleY(1.1);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes rgbPsychologyBreathRight {
+            0%, 100% {
+                transform: translate3d(0, 5%, 0) scaleY(1.1);
+                opacity: 0.66;
+            }
+            50% {
+                transform: translate3d(0, -5%, 0) scaleY(1.1);
+                opacity: 0.9;
+            }
+        }
+
+        /* Low-power / reduced-motion guard so standard & 4GB RAM devices stay smooth */
+        @media (prefers-reduced-motion: reduce) {
+            .rgb-edge-bar,
+            .animate-pulse {
+                animation: none !important;
+                transition: none !important;
+            }
+            .rgb-edge-top,
+            .rgb-edge-bottom,
+            .rgb-edge-left,
+            .rgb-edge-right {
+                opacity: 0.55;
+            }
+        }
+
+        html.low-power-mode .rgb-edge-bar,
+        html.low-power-mode .animate-pulse {
+            animation: none !important;
+        }
+
+        html.low-power-mode .rgb-edge-top,
+        html.low-power-mode .rgb-edge-bottom,
+        html.low-power-mode .rgb-edge-left,
+        html.low-power-mode .rgb-edge-right {
+            opacity: 0.52;
+            transform: translateZ(0);
+        }
+
+        html.low-power-mode .rgb-edge-bar::before,
+        html.low-power-mode .rgb-edge-bar::after {
             display: none;
+        }
+
+        /* =====================================================================
+           LIGHTWEIGHT GPU-FRIENDLY RGB COLOR FLOW FOR 'SIFX TOP UP' BRAND TITLE
+           Uses background-size + background-position shift and subtle filter
+           drop-shadow (no heavy per-frame box-shadow or layout repaints).
+           ===================================================================== */
+        .colorful-brand-gradient {
+            display: inline-block;
+            background-image: linear-gradient(
+                90deg,
+                #22d3ee 0%,
+                #10b981 18%,
+                #fbbf24 38%,
+                #f472b6 58%,
+                #a855f7 78%,
+                #38bdf8 100%
+            );
+            background-size: 240% 100%;
+            background-position: 0% 50%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.24));
+            transform: translateZ(0);
+            will-change: background-position, filter;
+            animation: sifxBrandRgbFlow 6.5s linear infinite;
+        }
+
+        @keyframes sifxBrandRgbFlow {
+            0% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.26));
+            }
+            33% {
+                background-position: 50% 50%;
+                filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.24));
+            }
+            66% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 7px rgba(168, 85, 247, 0.26));
+            }
+            100% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.26));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .colorful-brand-gradient {
+                animation: none !important;
+                background-position: 25% 50%;
+                filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.2));
+            }
+        }
+
+        html.low-power-mode .colorful-brand-gradient {
+            animation: none !important;
+            background-position: 25% 50%;
+            filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.18));
         }
 
         input[type=number]::-webkit-inner-spin-button,
@@ -144,20 +434,28 @@
 </head>
 <body class="obsidian-bg text-white min-h-screen flex flex-col selection:bg-cyan-400 selection:text-black overflow-x-hidden">
 
+    <!-- Lightweight GPU-Composited Edge-to-Edge RGB Border Lighting -->
+    <div id="rgb-edge-lighting" aria-hidden="true">
+        <div class="rgb-edge-bar rgb-edge-top"></div>
+        <div class="rgb-edge-bar rgb-edge-right"></div>
+        <div class="rgb-edge-bar rgb-edge-bottom"></div>
+        <div class="rgb-edge-bar rgb-edge-left"></div>
+    </div>
+
     <!-- Toast Notifications Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-[95] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
     <!-- =====================================================================
          1. MOBILE-SAFE NON-OVERLAPPING HEADER & ACTION BAR
          ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-xl border-b border-cyan-400/25">
+    <header class="sticky top-0 z-40 bg-black/95 border-b border-cyan-400/25">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <!-- Brand Identity -->
             <div class="flex items-center gap-3 min-w-0">
                 <button
                     type="button"
                     data-action="go-store"
-                    class="w-10 h-10 rounded-xl bg-[#050507] border border-amber-400/80 shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0 cursor-pointer hover:border-cyan-300 transition-colors"
+                    class="w-10 h-10 rounded-xl bg-[#050507] border border-amber-400/80 flex items-center justify-center shrink-0 cursor-pointer hover:border-cyan-300 transition-colors"
                     aria-label="SIFX TOP UP হোম"
                 >
                     <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -175,16 +473,16 @@
                             SIFX TOP UP
                         </span>
                         <span class="hidden md:inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/45 whitespace-nowrap shrink-0">
-                            BD GAMING STORE
+                            বাংলাদেশ গেমিং টপ-আপ স্টোর
                         </span>
                     </div>
                     <p class="text-[11px] sm:text-xs font-medium text-cyan-200/90 truncate">
-                        FC Points • Silver Points • Star Pass
+                        FC Points • Silver Points
                     </p>
                 </button>
             </div>
 
-            <!-- Wrapping Action Bar (No Overlapping Controls on Mobile) -->
+            <!-- Wrapping Action Bar -->
             <div class="flex flex-wrap items-center gap-2">
                 <!-- Order Status Button -->
                 <button
@@ -200,7 +498,7 @@
                     <span id="header-order-status-count" class="bg-emerald-400 text-black font-display font-extrabold text-[11px] px-1.5 py-0.5 rounded-full whitespace-nowrap shrink-0">0</span>
                 </button>
 
-                <!-- BD Time Window Badge (1:00 PM - 9:30 PM) -->
+                <!-- BD Time Window Badge -->
                 <span
                     id="header-bd-window-badge"
                     class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-200 border border-cyan-400/45 whitespace-nowrap shrink-0"
@@ -217,12 +515,12 @@
                     data-action="open-admin-gate"
                     title="এডমিন কন্ট্রোল প্যানেল (PIN: 786550)"
                     aria-label="এডমিন কন্ট্রোল প্যানেল পিন গেট"
-                    class="w-9 h-9 rounded-xl bg-[#050507] hover:bg-amber-500/20 border border-amber-400/75 hover:border-amber-300 text-amber-300 flex items-center justify-center whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 shadow-md shadow-amber-500/20"
+                    class="w-9 h-9 rounded-xl bg-[#050507] hover:bg-amber-500/20 border border-amber-400/75 hover:border-amber-300 text-amber-300 flex items-center justify-center whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95"
                 >
                     <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
                 </button>
 
-                <!-- 24-Hour Lucky Spin Trigger (৳1 / ৳2 ছাড়) -->
+                <!-- 24-Hour Lucky Spin Trigger -->
                 <button
                     type="button"
                     id="header-spin-btn"
@@ -283,10 +581,10 @@
                         </h1>
 
                         <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
-                            যেকোনো <strong class="text-amber-300">প্যাকেজ অপশনে</strong> ক্লিক করে প্যাকেজ দেখুন। প্যাকেজ সিলেক্ট করার পর <strong class="text-emerald-300">আপনার ফোন নাম্বার</strong> এবং <strong class="text-pink-300">গেম ইউ আই ডি</strong> দিয়ে নগদ বা উপায়ে অর্ডার সম্পন্ন করুন। সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong>।
+                            যেকোনো <strong class="text-amber-300">প্যাকেজ অপশনে</strong> ক্লিক করে প্যাকেজ দেখুন। প্যাকেজ কেনার আগে <strong class="text-violet-300">সাইন আপ বা লগইন</strong> করুন; তারপর <strong class="text-emerald-300">আপনার ফোন নাম্বার</strong> ও <strong class="text-pink-300">গেম ইউ আই ডি</strong> দিয়ে নগদ বা উপায়ে অর্ডার সম্পন্ন করুন। সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong>।
                         </p>
 
-                        <!-- Category Option Pills -->
+                        <!-- Category Option Pills (ONLY "সব", "FC Points", "Silver Points") -->
                         <div id="hero-package-pills" class="pt-1 flex flex-wrap items-center gap-2">
                             <button
                                 type="button"
@@ -311,14 +609,6 @@
                                 class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-amber-300 border border-amber-400/45 transition-all cursor-pointer"
                             >
                                 Silver Points
-                            </button>
-                            <button
-                                type="button"
-                                data-action="select-category"
-                                data-category="Star Pass"
-                                class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-pink-300 border border-pink-400/45 transition-all cursor-pointer"
-                            >
-                                Star Pass
                             </button>
                         </div>
 
@@ -398,7 +688,7 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-cyan-500/20">
                     <div>
                         <h2 id="catalog-heading" class="text-lg sm:text-xl font-extrabold text-cyan-300">সব প্যাকেজসমূহ • BG ON • বিজি অন</h2>
-                        <p class="text-xs text-slate-300 mt-0.5">সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong> • প্যাকেজ সিলেক্ট করার পর ফোন নাম্বার ও গেম ইউ আই ডি চাওয়া হবে</p>
+                        <p class="text-xs text-slate-300 mt-0.5">সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong> • প্যাকেজ কিনতে <strong class="text-violet-300">সাইন আপ বা লগইন</strong> আবশ্যক</p>
                     </div>
 
                     <div class="flex items-center gap-2 w-full md:w-auto">
@@ -418,7 +708,7 @@
                     </div>
                 </div>
 
-                <!-- Category Filter Tabs -->
+                <!-- Category Filter Tabs (ONLY "সব", "FC Points", "Silver Points") -->
                 <div id="category-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                     <button type="button" data-action="select-category" data-category="ALL" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap neon-btn-emerald cursor-pointer">
                         সব
@@ -428,9 +718,6 @@
                     </button>
                     <button type="button" data-action="select-category" data-category="Silver Points" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40 cursor-pointer">
                         Silver Points
-                    </button>
-                    <button type="button" data-action="select-category" data-category="Star Pass" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-pink-300 border border-pink-500/40 cursor-pointer">
-                        Star Pass
                     </button>
                 </div>
 
@@ -486,7 +773,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <a
-                        href="https://t.me/Fcmoblietopupbd"
+                        href="https://t.me/SIFXTOPUP"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="bg-black hover:bg-cyan-950/40 border border-cyan-400/45 hover:border-cyan-300 rounded-2xl p-4 flex items-center justify-between gap-3 transition-all group"
@@ -497,7 +784,7 @@
                             </div>
                             <div>
                                 <span class="text-[11px] text-slate-300 block">অফিসিয়াল টেলিগ্রাম সাপোর্ট</span>
-                                <strong class="font-display text-sm text-cyan-300">@Fcmoblietopupbd</strong>
+                                <strong class="font-display text-sm text-cyan-300">@SIFXTOPUP</strong>
                             </div>
                         </div>
                         <i data-lucide="external-link" class="w-4 h-4 text-cyan-300 group-hover:translate-x-0.5 transition-transform"></i>
@@ -639,7 +926,7 @@
                 <!-- Package Editor -->
                 <div class="bg-black border border-neutral-800 rounded-2xl p-4 sm:p-5 space-y-4">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-base font-bold text-cyan-300">প্যাকেজের দাম ও নাম আপডেট</h3>
+                        <h3 class="text-base font-bold text-cyan-300">প্যাকেজের দাম, নাম ও স্ট্যাটাস আপডেট</h3>
                         <button
                             type="button"
                             data-action="admin-save-packages"
@@ -691,11 +978,11 @@
     </footer>
 
     <!-- =====================================================================
-         3. MODALS (CHECKOUT, LUCKY SPIN, ORDER STATUS, ADMIN PIN, AUTH)
+         3. MODALS
          ===================================================================== -->
 
-    <!-- CHECKOUT MODAL (SHOWN AFTER PACKAGE SELECTION; REQUIRES PHONE & UID) -->
-    <div id="checkout-modal" data-modal-backdrop="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" data-modal-backdrop="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-4 overflow-y-auto">
         <div class="obsidian-panel border border-cyan-400/45 rounded-3xl max-w-md w-full p-5 sm:p-6 my-auto">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
                 <div>
@@ -740,7 +1027,6 @@
             </div>
 
             <form id="checkout-order-form" class="space-y-3.5 mt-4">
-                <!-- Nagad & Upay Selector -->
                 <div>
                     <label class="block text-xs font-bold text-cyan-200 mb-1.5">পেমেন্ট মাধ্যম নির্বাচন করুন (নগদ / উপায়)</label>
                     <div class="grid grid-cols-2 gap-2.5">
@@ -765,7 +1051,6 @@
                     </div>
                 </div>
 
-                <!-- Target Number Box -->
                 <div class="bg-black border border-amber-400/45 rounded-xl p-3 flex items-center justify-between gap-2">
                     <div>
                         <span id="checkout-target-label" class="text-[11px] text-slate-300 block">নগদ পার্সোনাল নম্বরে Send Money করুন:</span>
@@ -781,7 +1066,6 @@
                     </button>
                 </div>
 
-                <!-- Required: আপনার ফোন নাম্বার -->
                 <div>
                     <label class="block text-xs font-bold text-emerald-300 mb-1">আপনার ফোন নাম্বার *</label>
                     <input
@@ -793,7 +1077,6 @@
                     />
                 </div>
 
-                <!-- Required: গেম ইউ আই ডি -->
                 <div>
                     <label class="block text-xs font-bold text-amber-300 mb-1">গেম ইউ আই ডি (Player UID) *</label>
                     <input
@@ -805,7 +1088,6 @@
                     />
                 </div>
 
-                <!-- Required: Transaction ID -->
                 <div>
                     <label class="block text-xs font-bold text-pink-300 mb-1">ট্রানজেকশন আইডি (Transaction ID) *</label>
                     <input
@@ -829,8 +1111,8 @@
         </div>
     </div>
 
-    <!-- 24-HOUR LUCKY SPIN WHEEL MODAL (RESTRICTED STRICTLY TO ৳১ ছাড় OR ৳২ ছাড়) -->
-    <div id="spin-modal" data-modal-backdrop="spin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <!-- 24-HOUR LUCKY SPIN WHEEL MODAL -->
+    <div id="spin-modal" data-modal-backdrop="spin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-4 overflow-y-auto">
         <div class="obsidian-panel border border-pink-400/45 rounded-3xl max-w-lg w-full p-5 sm:p-6 my-auto space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
                 <div>
@@ -855,7 +1137,7 @@
 
             <div class="flex flex-col items-center justify-center py-1">
                 <div class="wheel-pointer -mb-2 z-10"></div>
-                <div class="relative w-[260px] h-[260px] sm:w-[290px] sm:h-[290px] rounded-full p-2 bg-gradient-to-br from-amber-400 via-pink-500 to-cyan-400 shadow-2xl">
+                <div class="relative w-[260px] h-[260px] sm:w-[290px] sm:h-[290px] rounded-full p-2 bg-gradient-to-br from-amber-400 via-pink-500 to-cyan-400">
                     <div id="wheel-rotator" class="w-full h-full rounded-full overflow-hidden">
                         <canvas id="spin-wheel-canvas" width="290" height="290" class="w-full h-full block rounded-full"></canvas>
                     </div>
@@ -863,7 +1145,7 @@
                         type="button"
                         id="wheel-center-spin-btn"
                         data-action="trigger-spin"
-                        class="absolute inset-0 m-auto w-14 h-14 rounded-full neon-btn-amber text-black font-display font-extrabold text-xs shadow-xl border-2 border-black flex items-center justify-center cursor-pointer"
+                        class="absolute inset-0 m-auto w-14 h-14 rounded-full neon-btn-amber text-black font-display font-extrabold text-xs border-2 border-black flex items-center justify-center cursor-pointer"
                     >
                         SPIN
                     </button>
@@ -890,7 +1172,7 @@
     </div>
 
     <!-- ORDER STATUS & ID VERIFICATION MODAL -->
-    <div id="order-status-modal" data-modal-backdrop="order-status-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div id="order-status-modal" data-modal-backdrop="order-status-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-5 overflow-y-auto">
         <div class="obsidian-panel border border-emerald-400/45 rounded-3xl max-w-2xl w-full p-5 sm:p-6 my-auto max-h-[88vh] flex flex-col gap-4">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800 shrink-0">
                 <div>
@@ -925,8 +1207,8 @@
         </div>
     </div>
 
-    <!-- 6-DIGIT PIN GATE MODAL FOR ADMIN CONTROL PANEL (PIN: 786550) -->
-    <div id="admin-pin-modal" data-modal-backdrop="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <!-- 6-DIGIT PIN GATE MODAL FOR ADMIN CONTROL PANEL -->
+    <div id="admin-pin-modal" data-modal-backdrop="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
         <div class="obsidian-panel border border-amber-400/50 rounded-3xl max-w-sm w-full p-5 sm:p-6">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
                 <div class="flex items-center gap-2">
@@ -962,10 +1244,13 @@
     </div>
 
     <!-- SIGN UP / LOGIN MODAL -->
-    <div id="auth-modal" data-modal-backdrop="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div id="auth-modal" data-modal-backdrop="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
         <div class="obsidian-panel border border-violet-400/45 rounded-3xl max-w-sm w-full p-5 sm:p-6">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
-                <h3 class="text-base font-extrabold text-violet-300">প্লেয়ার অ্যাকাউন্ট</h3>
+                <div>
+                    <h3 class="text-base font-extrabold text-violet-300">প্লেয়ার অ্যাকাউন্ট</h3>
+                    <p id="auth-gate-notice" class="text-[11px] text-amber-300 mt-0.5">প্যাকেজ কিনতে আগে সাইন আপ বা লগইন করুন</p>
+                </div>
                 <button type="button" data-action="close-modal" data-modal-id="auth-modal" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-neutral-900 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -1030,7 +1315,7 @@
     </div>
 
     <!-- =====================================================================
-         4. APPLICATION LOGIC (SINGLE DELEGATED CLICK & SUBMIT HANDLERS)
+         4. APPLICATION LOGIC
          ===================================================================== -->
     <script>
         // --- Defensive Storage & Runtime Guards ---
@@ -1043,7 +1328,7 @@
                     return val !== null ? val : defaultValue;
                 }
             } catch (err) {
-                // Fallback to in-memory storage
+                // Fallback to in-memory map
             }
             return Object.prototype.hasOwnProperty.call(fallbackStorageMap, key)
                 ? fallbackStorageMap[key]
@@ -1057,7 +1342,7 @@
                     return;
                 }
             } catch (err) {
-                // Fallback to in-memory storage
+                // Fallback to in-memory map
             }
             fallbackStorageMap[key] = String(value);
         }
@@ -1078,17 +1363,17 @@
                     lucide.createIcons();
                 }
             } catch (err) {
-                // Safe no-op if Lucide is unavailable
+                // Safe guard
             }
         }
 
         function triggerConfettiBurst() {
             try {
                 if (typeof confetti === 'function') {
-                    confetti({ particleCount: 65, spread: 70, origin: { y: 0.7 } });
+                    confetti({ particleCount: 50, spread: 65, origin: { y: 0.7 } });
                 }
             } catch (err) {
-                // Safe no-op if canvas-confetti is unavailable
+                // Safe guard
             }
         }
 
@@ -1101,15 +1386,67 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // --- Package Catalog (Deduplicated; NO '40+40 FC Points'; All 'BG ON • বিজি অন') ---
-        const PACKAGE_CATEGORIES = ['FC Points', 'Silver Points', 'Star Pass'];
+        // --- Low-Power / Standard Device Performance Guard ---
+        function applyDevicePerformanceGuard() {
+            try {
+                const reducedMotion = typeof window.matchMedia === 'function' &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const lowCores = typeof navigator !== 'undefined' &&
+                    typeof navigator.hardwareConcurrency === 'number' &&
+                    navigator.hardwareConcurrency > 0 &&
+                    navigator.hardwareConcurrency <= 4;
+                const lowMemory = typeof navigator !== 'undefined' &&
+                    typeof navigator.deviceMemory === 'number' &&
+                    navigator.deviceMemory > 0 &&
+                    navigator.deviceMemory <= 4;
+                const saveData = typeof navigator !== 'undefined' &&
+                    navigator.connection &&
+                    Boolean(navigator.connection.saveData);
+
+                if (reducedMotion || lowCores || lowMemory || saveData) {
+                    document.documentElement.classList.add('low-power-mode');
+                }
+            } catch (err) {
+                // Safe guard
+            }
+        }
+
+        // --- Package Catalog (ONLY 'FC Points' & 'Silver Points'; Star Pass completely removed) ---
+        const PACKAGE_STORAGE_KEY = 'sifx_packages_v15';
+        const PACKAGE_CATEGORIES = ['FC Points', 'Silver Points'];
+        const UNAVAILABLE_PACKAGE_IDS = new Set([
+            'pkg_fc_5750',
+            'pkg_fc_12000',
+            'pkg_slv_4999',
+            'pkg_slv_9999'
+        ]);
+
+        function isForbiddenPackage(item) {
+            const idKey = String(item && item.id ? item.id : '').toLowerCase();
+            const catKey = normalizeSearchKey(item && item.category ? item.category : '');
+            const nameKey = normalizeSearchKey(item && item.name ? item.name : '');
+            const bnKey = normalizeSearchKey(item && item.bnLabel ? item.bnLabel : '');
+            const isFortyForty =
+                idKey.includes('40_40') ||
+                idKey.includes('40+40') ||
+                nameKey.includes('40 40') ||
+                bnKey.includes('৪০ ৪০') ||
+                bnKey.includes('৪০+৪০');
+            const isStarPass =
+                idKey.includes('star') ||
+                catKey.includes('star') ||
+                catKey.includes('pass') ||
+                catKey.includes('স্টার পাস') ||
+                nameKey.includes('star pass') ||
+                bnKey.includes('স্টার পাস');
+            return isFortyForty || isStarPass;
+        }
 
         function normalizeCategory(cat) {
             const raw = String(cat || '').trim();
             if (PACKAGE_CATEGORIES.includes(raw)) return raw;
             const lower = raw.toLowerCase();
             if (lower.includes('silver') || lower.includes('সিলভার')) return 'Silver Points';
-            if (lower.includes('star') || lower.includes('pass') || lower.includes('পাস')) return 'Star Pass';
             return 'FC Points';
         }
 
@@ -1120,17 +1457,25 @@
                 .trim();
         }
 
-        function isForbiddenFortyFortyPackage(item) {
-            const idKey = String(item && item.id ? item.id : '').toLowerCase();
-            const nameKey = normalizeSearchKey(item && item.name ? item.name : '');
-            const bnKey = normalizeSearchKey(item && item.bnLabel ? item.bnLabel : '');
-            return (
-                idKey.includes('40_40') ||
-                idKey.includes('40+40') ||
-                nameKey.includes('40 40') ||
-                bnKey.includes('৪০ ৪০') ||
-                bnKey.includes('৪০+৪০')
-            );
+        function isPackageUnavailable(item) {
+            if (!item) return true;
+            if (item.available === false) return true;
+            const idKey = String(item.id || '').toLowerCase();
+            if (UNAVAILABLE_PACKAGE_IDS.has(idKey)) return true;
+            const nameKey = normalizeSearchKey(item.name);
+            if (
+                nameKey === '4999 silver' ||
+                nameKey === '4999 silver points' ||
+                nameKey === '9999 silver' ||
+                nameKey === '9999 silver points' ||
+                nameKey === '5750 points' ||
+                nameKey === '5750 fc points' ||
+                nameKey === '12000 points' ||
+                nameKey === '12000 fc points'
+            ) {
+                return true;
+            }
+            return false;
         }
 
         const REFERENCE_PRICE_BY_KEY = {
@@ -1192,6 +1537,28 @@
             return null;
         }
 
+        function enforceCatalogPricingRules(list) {
+            return (Array.isArray(list) ? list : [])
+                .filter(pkg => !isForbiddenPackage(pkg))
+                .map(pkg => {
+                    const copy = { ...pkg };
+                    const idKey = String(copy.id || '').toLowerCase();
+                    const nameKey = normalizeSearchKey(copy.name);
+                    if (idKey.includes('slv_999') || nameKey === '999 silver' || nameKey === '999 silver points') {
+                        copy.price = 1390;
+                    } else if (idKey.includes('slv_1999') || nameKey === '1999 silver' || nameKey === '1999 silver points') {
+                        copy.price = 2750;
+                    }
+                    const unavail = isPackageUnavailable(copy);
+                    copy.available = !unavail;
+                    copy.bgStatus = unavail ? 'NOT AVAILABLE' : 'BG ON • বিজি অন';
+                    if (unavail) {
+                        copy.badge = 'NOT AVAILABLE';
+                    }
+                    return copy;
+                });
+        }
+
         function deduplicatePackages(list) {
             const seenIds = new Set();
             const seenNames = new Set();
@@ -1199,7 +1566,7 @@
 
             (Array.isArray(list) ? list : []).forEach(item => {
                 if (!item || typeof item !== 'object') return;
-                if (isForbiddenFortyFortyPackage(item)) return;
+                if (isForbiddenPackage(item)) return;
 
                 const cleanName = String(item.name || '').trim();
                 const cleanBnLabel = String(item.bnLabel || '').trim();
@@ -1213,6 +1580,7 @@
 
                 const refPrice = resolveReferencePrice({ id: idKey, name: cleanName });
                 const resolvedPrice = refPrice !== null ? refPrice : Math.max(1, Number(item.price) || 50);
+                const unavailable = isPackageUnavailable({ ...item, id: idKey, name: cleanName });
 
                 uniqueList.push({
                     id: idKey,
@@ -1220,32 +1588,31 @@
                     bnLabel: cleanBnLabel,
                     category: normalizeCategory(item.category),
                     price: resolvedPrice,
-                    badge: String(item.badge || '').trim(),
-                    bgStatus: 'BG ON • বিজি অন'
+                    badge: unavailable ? 'NOT AVAILABLE' : String(item.badge || '').trim(),
+                    available: !unavailable,
+                    bgStatus: unavailable ? 'NOT AVAILABLE' : 'BG ON • বিজি অন'
                 });
             });
 
-            return uniqueList;
+            return enforceCatalogPricingRules(uniqueList);
         }
 
         const DEFAULT_PACKAGES = [
-            { id: 'pkg_fc_39', name: '39 FC Points', bnLabel: '৩৯ এফসি পয়েন্ট', category: 'FC Points', price: 50, badge: 'NEW', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_fc_40', name: '40 Points', bnLabel: '৪০ পয়েন্ট / ৪০ এফসি পয়েন্ট', category: 'FC Points', price: 50, badge: 'STARTER', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_fc_100', name: '100 Points', bnLabel: '১০০ পয়েন্ট / ১০০ এফসি পয়েন্ট', category: 'FC Points', price: 150, badge: 'POPULAR', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_fc_520', name: '520 Points', bnLabel: '৫২০ পয়েন্ট / ৫২০ এফসি পয়েন্ট', category: 'FC Points', price: 690, badge: 'HOT', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_fc_1070', name: '1070 Points', bnLabel: '১০৭০ পয়েন্ট / ১০৭০ এফসি পয়েন্ট', category: 'FC Points', price: 1390, badge: 'BEST', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_fc_2200', name: '2200 Points', bnLabel: '২২০০ পয়েন্ট / ২২০০ এফসি পয়েন্ট', category: 'FC Points', price: 2750, badge: 'PRO', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_fc_5750', name: '5750 Points', bnLabel: '৫৭৫০ পয়েন্ট / ৫৭৫০ এফসি পয়েন্ট', category: 'FC Points', price: 6900, badge: 'ELITE', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_fc_12000', name: '12000 Points', bnLabel: '১২০০০ পয়েন্ট / ১২০০০ এফসি পয়েন্ট', category: 'FC Points', price: 13600, badge: 'MEGA', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_39', name: '39 Silver', bnLabel: '৩৯ সিলভার / ৩৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 50, badge: 'STARTER', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_99', name: '99 Silver', bnLabel: '৯৯ সিলভার / ৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 150, badge: 'SILVER', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_499', name: '499 Silver', bnLabel: '৪৯৯ সিলভার / ৪৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 690, badge: 'POPULAR', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_999', name: '999 Silver', bnLabel: '৯৯৯ সিলভার / ৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 1390, badge: 'BEST', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_1999', name: '1999 Silver', bnLabel: '১৯৯৯ সিলভার / ১৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 2750, badge: 'PRO', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_4999', name: '4999 Silver', bnLabel: '৪৯৯৯ সিলভার / ৪৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 6900, badge: 'ELITE', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_9999', name: '9999 Silver', bnLabel: '৯৯৯৯ সিলভার / ৯৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 13600, badge: 'MEGA', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_star_std', name: 'Standard Star Pass', bnLabel: 'স্ট্যান্ডার্ড স্টার পাস', category: 'Star Pass', price: 1150, badge: 'PASS', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_star_vip', name: 'Premium Star Pass Bundle', bnLabel: 'প্রিমিয়াম স্টার পাস বান্ডেল', category: 'Star Pass', price: 2450, badge: 'VIP', bgStatus: 'BG ON • বিজি অন' }
+            { id: 'pkg_fc_39', name: '39 FC Points', bnLabel: '৩৯ এফসি পয়েন্ট', category: 'FC Points', price: 50, badge: 'NEW', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_fc_40', name: '40 Points', bnLabel: '৪০ পয়েন্ট / ৪০ এফসি পয়েন্ট', category: 'FC Points', price: 50, badge: 'STARTER', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_fc_100', name: '100 Points', bnLabel: '১০০ পয়েন্ট / ১০০ এফসি পয়েন্ট', category: 'FC Points', price: 150, badge: 'POPULAR', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_fc_520', name: '520 Points', bnLabel: '৫২০ পয়েন্ট / ৫২০ এফসি পয়েন্ট', category: 'FC Points', price: 690, badge: 'HOT', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_fc_1070', name: '1070 Points', bnLabel: '১০৭০ পয়েন্ট / ১০৭০ এফসি পয়েন্ট', category: 'FC Points', price: 1390, badge: 'BEST', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_fc_2200', name: '2200 Points', bnLabel: '২২০০ পয়েন্ট / ২২০০ এফসি পয়েন্ট', category: 'FC Points', price: 2750, badge: 'PRO', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_fc_5750', name: '5750 Points', bnLabel: '৫৭৫০ পয়েন্ট / ৫৭৫০ এফসি পয়েন্ট', category: 'FC Points', price: 6900, badge: 'NOT AVAILABLE', available: false, bgStatus: 'NOT AVAILABLE' },
+            { id: 'pkg_fc_12000', name: '12000 Points', bnLabel: '১২০০০ পয়েন্ট / ১২০০০ এফসি পয়েন্ট', category: 'FC Points', price: 13600, badge: 'NOT AVAILABLE', available: false, bgStatus: 'NOT AVAILABLE' },
+            { id: 'pkg_slv_39', name: '39 Silver', bnLabel: '৩৯ সিলভার / ৩৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 50, badge: 'STARTER', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_slv_99', name: '99 Silver', bnLabel: '৯৯ সিলভার / ৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 150, badge: 'SILVER', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_slv_499', name: '499 Silver', bnLabel: '৪৯৯ সিলভার / ৪৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 690, badge: 'POPULAR', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_slv_999', name: '999 Silver', bnLabel: '৯৯৯ সিলভার / ৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 1390, badge: 'BEST', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_slv_1999', name: '1999 Silver', bnLabel: '১৯৯৯ সিলভার / ১৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 2750, badge: 'PRO', available: true, bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_slv_4999', name: '4999 Silver', bnLabel: '৪৯৯৯ সিলভার / ৪৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 6900, badge: 'NOT AVAILABLE', available: false, bgStatus: 'NOT AVAILABLE' },
+            { id: 'pkg_slv_9999', name: '9999 Silver', bnLabel: '৯৯৯৯ সিলভার / ৯৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 13600, badge: 'NOT AVAILABLE', available: false, bgStatus: 'NOT AVAILABLE' }
         ];
 
         // --- Persistent State ---
@@ -1284,11 +1651,13 @@
             return null;
         }
 
-        let packagesCatalog = deduplicatePackages(
-            safeParseJSON(safeStorageGet('sifx_packages_v1', 'null'), DEFAULT_PACKAGES)
+        let packagesCatalog = enforceCatalogPricingRules(
+            deduplicatePackages(
+                safeParseJSON(safeStorageGet(PACKAGE_STORAGE_KEY, 'null'), DEFAULT_PACKAGES)
+            )
         );
         if (packagesCatalog.length === 0) {
-            packagesCatalog = deduplicatePackages(DEFAULT_PACKAGES);
+            packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(DEFAULT_PACKAGES));
         }
 
         let ordersList = safeParseJSON(safeStorageGet('sifx_orders_v1', '[]'), []);
@@ -1298,7 +1667,9 @@
         if (!Array.isArray(playerUsers)) playerUsers = [];
 
         let currentPlayer = safeParseJSON(safeStorageGet('sifx_current_user_v1', 'null'), null);
-        if (currentPlayer && typeof currentPlayer !== 'object') currentPlayer = null;
+        if (!currentPlayer || typeof currentPlayer !== 'object' || !currentPlayer.identifier) {
+            currentPlayer = null;
+        }
 
         let activeSpinDiscount = normalizeSpinDiscount(
             safeParseJSON(safeStorageGet('sifx_spin_discount_v1', 'null'), null)
@@ -1313,6 +1684,7 @@
         let selectedCategory = 'ALL';
         let selectedCheckoutMethod = 'Nagad';
         let activeCheckoutPackage = null;
+        let pendingCheckoutPackageAfterAuth = null;
         let adminUnlocked = false;
         let spinInProgress = false;
         let wheelAngleDeg = 0;
@@ -1331,7 +1703,7 @@
         ];
 
         function persistState() {
-            safeStorageSet('sifx_packages_v1', JSON.stringify(deduplicatePackages(packagesCatalog)));
+            safeStorageSet(PACKAGE_STORAGE_KEY, JSON.stringify(enforceCatalogPricingRules(deduplicatePackages(packagesCatalog))));
             safeStorageSet('sifx_orders_v1', JSON.stringify(ordersList));
             safeStorageSet('sifx_users_v1', JSON.stringify(playerUsers));
             safeStorageSet('sifx_current_user_v1', JSON.stringify(currentPlayer));
@@ -1339,6 +1711,18 @@
             safeStorageSet('sifx_last_spin_ts_v1', String(lastSpinTimestamp || 0));
             safeStorageSet('sifx_payment_cfg_v1', JSON.stringify(paymentConfig));
             safeStorageSet('sifx_operating_override_v1', operatingOverride);
+        }
+
+        function isPlayerAuthenticated() {
+            return Boolean(currentPlayer && typeof currentPlayer === 'object' && String(currentPlayer.identifier || '').trim());
+        }
+
+        function promptAuthForPurchase(pkg) {
+            pendingCheckoutPackageAfterAuth = pkg || null;
+            activeCheckoutPackage = null;
+            closeModal('checkout-modal');
+            openAuthModal('login');
+            showToast('প্যাকেজ কিনতে আগে সাইন আপ বা লগইন করুন!', 'error');
         }
 
         // --- Bangladesh Operating Window (1:00 PM - 9:30 PM Asia/Dhaka) ---
@@ -1467,7 +1851,7 @@
                     : type === 'error'
                         ? 'border-rose-500/70 text-rose-200'
                         : 'border-cyan-400/70 text-cyan-100';
-                toast.className = `pointer-events-auto bg-[#050507] border ${borderStyle} rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl`;
+                toast.className = `pointer-events-auto bg-[#050507] border ${borderStyle} rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold`;
                 toast.textContent = String(message || '');
                 container.appendChild(toast);
                 setTimeout(() => {
@@ -1512,7 +1896,7 @@
             refreshLucideIcons();
         }
 
-        // --- Package Options & Deduplicated Catalog ---
+        // --- Package Options & Catalog ---
         function scrollToCatalog() {
             switchTab('store');
             setTimeout(() => {
@@ -1537,8 +1921,6 @@
                     btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-500/40 cursor-pointer';
                 } else if (catVal === 'Silver Points') {
                     btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40 cursor-pointer';
-                } else if (catVal === 'Star Pass') {
-                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-pink-300 border border-pink-500/40 cursor-pointer';
                 } else {
                     btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-cyan-200 border border-cyan-500/40 cursor-pointer';
                 }
@@ -1570,15 +1952,6 @@
                     btn: 'neon-btn-amber'
                 };
             }
-            if (cat === 'Star Pass') {
-                return {
-                    border: 'border-pink-400/35 hover:border-pink-300',
-                    catText: 'text-pink-300',
-                    badge: 'bg-pink-500/15 text-pink-300 border border-pink-400/45',
-                    price: 'text-pink-300',
-                    btn: 'neon-btn-violet'
-                };
-            }
             return {
                 border: 'border-emerald-400/35 hover:border-cyan-300',
                 catText: 'text-emerald-300',
@@ -1593,10 +1966,10 @@
             const existingIds = new Set(packagesCatalog.map(p => p.id));
             const existingNames = new Set(packagesCatalog.map(p => normalizeSearchKey(p.name)));
             DEFAULT_PACKAGES.forEach(defPkg => {
-                if (isForbiddenFortyFortyPackage(defPkg)) return;
+                if (isForbiddenPackage(defPkg)) return;
                 const nKey = normalizeSearchKey(defPkg.name);
                 if (!existingIds.has(defPkg.id) && !existingNames.has(nKey)) {
-                    packagesCatalog.push({ ...defPkg, bgStatus: 'BG ON • বিজি অন' });
+                    packagesCatalog.push({ ...defPkg });
                     existingIds.add(defPkg.id);
                     existingNames.add(nKey);
                 } else {
@@ -1609,11 +1982,16 @@
                         if (refPrice !== null) {
                             packagesCatalog[idx].price = refPrice;
                         }
-                        packagesCatalog[idx].bgStatus = 'BG ON • বিজি অন';
+                        const unavail = isPackageUnavailable(packagesCatalog[idx]);
+                        packagesCatalog[idx].available = !unavail;
+                        packagesCatalog[idx].bgStatus = unavail ? 'NOT AVAILABLE' : 'BG ON • বিজি অন';
+                        if (unavail) {
+                            packagesCatalog[idx].badge = 'NOT AVAILABLE';
+                        }
                     }
                 }
             });
-            packagesCatalog = deduplicatePackages(packagesCatalog);
+            packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(packagesCatalog));
         }
 
         function formatBdtPrice(amount) {
@@ -1623,9 +2001,9 @@
 
         function renderPackagesCatalog() {
             try {
-                packagesCatalog = deduplicatePackages(packagesCatalog);
+                packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(packagesCatalog));
                 if (packagesCatalog.length === 0) {
-                    packagesCatalog = deduplicatePackages(DEFAULT_PACKAGES);
+                    packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(DEFAULT_PACKAGES));
                 }
                 ensureRequiredDefaultPackages();
 
@@ -1636,7 +2014,7 @@
 
                 const queryKey = normalizeSearchKey(searchInput ? searchInput.value : '');
                 const filtered = deduplicatePackages(packagesCatalog.filter(pkg => {
-                    if (isForbiddenFortyFortyPackage(pkg)) return false;
+                    if (isForbiddenPackage(pkg)) return false;
                     const catMatch = selectedCategory === 'ALL' || normalizeCategory(pkg.category) === selectedCategory;
                     const nameMatch = !queryKey ||
                         normalizeSearchKey(pkg.name).includes(queryKey) ||
@@ -1663,9 +2041,42 @@
                     const normCat = normalizeCategory(pkg.category);
                     const safeCat = escapeHtml(normCat);
                     const safePriceFormatted = escapeHtml(formatBdtPrice(pkg.price));
+                    const unavailable = isPackageUnavailable(pkg);
                     const safeBadge = escapeHtml(pkg.badge);
-                    const safeBgStatus = escapeHtml(pkg.bgStatus || 'BG ON • বিজি অন');
                     const colors = getCategoryColors(normCat);
+
+                    if (unavailable) {
+                        return `
+                            <div
+                                data-action="unavailable-package"
+                                data-pkg-id="${safeId}"
+                                aria-disabled="true"
+                                class="pkg-card-item is-unavailable rounded-2xl p-4 flex flex-col justify-between select-none"
+                            >
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="text-[11px] font-bold text-slate-400">${safeCat}</span>
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/50">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                                            NOT AVAILABLE
+                                        </span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-sm sm:text-base text-slate-300 leading-snug line-through decoration-rose-400/70">${safeName}</h3>
+                                    ${pkg.bnLabel ? `<p class="text-xs text-slate-400 mt-0.5">${escapeHtml(pkg.bnLabel)}</p>` : ''}
+                                </div>
+
+                                <div class="pt-3 mt-4 border-t border-neutral-800 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] text-slate-500 block">মূল্য</span>
+                                        <strong class="font-display font-extrabold text-lg text-slate-400">৳${safePriceFormatted}</strong>
+                                    </div>
+                                    <span class="px-3 py-1.5 rounded-xl bg-rose-950/80 text-rose-300 border border-rose-500/45 font-extrabold text-xs">
+                                        Not Available
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    }
 
                     return `
                         <div
@@ -1681,7 +2092,7 @@
                                     <div class="flex items-center gap-1.5 flex-wrap justify-end">
                                         <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/50">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                            ${safeBgStatus}
+                                            BG ON • বিজি অন
                                         </span>
                                         ${safeBadge ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${colors.badge}">${safeBadge}</span>` : ''}
                                     </div>
@@ -1709,7 +2120,7 @@
             }
         }
 
-        // --- Post-Selection Checkout (Phone Number + Game UID; Nagad & Upay; Spin Discount) ---
+        // --- Post-Selection Checkout ---
         function computeSpinDiscount(basePrice) {
             const clean = normalizeSpinDiscount(activeSpinDiscount);
             activeSpinDiscount = clean;
@@ -1721,10 +2132,20 @@
 
         function openPackageCheckout(pkgId) {
             const pkg = packagesCatalog.find(p => p.id === pkgId);
-            if (!pkg) {
+            if (!pkg || isForbiddenPackage(pkg)) {
                 showToast('প্যাকেজটি খুঁজে পাওয়া যায়নি।', 'error');
                 return;
             }
+            if (isPackageUnavailable(pkg)) {
+                showToast(`${pkg.name} বর্তমানে Not Available! অর্ডার করা যাবে না।`, 'error');
+                return;
+            }
+            if (!isPlayerAuthenticated()) {
+                promptAuthForPurchase(pkg);
+                return;
+            }
+
+            pendingCheckoutPackageAfterAuth = null;
             activeCheckoutPackage = pkg;
 
             const discountAmt = computeSpinDiscount(pkg.price);
@@ -1737,7 +2158,7 @@
             const discEl = document.getElementById('checkout-discount-amt');
             const finalEl = document.getElementById('checkout-final-price');
 
-            if (catEl) catEl.textContent = `${normalizeCategory(pkg.category)} • ${pkg.bgStatus || 'BG ON • বিজি অন'}`;
+            if (catEl) catEl.textContent = `${normalizeCategory(pkg.category)} • BG ON • বিজি অন`;
             if (nameEl) nameEl.textContent = pkg.bnLabel ? `${pkg.name} (${pkg.bnLabel})` : pkg.name;
             if (origEl) origEl.textContent = formatBdtPrice(pkg.price);
             if (spinLblEl) spinLblEl.textContent = (activeSpinDiscount && discountAmt > 0) ? activeSpinDiscount.label : 'ছাড় নেই';
@@ -1829,14 +2250,19 @@
         function submitCheckoutOrder(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
 
+            if (!isPlayerAuthenticated()) {
+                promptAuthForPurchase(activeCheckoutPackage);
+                return;
+            }
+
             if (!isStoreOpenForOrders()) {
                 refreshOperatingWindowUI();
                 showToast('অর্ডার সময় বন্ধ! বাংলাদেশ সময় ১:০০–৯:৩০ PM পর্যন্ত অর্ডার চালু থাকে।', 'error');
                 return;
             }
 
-            if (!activeCheckoutPackage) {
-                showToast('আগে একটি প্যাকেজ সিলেক্ট করুন।', 'error');
+            if (!activeCheckoutPackage || isForbiddenPackage(activeCheckoutPackage) || isPackageUnavailable(activeCheckoutPackage)) {
+                showToast('এই প্যাকেজটি বর্তমানে Not Available!', 'error');
                 return;
             }
 
@@ -2045,7 +2471,7 @@
             const deltaDeg = (desiredMod - currentMod + 360) % 360;
             const startDeg = wheelAngleDeg;
             const endDeg = startDeg + 5 * 360 + deltaDeg;
-            const durationMs = 2200;
+            const durationMs = 2000;
             const startTime = (typeof performance !== 'undefined' && typeof performance.now === 'function')
                 ? performance.now()
                 : Date.now();
@@ -2344,7 +2770,7 @@
 
         function renderAdminPanel() {
             try {
-                packagesCatalog = deduplicatePackages(packagesCatalog);
+                packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(packagesCatalog));
                 updateOverrideButtonsUI();
                 refreshOperatingWindowUI();
                 updateSpinWheelUI();
@@ -2409,18 +2835,21 @@
 
                 const pkgEditor = document.getElementById('admin-packages-editor');
                 if (pkgEditor) {
-                    pkgEditor.innerHTML = packagesCatalog.map(pkg => `
-                        <div class="bg-[#050507] border border-neutral-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="min-w-0 flex-grow space-y-1">
-                                <input type="text" id="adm-pkg-name-${escapeHtml(pkg.id)}" value="${escapeHtml(pkg.name)}" class="w-full bg-black border border-neutral-700 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:outline-none" />
-                                <span class="text-[11px] text-cyan-300 block">${escapeHtml(pkg.category)} • BG ON • বিজি অন</span>
+                    pkgEditor.innerHTML = packagesCatalog.map(pkg => {
+                        const unavail = isPackageUnavailable(pkg);
+                        return `
+                            <div class="bg-[#050507] border ${unavail ? 'border-rose-500/40' : 'border-neutral-800'} rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="min-w-0 flex-grow space-y-1">
+                                    <input type="text" id="adm-pkg-name-${escapeHtml(pkg.id)}" value="${escapeHtml(pkg.name)}" class="w-full bg-black border border-neutral-700 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:outline-none" />
+                                    <span class="text-[11px] ${unavail ? 'text-rose-400 font-bold' : 'text-cyan-300'} block">${escapeHtml(pkg.category)} • ${unavail ? 'NOT AVAILABLE' : 'BG ON • বিজি অন'}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="text-xs text-slate-400">৳</span>
+                                    <input type="number" id="adm-pkg-price-${escapeHtml(pkg.id)}" value="${escapeHtml(pkg.price)}" min="1" class="w-24 bg-black border border-neutral-700 rounded-lg px-2 py-1 text-xs font-display text-emerald-400 text-right focus:outline-none" />
+                                </div>
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-xs text-slate-400">৳</span>
-                                <input type="number" id="adm-pkg-price-${escapeHtml(pkg.id)}" value="${escapeHtml(pkg.price)}" min="1" class="w-24 bg-black border border-neutral-700 rounded-lg px-2 py-1 text-xs font-display text-emerald-400 text-right focus:outline-none" />
-                            </div>
-                        </div>
-                    `).join('');
+                        `;
+                    }).join('');
                 }
 
                 refreshLucideIcons();
@@ -2477,16 +2906,18 @@
         }
 
         function adminSavePackageEdits() {
-            packagesCatalog = deduplicatePackages(packagesCatalog.map(pkg => {
+            packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(packagesCatalog.map(pkg => {
                 const nameEl = document.getElementById(`adm-pkg-name-${pkg.id}`);
                 const priceEl = document.getElementById(`adm-pkg-price-${pkg.id}`);
+                const unavail = isPackageUnavailable(pkg);
                 return {
                     ...pkg,
                     name: nameEl && nameEl.value.trim() ? nameEl.value.trim() : pkg.name,
                     price: priceEl && Number(priceEl.value) > 0 ? Number(priceEl.value) : pkg.price,
-                    bgStatus: 'BG ON • বিজি অন'
+                    available: !unavail,
+                    bgStatus: unavail ? 'NOT AVAILABLE' : 'BG ON • বিজি অন'
                 };
-            }));
+            })));
             persistState();
             renderPackagesCatalog();
             renderAdminPanel();
@@ -2515,14 +2946,16 @@
             if (upayEl) upayEl.textContent = paymentConfig.upay || DEFAULT_UPAY_NUMBER;
         }
 
-        function updatePaymentNumberLabels() {
-            const nagadEl = document.getElementById('hero-nagad-number');
-            const upayEl = document.getElementById('hero-upay-number');
-            if (nagadEl) nagadEl.textContent = paymentConfig.nagad;
-            if (upayEl) upayEl.textContent = paymentConfig.upay;
+        // --- Player Sign Up & Login ---
+        function resumePendingCheckoutIfReady() {
+            if (!isPlayerAuthenticated() || !pendingCheckoutPackageAfterAuth) return;
+            const queuedPkg = pendingCheckoutPackageAfterAuth;
+            pendingCheckoutPackageAfterAuth = null;
+            if (queuedPkg && queuedPkg.id) {
+                openPackageCheckout(queuedPkg.id);
+            }
         }
 
-        // --- Player Sign Up & Login ---
         function openAuthModal(mode = 'login') {
             setAuthTab(mode);
             openModal('auth-modal');
@@ -2579,6 +3012,7 @@
             updateAuthHeader();
             closeModal('auth-modal');
             showToast(`স্বাগতম, ${name}! সাইন আপ সম্পন্ন হয়েছে।`, 'success');
+            resumePendingCheckoutIfReady();
         }
 
         function submitPlayerLogin(e) {
@@ -2603,10 +3037,13 @@
             updateAuthHeader();
             closeModal('auth-modal');
             showToast(`লগইন সফল! স্বাগতম, ${found.name}`, 'success');
+            resumePendingCheckoutIfReady();
         }
 
         function logoutPlayer() {
             currentPlayer = null;
+            activeCheckoutPackage = null;
+            pendingCheckoutPackageAfterAuth = null;
             persistState();
             updateAuthHeader();
             showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
@@ -2615,7 +3052,7 @@
         function updateAuthHeader() {
             const box = document.getElementById('nav-auth-area');
             if (!box) return;
-            if (currentPlayer) {
+            if (isPlayerAuthenticated()) {
                 box.innerHTML = `
                     <span class="hidden sm:inline-block text-xs font-bold text-cyan-300 px-2.5 py-1.5 rounded-xl bg-black border border-cyan-400/45 truncate max-w-[110px] whitespace-nowrap shrink-0">${escapeHtml(currentPlayer.name)}</span>
                     <button type="button" data-action="logout-player" class="bg-[#050507] hover:bg-neutral-900 text-slate-200 border border-neutral-700 font-bold text-xs px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 cursor-pointer">
@@ -2647,7 +3084,7 @@
             refreshLucideIcons();
         }
 
-        // --- Single Non-Conflicting Delegated Click & Submit Event Handling ---
+        // --- Single Non-Conflicting Delegated Event Handling ---
         function dispatchAction(action, el) {
             if (!action || !el) return;
             switch (action) {
@@ -2686,6 +3123,9 @@
                     break;
                 case 'select-package':
                     openPackageCheckout(el.getAttribute('data-pkg-id') || '');
+                    break;
+                case 'unavailable-package':
+                    showToast('এই প্যাকেজটি বর্তমানে Not Available! অর্ডার করা যাবে না।', 'error');
                     break;
                 case 'copy-channel':
                     copyPaymentChannel(el.getAttribute('data-channel') || 'Nagad');
@@ -2827,10 +3267,11 @@
         // --- Initialization ---
         function initSifxStorefront() {
             try {
+                applyDevicePerformanceGuard();
                 bindEventsOnce();
-                packagesCatalog = deduplicatePackages(packagesCatalog);
+                packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(packagesCatalog));
                 if (packagesCatalog.length === 0) {
-                    packagesCatalog = deduplicatePackages(DEFAULT_PACKAGES);
+                    packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(DEFAULT_PACKAGES));
                 }
                 ensureRequiredDefaultPackages();
                 persistState();
