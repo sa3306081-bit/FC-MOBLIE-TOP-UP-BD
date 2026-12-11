@@ -21,6 +21,7 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
+        // Safely configure Tailwind dark mode and typography
         try {
             if (typeof tailwind !== 'undefined') {
                 tailwind.config = {
@@ -991,67 +992,162 @@
 
     <!-- SIGN UP / LOGIN MODAL -->
     <div id="auth-modal" data-modal-backdrop="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-        <div class="obsidian-panel border border-violet-400/45 rounded-3xl max-w-sm w-full p-5 sm:p-6">
+        <div class="obsidian-panel border border-violet-400/45 rounded-3xl max-w-md w-full p-5 sm:p-6">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
-                <h3 class="text-base font-extrabold text-violet-300">প্লেয়ার অ্যাকাউন্ট</h3>
-                <button type="button" data-action="close-modal" data-modal-id="auth-modal" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-neutral-900">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block">SIFX TOP UP ACCOUNT</span>
+                    <h3 id="auth-modal-heading" class="text-base sm:text-lg font-extrabold text-violet-300">প্লেয়ার লগইন</h3>
+                </div>
+                <button type="button" data-action="close-modal" data-modal-id="auth-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900" aria-label="বন্ধ করুন">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 bg-black p-1 rounded-xl border border-neutral-800 mt-3">
-                <button type="button" id="auth-tab-login" data-action="switch-auth-tab" data-auth-tab="login" class="py-2 rounded-lg text-xs font-bold neon-btn-emerald">
-                    লগইন
+            <div role="tablist" aria-label="লগইন ও সাইন আপ ট্যাব" class="grid grid-cols-2 gap-2 bg-black p-1.5 rounded-2xl border border-neutral-800 mt-4">
+                <button
+                    type="button"
+                    id="auth-tab-login"
+                    role="tab"
+                    aria-selected="true"
+                    data-action="switch-auth-tab"
+                    data-auth-tab="login"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5"
+                >
+                    <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                    <span>লগইন</span>
                 </button>
-                <button type="button" id="auth-tab-signup" data-action="switch-auth-tab" data-auth-tab="signup" class="py-2 rounded-lg text-xs font-bold text-violet-300 hover:text-white">
-                    সাইন আপ
+                <button
+                    type="button"
+                    id="auth-tab-signup"
+                    role="tab"
+                    aria-selected="false"
+                    data-action="switch-auth-tab"
+                    data-auth-tab="signup"
+                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5"
+                >
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <span>সাইন আপ</span>
                 </button>
             </div>
 
-            <form id="auth-login-form" class="space-y-3 mt-4">
-                <input
-                    type="text"
-                    id="auth-login-id"
-                    required
-                    placeholder="মোবাইল নম্বর বা ইমেইল"
-                    class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
-                <input
-                    type="password"
-                    id="auth-login-pass"
-                    required
-                    placeholder="পাসওয়ার্ড"
-                    class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
-                <button type="submit" class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm">
-                    লগইন করুন
+            <!-- Inline Feedback Banner -->
+            <div id="auth-feedback-box" class="hidden mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border leading-relaxed" role="alert"></div>
+
+            <!-- Quick One-Click Login Prompt When User Clicks a Package Before Logging In -->
+            <div id="auth-package-prompt-box" class="hidden mt-3 rounded-xl bg-amber-950/50 border border-amber-400/55 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-200">প্যাকেজ কিনতে লগইন করুন</span>
+                <button
+                    type="button"
+                    data-action="quick-login-focus"
+                    class="px-3 py-1 rounded-lg neon-btn-amber text-xs font-extrabold shrink-0"
+                >
+                    প্যাকেজ কিনতে লগইন করুন
+                </button>
+            </div>
+
+            <!-- Quick 2-Step Helper Note -->
+            <div class="mt-3 rounded-xl bg-black/90 border border-cyan-500/30 px-3.5 py-2 text-[11px] sm:text-xs text-cyan-100 flex items-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                <span>১ ধাপ: মোবাইল/ইমেইল ও পাসওয়ার্ড দিয়ে সাইন আপ • ২ ধাপ: লগইন করে প্যাকেজ কিনুন</span>
+            </div>
+
+            <!-- Login Form -->
+            <form id="auth-login-form" class="space-y-3.5 mt-4" novalidate>
+                <div>
+                    <label for="auth-login-id" class="block text-xs font-bold text-emerald-300 mb-1">মোবাইল নম্বর বা ইমেইল *</label>
+                    <input
+                        type="text"
+                        id="auth-login-id"
+                        required
+                        autocomplete="username"
+                        placeholder="017XXXXXXXX বা player@example.com"
+                        class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-display focus:outline-none"
+                    />
+                </div>
+
+                <div>
+                    <label for="auth-login-pass" class="block text-xs font-bold text-cyan-200 mb-1">পাসওয়ার্ড *</label>
+                    <div class="relative flex items-center">
+                        <input
+                            type="password"
+                            id="auth-login-pass"
+                            required
+                            autocomplete="current-password"
+                            placeholder="আপনার পাসওয়ার্ড লিখুন"
+                            class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl pl-3.5 pr-11 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                        />
+                        <button
+                            type="button"
+                            data-action="toggle-password-visibility"
+                            data-target-input="auth-login-pass"
+                            data-icon-id="auth-login-pass-icon"
+                            aria-label="লগইন পাসওয়ার্ড দেখুন বা লুকান"
+                            class="absolute right-2.5 p-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-neutral-900"
+                        >
+                            <i id="auth-login-pass-icon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>লগইন করুন</span>
                 </button>
             </form>
 
-            <form id="auth-signup-form" class="hidden space-y-3 mt-4">
-                <input
-                    type="text"
-                    id="auth-signup-name"
-                    required
-                    placeholder="আপনার নাম"
-                    class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
-                <input
-                    type="text"
-                    id="auth-signup-id"
-                    required
-                    placeholder="মোবাইল নম্বর বা ইমেইল"
-                    class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
-                <input
-                    type="password"
-                    id="auth-signup-pass"
-                    required
-                    placeholder="পাসওয়ার্ড তৈরি করুন"
-                    class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                />
-                <button type="submit" class="w-full neon-btn-violet hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm">
-                    সাইন আপ সম্পন্ন করুন
+            <!-- Sign Up Form -->
+            <form id="auth-signup-form" class="hidden space-y-3.5 mt-4" novalidate>
+                <div>
+                    <label for="auth-signup-id" class="block text-xs font-bold text-emerald-300 mb-1">মোবাইল নম্বর বা ইমেইল *</label>
+                    <input
+                        type="text"
+                        id="auth-signup-id"
+                        required
+                        autocomplete="username"
+                        placeholder="017XXXXXXXX, +88017XXXXXXXX বা name@gmail.com"
+                        class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-display focus:outline-none"
+                    />
+                </div>
+
+                <div>
+                    <label for="auth-signup-pass" class="block text-xs font-bold text-amber-300 mb-1">পাসওয়ার্ড *</label>
+                    <div class="relative flex items-center">
+                        <input
+                            type="password"
+                            id="auth-signup-pass"
+                            required
+                            autocomplete="new-password"
+                            placeholder="অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন"
+                            class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl pl-3.5 pr-11 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                        />
+                        <button
+                            type="button"
+                            data-action="toggle-password-visibility"
+                            data-target-input="auth-signup-pass"
+                            data-icon-id="auth-signup-pass-icon"
+                            aria-label="সাইন আপ পাসওয়ার্ড দেখুন বা লুকান"
+                            class="absolute right-2.5 p-1.5 rounded-lg text-slate-300 hover:text-amber-300 hover:bg-neutral-900"
+                        >
+                            <i id="auth-signup-pass-icon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">কমপক্ষে ৪ অক্ষর (খালি বা একই অক্ষর বারবার দেওয়া পাসওয়ার্ড নিষিদ্ধ)।</p>
+                </div>
+
+                <div>
+                    <label for="auth-signup-name" class="block text-xs font-bold text-violet-300 mb-1">আপনার নাম <span class="text-slate-400 font-normal">(ঐচ্ছিক — খালি রাখলে স্বয়ংক্রিয় নাম হবে)</span></label>
+                    <input
+                        type="text"
+                        id="auth-signup-name"
+                        autocomplete="name"
+                        placeholder="ঐচ্ছিক — খালি রাখলে স্বয়ংক্রিয় নাম তৈরি হবে"
+                        class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                    />
+                </div>
+
+                <button type="submit" class="w-full neon-btn-violet hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>সাইন আপ সম্পন্ন করুন</span>
                 </button>
             </form>
         </div>
@@ -1447,8 +1543,8 @@
         let spinRafId = null;
         let spinSafetyTimer = null;
         let clockIntervalId = null;
-        let lastTapActionKey = '';
-        let lastTapTimestamp = 0;
+        let lastDispatchedSig = '';
+        let lastDispatchedAt = 0;
 
         // Lucky Spin Wheel Slices: Restricted strictly to ৳১ ছাড় (1) or ৳২ ছাড় (2)
         const SPIN_WHEEL_SLICES = [
@@ -1471,6 +1567,139 @@
             safeStorageSet('sifx_last_spin_ts_v1', String(lastSpinTimestamp || 0));
             safeStorageSet('sifx_payment_cfg_v1', JSON.stringify(paymentConfig));
             safeStorageSet('sifx_operating_override_v1', operatingOverride);
+        }
+
+        // --- Strict Bangladesh Phone, Email & Password Validators ---
+        function normalizeBdPhone(rawPhone) {
+            const cleaned = String(rawPhone || '').trim().replace(/[\s\-().]/g, '');
+            let digits = '';
+            if (cleaned.startsWith('+880')) {
+                digits = '0' + cleaned.slice(4).replace(/\D/g, '');
+            } else if (cleaned.startsWith('880')) {
+                digits = '0' + cleaned.slice(3).replace(/\D/g, '');
+            } else {
+                digits = cleaned.replace(/\D/g, '');
+            }
+            if (/^01[3-9]\d{8}$/.test(digits)) {
+                return digits;
+            }
+            return null;
+        }
+
+        function isValidEmailAddress(rawEmail) {
+            const email = String(rawEmail || '').trim();
+            if (!email || email.includes(' ') || email.includes('..')) return false;
+            const atParts = email.split('@');
+            if (atParts.length !== 2) return false;
+            const localPart = atParts[0];
+            const domainPart = atParts[1];
+            if (!localPart || localPart.length > 64 || localPart.startsWith('.') || localPart.endsWith('.')) {
+                return false;
+            }
+            if (!/^[A-Za-z0-9._%+-]+$/.test(localPart)) return false;
+            if (!domainPart || domainPart.startsWith('.') || domainPart.endsWith('.') || domainPart.startsWith('-') || domainPart.endsWith('-')) {
+                return false;
+            }
+            const domainLabels = domainPart.split('.');
+            if (domainLabels.length < 2) return false;
+            const tld = domainLabels[domainLabels.length - 1];
+            if (!/^[A-Za-z]{2,12}$/.test(tld)) return false;
+            for (const label of domainLabels) {
+                if (!label || !/^[A-Za-z0-9-]+$/.test(label) || label.startsWith('-') || label.endsWith('-')) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function parseAccountIdentifier(rawIdentifier) {
+            const val = String(rawIdentifier || '').trim();
+            if (!val) {
+                return { valid: false, message: 'মোবাইল নম্বর বা ইমেইল লিখুন!' };
+            }
+            if (val.includes('@')) {
+                if (!isValidEmailAddress(val)) {
+                    return { valid: false, message: 'সঠিক ইমেইল অ্যাড্রেস লিখুন (উদাঃ player@example.com)!' };
+                }
+                return { valid: true, type: 'email', normalized: val.toLowerCase() };
+            }
+            const bdPhone = normalizeBdPhone(val);
+            if (!bdPhone) {
+                return { valid: false, message: 'সঠিক বাংলাদেশ মোবাইল নম্বর লিখুন (013–019 + ৮ ডিজিট বা +8801[3-9] + ৮ ডিজিট)!' };
+            }
+            return { valid: true, type: 'phone', normalized: bdPhone };
+        }
+
+        function validateAccountPassword(rawPassword) {
+            const pw = String(rawPassword || '');
+            if (!pw.trim()) {
+                return { valid: false, message: 'পাসওয়ার্ড খালি রাখা যাবে না!' };
+            }
+            if (/\s/.test(pw)) {
+                return { valid: false, message: 'পাসওয়ার্ডে কোনো স্পেস থাকা যাবে না!' };
+            }
+            if (pw.length < 4) {
+                return { valid: false, message: 'পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে!' };
+            }
+            if (/^([a-zA-Z0-9\u0980-\u09FF])\1+$/.test(pw)) {
+                return { valid: false, message: 'একই অক্ষর বা সংখ্যা বারবার দেওয়া পাসওয়ার্ড গ্রহণযোগ্য নয়!' };
+            }
+            return { valid: true, password: pw };
+        }
+
+        function deriveDefaultPlayerName(idCheck) {
+            if (!idCheck || !idCheck.normalized) return 'Player';
+            if (idCheck.type === 'email') {
+                const prefix = String(idCheck.normalized.split('@')[0] || '')
+                    .replace(/[._-]+/g, ' ')
+                    .trim();
+                return prefix ? prefix.slice(0, 24) : 'Player';
+            }
+            const digits = String(idCheck.normalized);
+            return `Player ${digits.slice(-4)}`;
+        }
+
+        function setAuthInlineFeedback(message, tone = 'error') {
+            const box = document.getElementById('auth-feedback-box');
+            if (!box) return;
+            if (!message) {
+                box.textContent = '';
+                box.className = 'hidden mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border leading-relaxed';
+                return;
+            }
+            const toneClass = tone === 'success'
+                ? 'bg-emerald-950/75 border-emerald-400/60 text-emerald-200'
+                : tone === 'info'
+                    ? 'bg-cyan-950/75 border-cyan-400/60 text-cyan-200'
+                    : 'bg-rose-950/80 border-rose-500/65 text-rose-200';
+            box.textContent = String(message);
+            box.className = `mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border leading-relaxed ${toneClass}`;
+        }
+
+        function updateAuthPackagePromptUI() {
+            const promptBox = document.getElementById('auth-package-prompt-box');
+            if (!promptBox) return;
+            const showPrompt = Boolean(pendingCheckoutPkgId) && !currentPlayer;
+            promptBox.classList.toggle('hidden', !showPrompt);
+        }
+
+        function resetPasswordInputVisibility(inputId, iconId) {
+            const inputEl = document.getElementById(inputId);
+            if (inputEl) inputEl.type = 'password';
+            const iconEl = document.getElementById(iconId);
+            if (iconEl) iconEl.setAttribute('data-lucide', 'eye');
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const inputEl = document.getElementById(inputId);
+            if (!inputEl) return;
+            const nextIsText = inputEl.type === 'password';
+            inputEl.type = nextIsText ? 'text' : 'password';
+            const iconEl = document.getElementById(iconId);
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', nextIsText ? 'eye-off' : 'eye');
+            }
+            refreshLucideIcons();
         }
 
         // --- Bangladesh Operating Window (1:00 PM - 9:30 PM Asia/Dhaka) ---
@@ -1933,13 +2162,9 @@
             }
             if (!currentPlayer) {
                 pendingCheckoutPkgId = pkg.id;
-                if (playerUsers.length === 0) {
-                    showToast('আগে সাইন আপ করুন, তারপর লগইন করে প্যাকেজ কিনতে পারবেন!', 'info');
-                    openAuthModal('signup');
-                } else {
-                    showToast('আগে লগইন করুন, তারপর প্যাকেজ কিনতে পারবেন!', 'info');
-                    openAuthModal('login');
-                }
+                const promptMsg = 'প্যাকেজ কিনতে লগইন করুন! (অ্যাকাউন্ট না থাকলে সাইন আপ ট্যাবে যান)';
+                showToast(promptMsg, 'info');
+                openAuthModal('login', promptMsg, 'info');
                 return;
             }
 
@@ -2016,19 +2241,33 @@
         function copyTextToClipboard(text, toastMsg) {
             const val = String(text || '');
             if (!val) return;
+            const runExecCommandFallback = () => {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = val;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (err) {
+                    // Safe guard
+                }
+                showToast(toastMsg || 'কপি করা হয়েছে!', 'success');
+            };
+
             try {
-                const ta = document.createElement('textarea');
-                ta.value = val;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
+                if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(val)
+                        .then(() => showToast(toastMsg || 'কপি করা হয়েছে!', 'success'))
+                        .catch(runExecCommandFallback);
+                    return;
+                }
             } catch (err) {
-                // Safe guard
+                // Fallback below
             }
-            showToast(toastMsg || 'কপি করা হয়েছে!', 'success');
+            runExecCommandFallback();
         }
 
         function copyPaymentChannel(channel) {
@@ -2053,8 +2292,8 @@
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
 
             if (!currentPlayer) {
-                showToast('আগে লগইন করে প্যাকেজ সিলেক্ট করুন!', 'error');
-                openAuthModal('login');
+                showToast('প্যাকেজ কিনতে লগইন করুন!', 'error');
+                openAuthModal('login', 'প্যাকেজ কিনতে লগইন করুন!', 'info');
                 return;
             }
 
@@ -2073,12 +2312,12 @@
             const uidEl = document.getElementById('checkout-uid-input');
             const trxEl = document.getElementById('checkout-trx-input');
 
-            const phoneDigits = (phoneEl ? phoneEl.value.trim() : '').replace(/[^0-9]/g, '');
+            const validPhone = normalizeBdPhone(phoneEl ? phoneEl.value : '');
             const uidVal = uidEl ? uidEl.value.trim() : '';
             const trxVal = trxEl ? trxEl.value.trim().toUpperCase() : '';
 
-            if (phoneDigits.length < 10) {
-                showToast('সঠিক ফোন নাম্বার লিখুন!', 'error');
+            if (!validPhone) {
+                showToast('সঠিক বাংলাদেশ মোবাইল নম্বর লিখুন (013–019 + ৮ ডিজিট বা +8801[3-9] + ৮ ডিজিট)!', 'error');
                 if (phoneEl) phoneEl.focus();
                 return;
             }
@@ -2104,7 +2343,7 @@
             const orderEntry = {
                 orderId: 'SFX' + Math.floor(100000 + Math.random() * 900000),
                 playerName: currentPlayer.name,
-                phone: phoneDigits,
+                phone: validPhone,
                 uid: uidVal,
                 packageId: activeCheckoutPackage.id,
                 packageName: activeCheckoutPackage.name,
@@ -2762,30 +3001,79 @@
         }
 
         // --- Player Sign Up -> Login -> Package Purchase Flow ---
-        function openAuthModal(mode = 'login') {
+        function openAuthModal(mode = 'login', presetMessage = '', presetTone = 'info') {
             setAuthTab(mode);
+            updateAuthPackagePromptUI();
+            if (presetMessage) {
+                setAuthInlineFeedback(presetMessage, presetTone);
+            }
             openModal('auth-modal');
+            setTimeout(() => {
+                try {
+                    if (mode === 'signup') {
+                        const suId = document.getElementById('auth-signup-id');
+                        if (suId) suId.focus();
+                    } else {
+                        const liId = document.getElementById('auth-login-id');
+                        const liPass = document.getElementById('auth-login-pass');
+                        if (liId && liId.value.trim() && liPass) {
+                            liPass.focus();
+                        } else if (liId) {
+                            liId.focus();
+                        }
+                    }
+                } catch (err) {}
+            }, 60);
         }
 
         function setAuthTab(mode) {
             const isSignup = mode === 'signup';
+            const heading = document.getElementById('auth-modal-heading');
             const loginForm = document.getElementById('auth-login-form');
             const signupForm = document.getElementById('auth-signup-form');
             const loginTab = document.getElementById('auth-tab-login');
             const signupTab = document.getElementById('auth-tab-signup');
 
+            if (heading) {
+                heading.textContent = isSignup ? 'নতুন প্লেয়ার সাইন আপ' : 'প্লেয়ার লগইন';
+            }
             if (loginForm) loginForm.classList.toggle('hidden', isSignup);
             if (signupForm) signupForm.classList.toggle('hidden', !isSignup);
+
             if (loginTab) {
+                loginTab.setAttribute('aria-selected', String(!isSignup));
                 loginTab.className = !isSignup
-                    ? 'py-2 rounded-lg text-xs font-bold neon-btn-emerald'
-                    : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+                    ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 neon-btn-emerald ring-2 ring-emerald-300/60'
+                    : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 bg-[#050507] text-slate-300 hover:text-white border border-neutral-800';
             }
             if (signupTab) {
+                signupTab.setAttribute('aria-selected', String(isSignup));
                 signupTab.className = isSignup
-                    ? 'py-2 rounded-lg text-xs font-bold neon-btn-violet'
-                    : 'py-2 rounded-lg text-xs font-bold text-violet-300 hover:text-white';
+                    ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 neon-btn-violet ring-2 ring-violet-300/60'
+                    : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 bg-[#050507] text-violet-300 hover:text-white border border-neutral-800';
             }
+
+            resetPasswordInputVisibility('auth-login-pass', 'auth-login-pass-icon');
+            resetPasswordInputVisibility('auth-signup-pass', 'auth-signup-pass-icon');
+            setAuthInlineFeedback('');
+            updateAuthPackagePromptUI();
+            refreshLucideIcons();
+        }
+
+        function focusQuickLoginFlow() {
+            setAuthTab('login');
+            const liId = document.getElementById('auth-login-id');
+            const liPass = document.getElementById('auth-login-pass');
+            setAuthInlineFeedback('প্যাকেজ কিনতে আপনার মোবাইল নম্বর বা ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।', 'info');
+            setTimeout(() => {
+                try {
+                    if (liId && liId.value.trim() && liPass) {
+                        liPass.focus();
+                    } else if (liId) {
+                        liId.focus();
+                    }
+                } catch (err) {}
+            }, 40);
         }
 
         function submitPlayerSignup(e) {
@@ -2794,55 +3082,122 @@
             const idEl = document.getElementById('auth-signup-id');
             const passEl = document.getElementById('auth-signup-pass');
 
-            const name = nameEl ? nameEl.value.trim() : '';
-            const identifier = idEl ? idEl.value.trim() : '';
-            const password = passEl ? passEl.value.trim() : '';
+            const rawName = nameEl ? nameEl.value.trim() : '';
+            const identifierRaw = idEl ? idEl.value.trim() : '';
+            const passwordRaw = passEl ? passEl.value : '';
 
-            if (!name || !identifier || !password) {
-                showToast('সব তথ্য সঠিকভাবে পূরণ করুন!', 'error');
+            const idCheck = parseAccountIdentifier(identifierRaw);
+            if (!idCheck.valid) {
+                setAuthInlineFeedback(idCheck.message, 'error');
+                showToast(idCheck.message, 'error');
+                if (idEl) idEl.focus();
                 return;
             }
 
-            const existingIdx = playerUsers.findIndex(u => String(u.identifier).toLowerCase() === identifier.toLowerCase());
-            const userObj = {
-                id: existingIdx !== -1 ? playerUsers[existingIdx].id : ('PLR_' + Date.now()),
-                name,
-                identifier,
-                password
-            };
-            if (existingIdx !== -1) playerUsers[existingIdx] = userObj;
-            else playerUsers.push(userObj);
+            const pwCheck = validateAccountPassword(passwordRaw);
+            if (!pwCheck.valid) {
+                setAuthInlineFeedback(pwCheck.message, 'error');
+                showToast(pwCheck.message, 'error');
+                if (passEl) passEl.focus();
+                return;
+            }
 
-            // Enforce Sign Up -> Login -> Package Purchase: require explicit login after signup
+            const finalName = rawName.length >= 2 ? rawName : deriveDefaultPlayerName(idCheck);
+
+            const existingIdx = playerUsers.findIndex(u =>
+                String(u.identifier || '').toLowerCase() === idCheck.normalized
+            );
+            if (existingIdx !== -1) {
+                const dupMsg = 'এই নম্বর বা ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট রয়েছে। পাসওয়ার্ড দিয়ে লগইন করুন!';
+                setAuthTab('login');
+                const loginIdEl = document.getElementById('auth-login-id');
+                const loginPassEl = document.getElementById('auth-login-pass');
+                if (loginIdEl) loginIdEl.value = idCheck.normalized;
+                if (loginPassEl) loginPassEl.value = '';
+                setAuthInlineFeedback(dupMsg, 'info');
+                showToast(dupMsg, 'error');
+                return;
+            }
+
+            const userObj = {
+                id: 'PLR_' + Date.now(),
+                name: finalName,
+                identifier: idCheck.normalized,
+                identifierType: idCheck.type,
+                password: pwCheck.password
+            };
+            playerUsers.push(userObj);
+
+            // Keep user logged out until explicit Login, switch to Login tab with identifier prefilled
             currentPlayer = null;
             persistState();
             updateAuthHeader();
+            if (nameEl) nameEl.value = '';
+            if (idEl) idEl.value = '';
+            if (passEl) passEl.value = '';
+
             setAuthTab('login');
             const loginIdEl = document.getElementById('auth-login-id');
             const loginPassEl = document.getElementById('auth-login-pass');
-            if (loginIdEl) loginIdEl.value = identifier;
-            if (loginPassEl) loginPassEl.value = '';
-            showToast('সাইন আপ সম্পন্ন হয়েছে! এখন লগইন করে প্যাকেজ কিনুন।', 'success');
+            if (loginIdEl) loginIdEl.value = idCheck.normalized;
+            if (loginPassEl) {
+                loginPassEl.value = '';
+                setTimeout(() => {
+                    try { loginPassEl.focus(); } catch (err) {}
+                }, 60);
+            }
+            const successMsg = 'সাইন আপ সম্পন্ন হয়েছে! এখন শুধু পাসওয়ার্ড লিখে লগইন করুন।';
+            setAuthInlineFeedback(successMsg, 'success');
+            showToast(successMsg, 'success');
         }
 
         function submitPlayerLogin(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const idEl = document.getElementById('auth-login-id');
             const passEl = document.getElementById('auth-login-pass');
-            const identifier = idEl ? idEl.value.trim() : '';
-            const password = passEl ? passEl.value.trim() : '';
+            const identifierRaw = idEl ? idEl.value.trim() : '';
+            const passwordRaw = passEl ? passEl.value : '';
+
+            const idCheck = parseAccountIdentifier(identifierRaw);
+            if (!idCheck.valid) {
+                setAuthInlineFeedback(idCheck.message, 'error');
+                showToast(idCheck.message, 'error');
+                if (idEl) idEl.focus();
+                return;
+            }
+
+            if (!passwordRaw) {
+                const msg = 'পাসওয়ার্ড লিখুন!';
+                setAuthInlineFeedback(msg, 'error');
+                showToast(msg, 'error');
+                if (passEl) passEl.focus();
+                return;
+            }
 
             const found = playerUsers.find(u =>
-                String(u.identifier).toLowerCase() === identifier.toLowerCase() &&
-                String(u.password) === password
+                String(u.identifier || '').toLowerCase() === idCheck.normalized
             );
 
             if (!found) {
-                showToast('অ্যাকাউন্ট পাওয়া যায়নি বা পাসওয়ার্ড ভুল। আগে সাইন আপ করুন!', 'error');
+                const msg = 'এই নম্বর বা ইমেইলে কোনো অ্যাকাউন্ট নেই। আগে সাইন আপ করুন!';
+                setAuthInlineFeedback(msg, 'error');
+                showToast(msg, 'error');
+                return;
+            }
+
+            if (String(found.password) !== passwordRaw) {
+                const msg = 'ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।';
+                setAuthInlineFeedback(msg, 'error');
+                showToast(msg, 'error');
+                if (passEl) {
+                    passEl.value = '';
+                    passEl.focus();
+                }
                 return;
             }
 
             currentPlayer = found;
+            setAuthInlineFeedback('');
             persistState();
             updateAuthHeader();
             closeModal('auth-modal');
@@ -2851,6 +3206,7 @@
             if (pendingCheckoutPkgId) {
                 const resumeId = pendingCheckoutPkgId;
                 pendingCheckoutPkgId = null;
+                updateAuthPackagePromptUI();
                 setTimeout(() => {
                     openPackageCheckout(resumeId);
                 }, 80);
@@ -2863,6 +3219,7 @@
             activeCheckoutPackage = null;
             persistState();
             updateAuthHeader();
+            updateAuthPackagePromptUI();
             showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
         }
 
@@ -2870,10 +3227,17 @@
             const box = document.getElementById('nav-auth-area');
             if (!box) return;
             if (currentPlayer) {
+                const accountBadgeText = currentPlayer.identifier
+                    ? `${currentPlayer.name} • ${currentPlayer.identifier}`
+                    : currentPlayer.name;
                 box.innerHTML = `
-                    <span class="hidden sm:inline-block text-xs font-bold text-cyan-300 px-2.5 py-1.5 rounded-xl bg-black border border-cyan-400/45 truncate max-w-[110px] whitespace-nowrap shrink-0">${escapeHtml(currentPlayer.name)}</span>
-                    <button type="button" data-action="logout-player" class="bg-[#050507] hover:bg-neutral-900 text-slate-200 border border-neutral-700 font-bold text-xs px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0">
-                        লগআউট
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-200 px-2.5 py-1.5 rounded-xl bg-[#050507] border border-emerald-400/55 truncate max-w-[180px] sm:max-w-[230px] whitespace-nowrap shrink-0" title="${escapeHtml(accountBadgeText)}">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                        <span class="truncate">${escapeHtml(accountBadgeText)}</span>
+                    </span>
+                    <button type="button" data-action="logout-player" class="bg-[#050507] hover:bg-rose-950/50 text-rose-300 hover:text-white border border-rose-500/50 font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition-all">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>লগআউট</span>
                     </button>
                 `;
             } else {
@@ -2926,9 +3290,18 @@
                     case 'open-login':
                         openAuthModal('login');
                         break;
+                    case 'quick-login-focus':
+                        focusQuickLoginFlow();
+                        break;
                     case 'logout-player':
                         logoutPlayer();
                         break;
+                    case 'toggle-password-visibility': {
+                        const targetInput = actionEl ? (actionEl.getAttribute('data-target-input') || '') : '';
+                        const targetIcon = actionEl ? (actionEl.getAttribute('data-icon-id') || '') : '';
+                        if (targetInput) togglePasswordVisibility(targetInput, targetIcon);
+                        break;
+                    }
                     case 'select-category': {
                         const cat = actionEl ? (actionEl.getAttribute('data-category') || 'ALL') : 'ALL';
                         selectPackageOption(cat);
@@ -3031,17 +3404,17 @@
             return elTarget.closest('[data-action]');
         }
 
-        function isDuplicateTap(actionName, actionEl) {
+        function isDuplicateDispatch(actionName, actionEl) {
             const extraAttr = actionEl
                 ? (actionEl.getAttribute('data-pkg-id') || actionEl.getAttribute('data-category') || actionEl.getAttribute('data-mode') || actionEl.getAttribute('data-order-id') || '')
                 : '';
-            const key = `${actionName}::${extraAttr}`;
+            const sig = `${actionName}::${extraAttr}`;
             const now = Date.now();
-            if (key === lastTapActionKey && (now - lastTapTimestamp) < 220) {
+            if (sig === lastDispatchedSig && (now - lastDispatchedAt) < 160) {
                 return true;
             }
-            lastTapActionKey = key;
-            lastTapTimestamp = now;
+            lastDispatchedSig = sig;
+            lastDispatchedAt = now;
             return false;
         }
 
@@ -3069,13 +3442,13 @@
                     Boolean(actionEl.disabled);
 
                 if (isDisabled) {
-                    if (actionName === 'unavailable-package' && !isDuplicateTap(actionName, actionEl)) {
+                    if (actionName === 'unavailable-package' && !isDuplicateDispatch(actionName, actionEl)) {
                         dispatchAction(actionName, actionEl);
                     }
                     return;
                 }
 
-                if (isDuplicateTap(actionName, actionEl)) return;
+                if (isDuplicateDispatch(actionName, actionEl)) return;
                 dispatchAction(actionName, actionEl);
             } catch (err) {
                 // Safe guard
@@ -3117,7 +3490,7 @@
                     if (isDisabled) return;
                     if (!(actionEl instanceof HTMLButtonElement) && !(actionEl instanceof HTMLAnchorElement)) {
                         event.preventDefault();
-                        if (!isDuplicateTap(actionName, actionEl)) {
+                        if (!isDuplicateDispatch(actionName, actionEl)) {
                             dispatchAction(actionName, actionEl);
                         }
                     }
