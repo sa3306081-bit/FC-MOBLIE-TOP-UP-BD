@@ -21,7 +21,7 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
-        // Safely configure Tailwind dark mode and typography
+        // Safely configure Tailwind CSS when available
         try {
             if (typeof tailwind !== 'undefined') {
                 tailwind.config = {
@@ -76,7 +76,7 @@
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .pkg-card-item:hover:not([aria-disabled="true"]) {
+        .pkg-card-item:hover {
             transform: translateY(-3px);
             border-color: #22D3EE;
             box-shadow:
@@ -84,40 +84,11 @@
                 0 0 22px -6px rgba(34, 211, 238, 0.55);
         }
 
-        /* Ensure interactive elements always receive clicks cleanly while child icons/text do not block */
-        [data-action],
-        button[data-action],
-        [role="button"][data-action] {
-            touch-action: manipulation;
-            position: relative;
-            z-index: 2;
-            user-select: none;
-            -webkit-user-select: none;
-            pointer-events: auto;
-        }
-
-        [data-action] > *,
+        /* Prevent nested icons/spans/text inside interactive elements from intercepting hit-tests */
         [data-action] svg,
         [data-action] i,
-        [data-action] span,
-        [data-action] strong,
-        [data-action] p,
-        [data-action] h3 {
+        [data-action] span {
             pointer-events: none;
-        }
-
-        button,
-        [role="button"],
-        select {
-            touch-action: manipulation;
-            cursor: pointer;
-            pointer-events: auto;
-        }
-
-        button:disabled,
-        [aria-disabled="true"],
-        select:disabled {
-            cursor: not-allowed;
         }
 
         .pkg-option-chip.is-selected {
@@ -186,7 +157,7 @@
                 <button
                     type="button"
                     data-action="go-store"
-                    class="w-10 h-10 rounded-xl bg-[#050507] border border-amber-400/80 shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0 hover:border-cyan-300 transition-colors"
+                    class="w-10 h-10 rounded-xl bg-[#050507] border border-amber-400/80 shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0 cursor-pointer hover:border-cyan-300 transition-colors"
                     aria-label="SIFX TOP UP হোম"
                 >
                     <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -197,7 +168,7 @@
                 <button
                     type="button"
                     data-action="go-store"
-                    class="min-w-0 text-left"
+                    class="min-w-0 text-left cursor-pointer"
                 >
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="font-display font-bold text-base sm:text-xl tracking-tight whitespace-nowrap colorful-brand-gradient">
@@ -220,7 +191,7 @@
                     type="button"
                     id="header-order-status-btn"
                     data-action="open-order-status"
-                    class="bg-[#050507] hover:bg-emerald-950/50 border border-emerald-400/55 hover:border-emerald-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0"
+                    class="bg-[#050507] hover:bg-emerald-950/50 border border-emerald-400/55 hover:border-emerald-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                     <span class="w-4 h-4 rounded-full bg-emerald-400 text-black flex items-center justify-center shrink-0">
                         <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
@@ -246,7 +217,7 @@
                     data-action="open-admin-gate"
                     title="এডমিন কন্ট্রোল প্যানেল (PIN: 786550)"
                     aria-label="এডমিন কন্ট্রোল প্যানেল পিন গেট"
-                    class="w-9 h-9 rounded-xl bg-[#050507] hover:bg-amber-500/20 border border-amber-400/75 hover:border-amber-300 text-amber-300 flex items-center justify-center whitespace-nowrap shrink-0 transition-all active:scale-95 shadow-md shadow-amber-500/20"
+                    class="w-9 h-9 rounded-xl bg-[#050507] hover:bg-amber-500/20 border border-amber-400/75 hover:border-amber-300 text-amber-300 flex items-center justify-center whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 shadow-md shadow-amber-500/20"
                 >
                     <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
                 </button>
@@ -256,7 +227,7 @@
                     type="button"
                     id="header-spin-btn"
                     data-action="open-spin"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-200 border border-pink-400/50 transition-all whitespace-nowrap shrink-0"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-200 border border-pink-400/50 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                     <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
                     <span class="whitespace-nowrap shrink-0">স্পিন (৳১/৳২)</span>
@@ -269,7 +240,7 @@
                         type="button"
                         id="nav-signup-btn"
                         data-action="open-signup"
-                        class="bg-[#050507] hover:bg-violet-950/50 text-violet-300 border border-violet-400/60 font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0"
+                        class="bg-[#050507] hover:bg-violet-950/50 text-violet-300 border border-violet-400/60 font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                     >
                         <i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0"></i>
                         <span class="whitespace-nowrap shrink-0">সাইন আপ</span>
@@ -278,7 +249,7 @@
                         type="button"
                         id="nav-login-btn"
                         data-action="open-login"
-                        class="neon-btn-emerald hover:brightness-110 font-extrabold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0"
+                        class="neon-btn-emerald hover:brightness-110 font-extrabold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                     >
                         <i data-lucide="log-in" class="w-3.5 h-3.5 shrink-0"></i>
                         <span class="whitespace-nowrap shrink-0">লগইন</span>
@@ -312,7 +283,7 @@
                         </h1>
 
                         <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
-                            আগে <strong class="text-violet-300">সাইন আপ</strong> ও <strong class="text-emerald-300">লগইন</strong> করে যেকোনো <strong class="text-amber-300">প্যাকেজ অপশনে</strong> ক্লিক করুন। প্যাকেজ সিলেক্ট করার পর <strong class="text-emerald-300">আপনার ফোন নাম্বার</strong> এবং <strong class="text-pink-300">গেম ইউ আই ডি</strong> দিয়ে নগদ বা উপায়ে অর্ডার সম্পন্ন করুন। সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong>।
+                            যেকোনো <strong class="text-amber-300">প্যাকেজ অপশনে</strong> ক্লিক করে প্যাকেজ দেখুন। প্যাকেজ সিলেক্ট করার পর <strong class="text-emerald-300">আপনার ফোন নাম্বার</strong> এবং <strong class="text-pink-300">গেম ইউ আই ডি</strong> দিয়ে নগদ বা উপায়ে অর্ডার সম্পন্ন করুন। সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong>।
                         </p>
 
                         <!-- Category Option Pills -->
@@ -321,7 +292,7 @@
                                 type="button"
                                 data-action="select-category"
                                 data-category="ALL"
-                                class="pkg-option-chip is-selected px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-cyan-200 border border-cyan-400/45 transition-all"
+                                class="pkg-option-chip is-selected px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-cyan-200 border border-cyan-400/45 transition-all cursor-pointer"
                             >
                                 সব
                             </button>
@@ -329,7 +300,7 @@
                                 type="button"
                                 data-action="select-category"
                                 data-category="FC Points"
-                                class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-emerald-300 border border-emerald-400/45 transition-all"
+                                class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-emerald-300 border border-emerald-400/45 transition-all cursor-pointer"
                             >
                                 FC Points
                             </button>
@@ -337,7 +308,7 @@
                                 type="button"
                                 data-action="select-category"
                                 data-category="Silver Points"
-                                class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-amber-300 border border-amber-400/45 transition-all"
+                                class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-amber-300 border border-amber-400/45 transition-all cursor-pointer"
                             >
                                 Silver Points
                             </button>
@@ -345,7 +316,7 @@
                                 type="button"
                                 data-action="select-category"
                                 data-category="Star Pass"
-                                class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-pink-300 border border-pink-400/45 transition-all"
+                                class="pkg-option-chip px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#050507] hover:bg-neutral-900 text-pink-300 border border-pink-400/45 transition-all cursor-pointer"
                             >
                                 Star Pass
                             </button>
@@ -356,7 +327,7 @@
                             <button
                                 type="button"
                                 data-action="scroll-catalog"
-                                class="neon-btn-emerald hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5"
+                                class="neon-btn-emerald hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
                             >
                                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                                 <span>প্যাকেজ দেখুন</span>
@@ -364,7 +335,7 @@
                             <button
                                 type="button"
                                 data-action="open-spin"
-                                class="neon-btn-amber hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5"
+                                class="neon-btn-amber hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
                             >
                                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                                 <span>২৪-ঘণ্টা লাকি স্পিন (৳১ / ৳২ ছাড়)</span>
@@ -372,7 +343,7 @@
                             <button
                                 type="button"
                                 data-action="open-order-status"
-                                class="neon-btn-violet hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5"
+                                class="neon-btn-violet hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
                             >
                                 <i data-lucide="shield-check" class="w-4 h-4"></i>
                                 <span>অর্ডার স্ট্যাটাস</span>
@@ -398,7 +369,7 @@
                                     <span class="text-[10px] font-bold text-pink-400 block">নগদ পার্সোনাল (Nagad)</span>
                                     <strong id="hero-nagad-number" class="font-display text-sm text-white tracking-wider">01705845560</strong>
                                 </div>
-                                <button type="button" data-action="copy-channel" data-channel="Nagad" class="px-2.5 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 text-xs font-bold text-pink-200 border border-pink-400/45">
+                                <button type="button" data-action="copy-channel" data-channel="Nagad" class="px-2.5 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 text-xs font-bold text-pink-200 border border-pink-400/45 cursor-pointer">
                                     কপি
                                 </button>
                             </div>
@@ -408,7 +379,7 @@
                                     <span class="text-[10px] font-bold text-amber-300 block">উপায় পার্সোনাল (Upay)</span>
                                     <strong id="hero-upay-number" class="font-display text-sm text-white tracking-wider">01968409111</strong>
                                 </div>
-                                <button type="button" data-action="copy-channel" data-channel="Upay" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-xs font-bold text-amber-200 border border-amber-400/45">
+                                <button type="button" data-action="copy-channel" data-channel="Upay" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-xs font-bold text-amber-200 border border-amber-400/45 cursor-pointer">
                                     কপি
                                 </button>
                             </div>
@@ -427,7 +398,7 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-cyan-500/20">
                     <div>
                         <h2 id="catalog-heading" class="text-lg sm:text-xl font-extrabold text-cyan-300">সব প্যাকেজসমূহ • BG ON • বিজি অন</h2>
-                        <p class="text-xs text-slate-300 mt-0.5">সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong> • সাইন আপ ও লগইন করে প্যাকেজ সিলেক্ট করুন</p>
+                        <p class="text-xs text-slate-300 mt-0.5">সব প্যাকেজ <strong class="text-emerald-300">BG ON • বিজি অন</strong> • প্যাকেজ সিলেক্ট করার পর ফোন নাম্বার ও গেম ইউ আই ডি চাওয়া হবে</p>
                     </div>
 
                     <div class="flex items-center gap-2 w-full md:w-auto">
@@ -440,7 +411,7 @@
                         <button
                             type="button"
                             data-action="reset-catalog"
-                            class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-violet-400/45 text-xs font-bold text-violet-300 shrink-0"
+                            class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-violet-400/45 text-xs font-bold text-violet-300 cursor-pointer shrink-0"
                         >
                             রিসেট
                         </button>
@@ -449,16 +420,16 @@
 
                 <!-- Category Filter Tabs -->
                 <div id="category-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <button type="button" data-action="select-category" data-category="ALL" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap neon-btn-emerald">
+                    <button type="button" data-action="select-category" data-category="ALL" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap neon-btn-emerald cursor-pointer">
                         সব
                     </button>
-                    <button type="button" data-action="select-category" data-category="FC Points" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-500/40">
+                    <button type="button" data-action="select-category" data-category="FC Points" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-500/40 cursor-pointer">
                         FC Points
                     </button>
-                    <button type="button" data-action="select-category" data-category="Silver Points" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40">
+                    <button type="button" data-action="select-category" data-category="Silver Points" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40 cursor-pointer">
                         Silver Points
                     </button>
-                    <button type="button" data-action="select-category" data-category="Star Pass" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-pink-300 border border-pink-500/40">
+                    <button type="button" data-action="select-category" data-category="Star Pass" class="cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-pink-300 border border-pink-500/40 cursor-pointer">
                         Star Pass
                     </button>
                 </div>
@@ -488,7 +459,7 @@
                         <button
                             type="button"
                             data-action="reset-tracker"
-                            class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-neutral-700 text-xs font-bold text-slate-200"
+                            class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-neutral-700 text-xs font-bold text-slate-200 cursor-pointer"
                         >
                             রিসেট
                         </button>
@@ -560,14 +531,14 @@
                         <button
                             type="button"
                             data-action="go-store"
-                            class="px-3.5 py-2 rounded-xl bg-black hover:bg-neutral-900 text-cyan-300 border border-cyan-400/45 text-xs font-bold"
+                            class="px-3.5 py-2 rounded-xl bg-black hover:bg-neutral-900 text-cyan-300 border border-cyan-400/45 text-xs font-bold cursor-pointer"
                         >
                             স্টোরে ফিরুন
                         </button>
                         <button
                             type="button"
                             data-action="lock-admin"
-                            class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/45 text-xs font-bold flex items-center gap-1.5"
+                            class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/45 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                         >
                             <i data-lucide="lock" class="w-4 h-4"></i>
                             <span>লক করুন</span>
@@ -607,7 +578,7 @@
                             data-action="admin-override"
                             data-mode="AUTO"
                             id="adm-ovr-auto"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald cursor-pointer"
                         >
                             AUTO
                         </button>
@@ -616,7 +587,7 @@
                             data-action="admin-override"
                             data-mode="FORCE_OPEN"
                             id="adm-ovr-open"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-slate-300 border border-neutral-700"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-slate-300 border border-neutral-700 cursor-pointer"
                         >
                             FORCE OPEN
                         </button>
@@ -625,7 +596,7 @@
                             data-action="admin-override"
                             data-mode="FORCE_CLOSED"
                             id="adm-ovr-closed"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-slate-300 border border-neutral-700"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-slate-300 border border-neutral-700 cursor-pointer"
                         >
                             FORCE CLOSED
                         </button>
@@ -641,7 +612,7 @@
                     <button
                         type="button"
                         data-action="admin-reset-spin"
-                        class="neon-btn-amber hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs shrink-0"
+                        class="neon-btn-amber hover:brightness-110 px-4 py-2 rounded-xl font-extrabold text-xs cursor-pointer shrink-0"
                     >
                         স্পিন কুলডাউন রিসেট করুন
                     </button>
@@ -657,7 +628,7 @@
                         <button
                             type="button"
                             data-action="admin-clear-orders"
-                            class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/45 text-xs font-bold"
+                            class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/45 text-xs font-bold cursor-pointer"
                         >
                             সব অর্ডার মুছুন
                         </button>
@@ -672,7 +643,7 @@
                         <button
                             type="button"
                             data-action="admin-save-packages"
-                            class="neon-btn-emerald hover:brightness-110 px-3.5 py-1.5 rounded-xl font-extrabold text-xs"
+                            class="neon-btn-emerald hover:brightness-110 px-3.5 py-1.5 rounded-xl font-extrabold text-xs cursor-pointer"
                         >
                             পরিবর্তন সেভ করুন
                         </button>
@@ -702,7 +673,7 @@
                     <button
                         type="button"
                         data-action="admin-save-payments"
-                        class="w-full neon-btn-amber hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm"
+                        class="w-full neon-btn-amber hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer"
                     >
                         পেমেন্ট নম্বর সেভ করুন
                     </button>
@@ -731,7 +702,7 @@
                     <h3 class="text-lg font-extrabold text-cyan-300">প্যাকেজ অর্ডার সম্পন্ন করুন</h3>
                     <p class="text-[11px] text-amber-300">শুধুমাত্র নগদ ও উপায় • BG ON • বিজি অন • ১:০০–৯:৩০ PM BD</p>
                 </div>
-                <button type="button" data-action="close-modal" data-modal-id="checkout-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900">
+                <button type="button" data-action="close-modal" data-modal-id="checkout-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -778,7 +749,7 @@
                             id="checkout-pay-nagad"
                             data-action="select-pay-method"
                             data-method="Nagad"
-                            class="border-2 border-pink-500 bg-pink-500/20 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all"
+                            class="border-2 border-pink-500 bg-pink-500/20 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
                         >
                             <span class="font-extrabold text-xs sm:text-sm text-pink-300">নগদ (Nagad)</span>
                         </button>
@@ -787,7 +758,7 @@
                             id="checkout-pay-upay"
                             data-action="select-pay-method"
                             data-method="Upay"
-                            class="border border-neutral-700 bg-black p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all"
+                            class="border border-neutral-700 bg-black p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
                         >
                             <span class="font-extrabold text-xs sm:text-sm text-amber-300">উপায় (Upay)</span>
                         </button>
@@ -803,7 +774,7 @@
                     <button
                         type="button"
                         data-action="copy-checkout-number"
-                        class="bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 text-xs font-bold px-3 py-1.5 rounded-lg border border-cyan-400/45 flex items-center gap-1"
+                        class="bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 text-xs font-bold px-3 py-1.5 rounded-lg border border-cyan-400/45 flex items-center gap-1 cursor-pointer"
                     >
                         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                         <span>কপি</span>
@@ -849,7 +820,7 @@
                 <button
                     type="submit"
                     id="checkout-submit-btn"
-                    class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                    class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-3 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                     <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                     <span>অর্ডার কনফার্ম করুন</span>
@@ -866,7 +837,7 @@
                     <span class="text-[11px] font-bold text-pink-400">২৪-ঘণ্টা লাকি স্পিন • শুধুমাত্র ৳১ ছাড় বা ৳২ ছাড়</span>
                     <h3 class="text-lg font-extrabold text-amber-300">চাকা ঘুরিয়ে ছাড় জিতুন</h3>
                 </div>
-                <button type="button" data-action="close-modal" data-modal-id="spin-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900">
+                <button type="button" data-action="close-modal" data-modal-id="spin-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -892,7 +863,7 @@
                         type="button"
                         id="wheel-center-spin-btn"
                         data-action="trigger-spin"
-                        class="absolute inset-0 m-auto w-14 h-14 rounded-full neon-btn-amber text-black font-display font-extrabold text-xs shadow-xl border-2 border-black flex items-center justify-center"
+                        class="absolute inset-0 m-auto w-14 h-14 rounded-full neon-btn-amber text-black font-display font-extrabold text-xs shadow-xl border-2 border-black flex items-center justify-center cursor-pointer"
                     >
                         SPIN
                     </button>
@@ -901,7 +872,7 @@
 
             <div id="spin-result-banner" class="hidden bg-black border border-emerald-400/55 rounded-xl p-3 flex items-center justify-between gap-2">
                 <span class="text-xs text-emerald-200 font-semibold">আপনি জিতেছেন: <strong id="spin-won-text" class="text-amber-300 font-extrabold">৳১ ছাড়</strong></span>
-                <button type="button" data-action="spin-claim-package" class="px-3 py-1.5 rounded-lg neon-btn-emerald font-extrabold text-xs">
+                <button type="button" data-action="spin-claim-package" class="px-3 py-1.5 rounded-lg neon-btn-emerald font-extrabold text-xs cursor-pointer">
                     প্যাকেজ সিলেক্ট করুন
                 </button>
             </div>
@@ -910,7 +881,7 @@
                 type="button"
                 id="wheel-main-spin-btn"
                 data-action="trigger-spin"
-                class="w-full neon-btn-amber hover:brightness-110 font-extrabold py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                class="w-full neon-btn-amber hover:brightness-110 font-extrabold py-3 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
                 <i data-lucide="rotate-cw" class="w-4 h-4"></i>
                 <span>এখনই স্পিন করুন (৳১ বা ৳২ ছাড়)</span>
@@ -929,7 +900,7 @@
                     </h3>
                     <p class="text-xs text-slate-300 mt-0.5">Order ID, ফোন নাম্বার বা গেম ইউ আই ডি দিয়ে সার্চ করুন</p>
                 </div>
-                <button type="button" data-action="close-modal" data-modal-id="order-status-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900">
+                <button type="button" data-action="close-modal" data-modal-id="order-status-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -944,7 +915,7 @@
                 <button
                     type="button"
                     data-action="reset-order-modal"
-                    class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-neutral-700 text-xs font-bold text-slate-200"
+                    class="px-3 py-2 rounded-xl bg-black hover:bg-neutral-900 border border-neutral-700 text-xs font-bold text-slate-200 cursor-pointer"
                 >
                     রিসেট
                 </button>
@@ -962,7 +933,7 @@
                     <i data-lucide="trophy" class="w-5 h-5 text-amber-300"></i>
                     <h3 class="text-base font-extrabold text-amber-300">এডমিন পিন ভেরিফিকেশন</h3>
                 </div>
-                <button type="button" data-action="close-modal" data-modal-id="admin-pin-modal" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-neutral-900">
+                <button type="button" data-action="close-modal" data-modal-id="admin-pin-modal" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-neutral-900 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -982,7 +953,7 @@
                 </div>
                 <button
                     type="submit"
-                    class="w-full neon-btn-amber hover:brightness-110 font-extrabold py-2.5 rounded-xl text-sm"
+                    class="w-full neon-btn-amber hover:brightness-110 font-extrabold py-2.5 rounded-xl text-sm cursor-pointer"
                 >
                     এডমিন প্যানেল খুলুন
                 </button>
@@ -992,162 +963,67 @@
 
     <!-- SIGN UP / LOGIN MODAL -->
     <div id="auth-modal" data-modal-backdrop="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-        <div class="obsidian-panel border border-violet-400/45 rounded-3xl max-w-md w-full p-5 sm:p-6">
+        <div class="obsidian-panel border border-violet-400/45 rounded-3xl max-w-sm w-full p-5 sm:p-6">
             <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block">SIFX TOP UP ACCOUNT</span>
-                    <h3 id="auth-modal-heading" class="text-base sm:text-lg font-extrabold text-violet-300">প্লেয়ার লগইন</h3>
-                </div>
-                <button type="button" data-action="close-modal" data-modal-id="auth-modal" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-neutral-900" aria-label="বন্ধ করুন">
+                <h3 class="text-base font-extrabold text-violet-300">প্লেয়ার অ্যাকাউন্ট</h3>
+                <button type="button" data-action="close-modal" data-modal-id="auth-modal" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-neutral-900 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <div role="tablist" aria-label="লগইন ও সাইন আপ ট্যাব" class="grid grid-cols-2 gap-2 bg-black p-1.5 rounded-2xl border border-neutral-800 mt-4">
-                <button
-                    type="button"
-                    id="auth-tab-login"
-                    role="tab"
-                    aria-selected="true"
-                    data-action="switch-auth-tab"
-                    data-auth-tab="login"
-                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5"
-                >
-                    <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-                    <span>লগইন</span>
+            <div class="grid grid-cols-2 gap-2 bg-black p-1 rounded-xl border border-neutral-800 mt-3">
+                <button type="button" id="auth-tab-login" data-action="switch-auth-tab" data-auth-tab="login" class="py-2 rounded-lg text-xs font-bold neon-btn-emerald cursor-pointer">
+                    লগইন
                 </button>
-                <button
-                    type="button"
-                    id="auth-tab-signup"
-                    role="tab"
-                    aria-selected="false"
-                    data-action="switch-auth-tab"
-                    data-auth-tab="signup"
-                    class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5"
-                >
-                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-                    <span>সাইন আপ</span>
+                <button type="button" id="auth-tab-signup" data-action="switch-auth-tab" data-auth-tab="signup" class="py-2 rounded-lg text-xs font-bold text-violet-300 hover:text-white cursor-pointer">
+                    সাইন আপ
                 </button>
             </div>
 
-            <!-- Inline Feedback Banner -->
-            <div id="auth-feedback-box" class="hidden mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border leading-relaxed" role="alert"></div>
-
-            <!-- Quick One-Click Login Prompt When User Clicks a Package Before Logging In -->
-            <div id="auth-package-prompt-box" class="hidden mt-3 rounded-xl bg-amber-950/50 border border-amber-400/55 px-3.5 py-2.5 flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-amber-200">প্যাকেজ কিনতে লগইন করুন</span>
-                <button
-                    type="button"
-                    data-action="quick-login-focus"
-                    class="px-3 py-1 rounded-lg neon-btn-amber text-xs font-extrabold shrink-0"
-                >
-                    প্যাকেজ কিনতে লগইন করুন
-                </button>
-            </div>
-
-            <!-- Quick 2-Step Helper Note -->
-            <div class="mt-3 rounded-xl bg-black/90 border border-cyan-500/30 px-3.5 py-2 text-[11px] sm:text-xs text-cyan-100 flex items-center gap-2">
-                <i data-lucide="zap" class="w-4 h-4 text-amber-300 shrink-0"></i>
-                <span>১ ধাপ: মোবাইল/ইমেইল ও পাসওয়ার্ড দিয়ে সাইন আপ • ২ ধাপ: লগইন করে প্যাকেজ কিনুন</span>
-            </div>
-
-            <!-- Login Form -->
-            <form id="auth-login-form" class="space-y-3.5 mt-4" novalidate>
-                <div>
-                    <label for="auth-login-id" class="block text-xs font-bold text-emerald-300 mb-1">মোবাইল নম্বর বা ইমেইল *</label>
-                    <input
-                        type="text"
-                        id="auth-login-id"
-                        required
-                        autocomplete="username"
-                        placeholder="017XXXXXXXX বা player@example.com"
-                        class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-display focus:outline-none"
-                    />
-                </div>
-
-                <div>
-                    <label for="auth-login-pass" class="block text-xs font-bold text-cyan-200 mb-1">পাসওয়ার্ড *</label>
-                    <div class="relative flex items-center">
-                        <input
-                            type="password"
-                            id="auth-login-pass"
-                            required
-                            autocomplete="current-password"
-                            placeholder="আপনার পাসওয়ার্ড লিখুন"
-                            class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl pl-3.5 pr-11 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                        />
-                        <button
-                            type="button"
-                            data-action="toggle-password-visibility"
-                            data-target-input="auth-login-pass"
-                            data-icon-id="auth-login-pass-icon"
-                            aria-label="লগইন পাসওয়ার্ড দেখুন বা লুকান"
-                            class="absolute right-2.5 p-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-neutral-900"
-                        >
-                            <i id="auth-login-pass-icon" data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                    <span>লগইন করুন</span>
+            <form id="auth-login-form" class="space-y-3 mt-4">
+                <input
+                    type="text"
+                    id="auth-login-id"
+                    required
+                    placeholder="মোবাইল নম্বর বা ইমেইল"
+                    class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                />
+                <input
+                    type="password"
+                    id="auth-login-pass"
+                    required
+                    placeholder="পাসওয়ার্ড"
+                    class="w-full bg-black border border-neutral-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                />
+                <button type="submit" class="w-full neon-btn-emerald hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+                    লগইন করুন
                 </button>
             </form>
 
-            <!-- Sign Up Form -->
-            <form id="auth-signup-form" class="hidden space-y-3.5 mt-4" novalidate>
-                <div>
-                    <label for="auth-signup-id" class="block text-xs font-bold text-emerald-300 mb-1">মোবাইল নম্বর বা ইমেইল *</label>
-                    <input
-                        type="text"
-                        id="auth-signup-id"
-                        required
-                        autocomplete="username"
-                        placeholder="017XXXXXXXX, +88017XXXXXXXX বা name@gmail.com"
-                        class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-display focus:outline-none"
-                    />
-                </div>
-
-                <div>
-                    <label for="auth-signup-pass" class="block text-xs font-bold text-amber-300 mb-1">পাসওয়ার্ড *</label>
-                    <div class="relative flex items-center">
-                        <input
-                            type="password"
-                            id="auth-signup-pass"
-                            required
-                            autocomplete="new-password"
-                            placeholder="অন্তত ৪ অক্ষরের পাসওয়ার্ড দিন"
-                            class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl pl-3.5 pr-11 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                        />
-                        <button
-                            type="button"
-                            data-action="toggle-password-visibility"
-                            data-target-input="auth-signup-pass"
-                            data-icon-id="auth-signup-pass-icon"
-                            aria-label="সাইন আপ পাসওয়ার্ড দেখুন বা লুকান"
-                            class="absolute right-2.5 p-1.5 rounded-lg text-slate-300 hover:text-amber-300 hover:bg-neutral-900"
-                        >
-                            <i id="auth-signup-pass-icon" data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                    <p class="text-[11px] text-slate-400 mt-1">কমপক্ষে ৪ অক্ষর (খালি বা একই অক্ষর বারবার দেওয়া পাসওয়ার্ড নিষিদ্ধ)।</p>
-                </div>
-
-                <div>
-                    <label for="auth-signup-name" class="block text-xs font-bold text-violet-300 mb-1">আপনার নাম <span class="text-slate-400 font-normal">(ঐচ্ছিক — খালি রাখলে স্বয়ংক্রিয় নাম হবে)</span></label>
-                    <input
-                        type="text"
-                        id="auth-signup-name"
-                        autocomplete="name"
-                        placeholder="ঐচ্ছিক — খালি রাখলে স্বয়ংক্রিয় নাম তৈরি হবে"
-                        class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
-                    />
-                </div>
-
-                <button type="submit" class="w-full neon-btn-violet hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
-                    <i data-lucide="user-plus" class="w-4 h-4"></i>
-                    <span>সাইন আপ সম্পন্ন করুন</span>
+            <form id="auth-signup-form" class="hidden space-y-3 mt-4">
+                <input
+                    type="text"
+                    id="auth-signup-name"
+                    required
+                    placeholder="আপনার নাম"
+                    class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                />
+                <input
+                    type="text"
+                    id="auth-signup-id"
+                    required
+                    placeholder="মোবাইল নম্বর বা ইমেইল"
+                    class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                />
+                <input
+                    type="password"
+                    id="auth-signup-pass"
+                    required
+                    placeholder="পাসওয়ার্ড তৈরি করুন"
+                    class="w-full bg-black border border-neutral-700 focus:border-violet-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none"
+                />
+                <button type="submit" class="w-full neon-btn-violet hover:brightness-110 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+                    সাইন আপ সম্পন্ন করুন
                 </button>
             </form>
         </div>
@@ -1212,12 +1088,12 @@
                     confetti({ particleCount: 65, spread: 70, origin: { y: 0.7 } });
                 }
             } catch (err) {
-                // Safe guard
+                // Safe no-op if canvas-confetti is unavailable
             }
         }
 
-        function escapeHtml(value) {
-            return String(value === undefined || value === null ? '' : value)
+        function escapeHtml(text) {
+            return String(text ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -1225,45 +1101,8 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // --- Package Catalog (999 Silver Points = 1390 BDT; 1999 Silver Points = 2350 BDT) ---
+        // --- Package Catalog (Deduplicated; NO '40+40 FC Points'; All 'BG ON • বিজি অন') ---
         const PACKAGE_CATEGORIES = ['FC Points', 'Silver Points', 'Star Pass'];
-        const SILVER_999_PRICE = 1390;
-        const SILVER_1999_PRICE = 2350;
-
-        function normalizeSearchKey(str) {
-            return String(str || '')
-                .toLowerCase()
-                .replace(/[^a-z0-9\u0980-\u09FF]+/g, ' ')
-                .trim();
-        }
-
-        function isSilver999Package(pkg) {
-            if (!pkg || typeof pkg !== 'object') return false;
-            const idKey = String(pkg.id || '').toLowerCase().trim();
-            const nameKey = normalizeSearchKey(pkg.name || '');
-            const bnKey = normalizeSearchKey(pkg.bnLabel || '');
-            return (
-                idKey === 'pkg_slv_999' ||
-                idKey.includes('slv_999') ||
-                nameKey === '999 silver' ||
-                nameKey === '999 silver points' ||
-                bnKey.includes('৯৯৯ সিলভার')
-            );
-        }
-
-        function isSilver1999Package(pkg) {
-            if (!pkg || typeof pkg !== 'object') return false;
-            const idKey = String(pkg.id || '').toLowerCase().trim();
-            const nameKey = normalizeSearchKey(pkg.name || '');
-            const bnKey = normalizeSearchKey(pkg.bnLabel || '');
-            return (
-                idKey === 'pkg_slv_1999' ||
-                idKey.includes('slv_1999') ||
-                nameKey === '1999 silver' ||
-                nameKey === '1999 silver points' ||
-                bnKey.includes('১৯৯৯ সিলভার')
-            );
-        }
 
         function normalizeCategory(cat) {
             const raw = String(cat || '').trim();
@@ -1272,6 +1111,13 @@
             if (lower.includes('silver') || lower.includes('সিলভার')) return 'Silver Points';
             if (lower.includes('star') || lower.includes('pass') || lower.includes('পাস')) return 'Star Pass';
             return 'FC Points';
+        }
+
+        function normalizeSearchKey(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9\u0980-\u09FF]+/g, ' ')
+                .trim();
         }
 
         function isForbiddenFortyFortyPackage(item) {
@@ -1310,27 +1156,17 @@
             '99 silver points': 150,
             '499 silver': 690,
             '499 silver points': 690,
-            '999 silver': SILVER_999_PRICE,
-            '999 silver points': SILVER_999_PRICE,
-            '৯৯৯ সিলভার': SILVER_999_PRICE,
-            '৯৯৯ সিলভার পয়েন্ট': SILVER_999_PRICE,
-            '1999 silver': SILVER_1999_PRICE,
-            '1999 silver points': SILVER_1999_PRICE,
-            '১৯৯৯ সিলভার': SILVER_1999_PRICE,
-            '১৯৯৯ সিলভার পয়েন্ট': SILVER_1999_PRICE,
+            '999 silver': 1390,
+            '999 silver points': 1390,
+            '1999 silver': 2750,
+            '1999 silver points': 2750,
             '4999 silver': 6900,
             '4999 silver points': 6900,
             '9999 silver': 13600,
-            '9999 silver points': 13600,
-            'standard star pass': 1150,
-            'premium star pass bundle': 2450
+            '9999 silver points': 13600
         };
 
         function resolveReferencePrice(pkg) {
-            if (!pkg || typeof pkg !== 'object') return null;
-            if (isSilver999Package(pkg)) return SILVER_999_PRICE;
-            if (isSilver1999Package(pkg)) return SILVER_1999_PRICE;
-
             const idKey = String(pkg.id || '').toLowerCase();
             if (idKey.includes('fc_39')) return 50;
             if (idKey.includes('fc_40')) return 50;
@@ -1344,40 +1180,16 @@
             if (idKey.includes('slv_39')) return 50;
             if (idKey.includes('slv_99')) return 150;
             if (idKey.includes('slv_499')) return 690;
+            if (idKey.includes('slv_999')) return 1390;
+            if (idKey.includes('slv_1999')) return 2750;
             if (idKey.includes('slv_4999')) return 6900;
             if (idKey.includes('slv_9999')) return 13600;
 
-            if (idKey.includes('star_std')) return 1150;
-            if (idKey.includes('star_vip')) return 2450;
-
             const nameKey = normalizeSearchKey(pkg.name);
-            const bnKey = normalizeSearchKey(pkg.bnLabel);
             if (Object.prototype.hasOwnProperty.call(REFERENCE_PRICE_BY_KEY, nameKey)) {
                 return REFERENCE_PRICE_BY_KEY[nameKey];
             }
-            if (Object.prototype.hasOwnProperty.call(REFERENCE_PRICE_BY_KEY, bnKey)) {
-                return REFERENCE_PRICE_BY_KEY[bnKey];
-            }
             return null;
-        }
-
-        function isNoAvailablePackage(pkg) {
-            if (!pkg || typeof pkg !== 'object') return false;
-            if (isSilver999Package(pkg) || isSilver1999Package(pkg)) return false;
-            const idKey = String(pkg.id || '').toLowerCase().trim();
-            const nameKey = normalizeSearchKey(pkg.name || '');
-            return (
-                idKey === 'pkg_slv_4999' ||
-                idKey === 'pkg_slv_9999' ||
-                idKey === 'pkg_fc_5750' ||
-                idKey === 'pkg_fc_12000' ||
-                nameKey === '4999 silver' ||
-                nameKey === '9999 silver' ||
-                nameKey === '5750 points' ||
-                nameKey === '5750 fc points' ||
-                nameKey === '12000 points' ||
-                nameKey === '12000 fc points'
-            );
         }
 
         function deduplicatePackages(list) {
@@ -1389,43 +1201,26 @@
                 if (!item || typeof item !== 'object') return;
                 if (isForbiddenFortyFortyPackage(item)) return;
 
-                const is999 = isSilver999Package(item);
-                const is1999 = !is999 && isSilver1999Package(item);
-                const cleanName = is999
-                    ? '999 Silver Points'
-                    : (is1999 ? '1999 Silver Points' : String(item.name || '').trim());
-                const cleanBnLabel = is999
-                    ? '৯৯৯ সিলভার পয়েন্ট'
-                    : (is1999 ? '১৯৯৯ সিলভার পয়েন্ট' : String(item.bnLabel || '').trim());
+                const cleanName = String(item.name || '').trim();
+                const cleanBnLabel = String(item.bnLabel || '').trim();
                 const nameKey = normalizeSearchKey(cleanName);
-                const idKey = is999
-                    ? 'pkg_slv_999'
-                    : (is1999 ? 'pkg_slv_1999' : String(item.id || nameKey || '').trim());
+                const idKey = String(item.id || nameKey || '').trim();
                 if (!cleanName || !nameKey) return;
                 if (seenIds.has(idKey) || seenNames.has(nameKey)) return;
 
                 seenIds.add(idKey);
                 seenNames.add(nameKey);
 
-                const enforcedPrice = is999
-                    ? SILVER_999_PRICE
-                    : (is1999 ? SILVER_1999_PRICE : null);
-                const refPrice = enforcedPrice !== null
-                    ? enforcedPrice
-                    : resolveReferencePrice({ id: idKey, name: cleanName, bnLabel: cleanBnLabel });
-                const resolvedPrice = enforcedPrice !== null
-                    ? enforcedPrice
-                    : (refPrice !== null ? refPrice : Math.max(1, Number(item.price) || 50));
+                const refPrice = resolveReferencePrice({ id: idKey, name: cleanName });
+                const resolvedPrice = refPrice !== null ? refPrice : Math.max(1, Number(item.price) || 50);
 
                 uniqueList.push({
                     id: idKey,
                     name: cleanName,
                     bnLabel: cleanBnLabel,
-                    category: (is999 || is1999) ? 'Silver Points' : normalizeCategory(item.category),
+                    category: normalizeCategory(item.category),
                     price: resolvedPrice,
-                    badge: (is999 || is1999)
-                        ? (String(item.badge || '').trim() || (is1999 ? 'PRO' : 'BEST'))
-                        : String(item.badge || '').trim(),
+                    badge: String(item.badge || '').trim(),
                     bgStatus: 'BG ON • বিজি অন'
                 });
             });
@@ -1445,8 +1240,8 @@
             { id: 'pkg_slv_39', name: '39 Silver', bnLabel: '৩৯ সিলভার / ৩৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 50, badge: 'STARTER', bgStatus: 'BG ON • বিজি অন' },
             { id: 'pkg_slv_99', name: '99 Silver', bnLabel: '৯৯ সিলভার / ৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 150, badge: 'SILVER', bgStatus: 'BG ON • বিজি অন' },
             { id: 'pkg_slv_499', name: '499 Silver', bnLabel: '৪৯৯ সিলভার / ৪৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 690, badge: 'POPULAR', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_999', name: '999 Silver Points', bnLabel: '৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: SILVER_999_PRICE, badge: 'BEST', bgStatus: 'BG ON • বিজি অন' },
-            { id: 'pkg_slv_1999', name: '1999 Silver Points', bnLabel: '১৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: SILVER_1999_PRICE, badge: 'PRO', bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_slv_999', name: '999 Silver', bnLabel: '৯৯৯ সিলভার / ৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 1390, badge: 'BEST', bgStatus: 'BG ON • বিজি অন' },
+            { id: 'pkg_slv_1999', name: '1999 Silver', bnLabel: '১৯৯৯ সিলভার / ১৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 2750, badge: 'PRO', bgStatus: 'BG ON • বিজি অন' },
             { id: 'pkg_slv_4999', name: '4999 Silver', bnLabel: '৪৯৯৯ সিলভার / ৪৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 6900, badge: 'ELITE', bgStatus: 'BG ON • বিজি অন' },
             { id: 'pkg_slv_9999', name: '9999 Silver', bnLabel: '৯৯৯৯ সিলভার / ৯৯৯৯ সিলভার পয়েন্ট', category: 'Silver Points', price: 13600, badge: 'MEGA', bgStatus: 'BG ON • বিজি অন' },
             { id: 'pkg_star_std', name: 'Standard Star Pass', bnLabel: 'স্ট্যান্ডার্ড স্টার পাস', category: 'Star Pass', price: 1150, badge: 'PASS', bgStatus: 'BG ON • বিজি অন' },
@@ -1489,24 +1284,6 @@
             return null;
         }
 
-        function migrateStaleOrderPrices(list) {
-            if (!Array.isArray(list)) return [];
-            return list.map(ord => {
-                if (!ord || typeof ord !== 'object') return ord;
-                const pkgRef = { id: ord.packageId || '', name: ord.packageName || '' };
-                const is999Ord = isSilver999Package(pkgRef);
-                const is1999Ord = !is999Ord && isSilver1999Package(pkgRef);
-                if (!is999Ord && !is1999Ord) return ord;
-                const enforcedPrice = is999Ord ? SILVER_999_PRICE : SILVER_1999_PRICE;
-                const disc = Math.max(0, Number(ord.discountUsed) || 0);
-                return {
-                    ...ord,
-                    originalPrice: enforcedPrice,
-                    finalPaid: Math.max(1, enforcedPrice - disc)
-                };
-            });
-        }
-
         let packagesCatalog = deduplicatePackages(
             safeParseJSON(safeStorageGet('sifx_packages_v1', 'null'), DEFAULT_PACKAGES)
         );
@@ -1514,7 +1291,7 @@
             packagesCatalog = deduplicatePackages(DEFAULT_PACKAGES);
         }
 
-        let ordersList = migrateStaleOrderPrices(safeParseJSON(safeStorageGet('sifx_orders_v1', '[]'), []));
+        let ordersList = safeParseJSON(safeStorageGet('sifx_orders_v1', '[]'), []);
         if (!Array.isArray(ordersList)) ordersList = [];
 
         let playerUsers = safeParseJSON(safeStorageGet('sifx_users_v1', '[]'), []);
@@ -1536,15 +1313,12 @@
         let selectedCategory = 'ALL';
         let selectedCheckoutMethod = 'Nagad';
         let activeCheckoutPackage = null;
-        let pendingCheckoutPkgId = null;
         let adminUnlocked = false;
         let spinInProgress = false;
         let wheelAngleDeg = 0;
         let spinRafId = null;
         let spinSafetyTimer = null;
         let clockIntervalId = null;
-        let lastDispatchedSig = '';
-        let lastDispatchedAt = 0;
 
         // Lucky Spin Wheel Slices: Restricted strictly to ৳১ ছাড় (1) or ৳২ ছাড় (2)
         const SPIN_WHEEL_SLICES = [
@@ -1557,9 +1331,7 @@
         ];
 
         function persistState() {
-            packagesCatalog = deduplicatePackages(packagesCatalog);
-            ordersList = migrateStaleOrderPrices(ordersList);
-            safeStorageSet('sifx_packages_v1', JSON.stringify(packagesCatalog));
+            safeStorageSet('sifx_packages_v1', JSON.stringify(deduplicatePackages(packagesCatalog)));
             safeStorageSet('sifx_orders_v1', JSON.stringify(ordersList));
             safeStorageSet('sifx_users_v1', JSON.stringify(playerUsers));
             safeStorageSet('sifx_current_user_v1', JSON.stringify(currentPlayer));
@@ -1567,139 +1339,6 @@
             safeStorageSet('sifx_last_spin_ts_v1', String(lastSpinTimestamp || 0));
             safeStorageSet('sifx_payment_cfg_v1', JSON.stringify(paymentConfig));
             safeStorageSet('sifx_operating_override_v1', operatingOverride);
-        }
-
-        // --- Strict Bangladesh Phone, Email & Password Validators ---
-        function normalizeBdPhone(rawPhone) {
-            const cleaned = String(rawPhone || '').trim().replace(/[\s\-().]/g, '');
-            let digits = '';
-            if (cleaned.startsWith('+880')) {
-                digits = '0' + cleaned.slice(4).replace(/\D/g, '');
-            } else if (cleaned.startsWith('880')) {
-                digits = '0' + cleaned.slice(3).replace(/\D/g, '');
-            } else {
-                digits = cleaned.replace(/\D/g, '');
-            }
-            if (/^01[3-9]\d{8}$/.test(digits)) {
-                return digits;
-            }
-            return null;
-        }
-
-        function isValidEmailAddress(rawEmail) {
-            const email = String(rawEmail || '').trim();
-            if (!email || email.includes(' ') || email.includes('..')) return false;
-            const atParts = email.split('@');
-            if (atParts.length !== 2) return false;
-            const localPart = atParts[0];
-            const domainPart = atParts[1];
-            if (!localPart || localPart.length > 64 || localPart.startsWith('.') || localPart.endsWith('.')) {
-                return false;
-            }
-            if (!/^[A-Za-z0-9._%+-]+$/.test(localPart)) return false;
-            if (!domainPart || domainPart.startsWith('.') || domainPart.endsWith('.') || domainPart.startsWith('-') || domainPart.endsWith('-')) {
-                return false;
-            }
-            const domainLabels = domainPart.split('.');
-            if (domainLabels.length < 2) return false;
-            const tld = domainLabels[domainLabels.length - 1];
-            if (!/^[A-Za-z]{2,12}$/.test(tld)) return false;
-            for (const label of domainLabels) {
-                if (!label || !/^[A-Za-z0-9-]+$/.test(label) || label.startsWith('-') || label.endsWith('-')) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        function parseAccountIdentifier(rawIdentifier) {
-            const val = String(rawIdentifier || '').trim();
-            if (!val) {
-                return { valid: false, message: 'মোবাইল নম্বর বা ইমেইল লিখুন!' };
-            }
-            if (val.includes('@')) {
-                if (!isValidEmailAddress(val)) {
-                    return { valid: false, message: 'সঠিক ইমেইল অ্যাড্রেস লিখুন (উদাঃ player@example.com)!' };
-                }
-                return { valid: true, type: 'email', normalized: val.toLowerCase() };
-            }
-            const bdPhone = normalizeBdPhone(val);
-            if (!bdPhone) {
-                return { valid: false, message: 'সঠিক বাংলাদেশ মোবাইল নম্বর লিখুন (013–019 + ৮ ডিজিট বা +8801[3-9] + ৮ ডিজিট)!' };
-            }
-            return { valid: true, type: 'phone', normalized: bdPhone };
-        }
-
-        function validateAccountPassword(rawPassword) {
-            const pw = String(rawPassword || '');
-            if (!pw.trim()) {
-                return { valid: false, message: 'পাসওয়ার্ড খালি রাখা যাবে না!' };
-            }
-            if (/\s/.test(pw)) {
-                return { valid: false, message: 'পাসওয়ার্ডে কোনো স্পেস থাকা যাবে না!' };
-            }
-            if (pw.length < 4) {
-                return { valid: false, message: 'পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে!' };
-            }
-            if (/^([a-zA-Z0-9\u0980-\u09FF])\1+$/.test(pw)) {
-                return { valid: false, message: 'একই অক্ষর বা সংখ্যা বারবার দেওয়া পাসওয়ার্ড গ্রহণযোগ্য নয়!' };
-            }
-            return { valid: true, password: pw };
-        }
-
-        function deriveDefaultPlayerName(idCheck) {
-            if (!idCheck || !idCheck.normalized) return 'Player';
-            if (idCheck.type === 'email') {
-                const prefix = String(idCheck.normalized.split('@')[0] || '')
-                    .replace(/[._-]+/g, ' ')
-                    .trim();
-                return prefix ? prefix.slice(0, 24) : 'Player';
-            }
-            const digits = String(idCheck.normalized);
-            return `Player ${digits.slice(-4)}`;
-        }
-
-        function setAuthInlineFeedback(message, tone = 'error') {
-            const box = document.getElementById('auth-feedback-box');
-            if (!box) return;
-            if (!message) {
-                box.textContent = '';
-                box.className = 'hidden mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border leading-relaxed';
-                return;
-            }
-            const toneClass = tone === 'success'
-                ? 'bg-emerald-950/75 border-emerald-400/60 text-emerald-200'
-                : tone === 'info'
-                    ? 'bg-cyan-950/75 border-cyan-400/60 text-cyan-200'
-                    : 'bg-rose-950/80 border-rose-500/65 text-rose-200';
-            box.textContent = String(message);
-            box.className = `mt-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold border leading-relaxed ${toneClass}`;
-        }
-
-        function updateAuthPackagePromptUI() {
-            const promptBox = document.getElementById('auth-package-prompt-box');
-            if (!promptBox) return;
-            const showPrompt = Boolean(pendingCheckoutPkgId) && !currentPlayer;
-            promptBox.classList.toggle('hidden', !showPrompt);
-        }
-
-        function resetPasswordInputVisibility(inputId, iconId) {
-            const inputEl = document.getElementById(inputId);
-            if (inputEl) inputEl.type = 'password';
-            const iconEl = document.getElementById(iconId);
-            if (iconEl) iconEl.setAttribute('data-lucide', 'eye');
-        }
-
-        function togglePasswordVisibility(inputId, iconId) {
-            const inputEl = document.getElementById(inputId);
-            if (!inputEl) return;
-            const nextIsText = inputEl.type === 'password';
-            inputEl.type = nextIsText ? 'text' : 'password';
-            const iconEl = document.getElementById(iconId);
-            if (iconEl) {
-                iconEl.setAttribute('data-lucide', nextIsText ? 'eye-off' : 'eye');
-            }
-            refreshLucideIcons();
         }
 
         // --- Bangladesh Operating Window (1:00 PM - 9:30 PM Asia/Dhaka) ---
@@ -1893,23 +1532,21 @@
             document.querySelectorAll('.cat-filter-btn').forEach(btn => {
                 const catVal = btn.getAttribute('data-category') || 'ALL';
                 if (catVal === selectedCategory) {
-                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap neon-btn-emerald';
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap neon-btn-emerald cursor-pointer';
                 } else if (catVal === 'FC Points') {
-                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-500/40';
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-emerald-300 border border-emerald-500/40 cursor-pointer';
                 } else if (catVal === 'Silver Points') {
-                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40';
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-amber-300 border border-amber-500/40 cursor-pointer';
                 } else if (catVal === 'Star Pass') {
-                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-pink-300 border border-pink-500/40';
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-pink-300 border border-pink-500/40 cursor-pointer';
                 } else {
-                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-cyan-200 border border-cyan-500/40';
+                    btn.className = 'cat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-black hover:bg-neutral-900 text-cyan-200 border border-cyan-500/40 cursor-pointer';
                 }
             });
         }
 
         function selectPackageOption(categoryName) {
-            selectedCategory = (categoryName === 'ALL' || PACKAGE_CATEGORIES.includes(categoryName))
-                ? categoryName
-                : 'ALL';
+            selectedCategory = PACKAGE_CATEGORIES.includes(categoryName) ? categoryName : 'ALL';
             updatePackageSelectionStyles();
             renderPackagesCatalog();
             scrollToCatalog();
@@ -1957,59 +1594,26 @@
             const existingNames = new Set(packagesCatalog.map(p => normalizeSearchKey(p.name)));
             DEFAULT_PACKAGES.forEach(defPkg => {
                 if (isForbiddenFortyFortyPackage(defPkg)) return;
-                const is999 = isSilver999Package(defPkg);
-                const is1999 = !is999 && isSilver1999Package(defPkg);
-                const enforcedPrice = is999 ? SILVER_999_PRICE : (is1999 ? SILVER_1999_PRICE : defPkg.price);
                 const nKey = normalizeSearchKey(defPkg.name);
                 if (!existingIds.has(defPkg.id) && !existingNames.has(nKey)) {
-                    packagesCatalog.push({
-                        ...defPkg,
-                        price: enforcedPrice,
-                        bgStatus: 'BG ON • বিজি অন'
-                    });
+                    packagesCatalog.push({ ...defPkg, bgStatus: 'BG ON • বিজি অন' });
                     existingIds.add(defPkg.id);
                     existingNames.add(nKey);
                 } else {
-                    const idx = packagesCatalog.findIndex(p =>
-                        p.id === defPkg.id ||
-                        normalizeSearchKey(p.name) === nKey ||
-                        (is999 && isSilver999Package(p)) ||
-                        (is1999 && isSilver1999Package(p))
-                    );
+                    const idx = packagesCatalog.findIndex(p => p.id === defPkg.id || normalizeSearchKey(p.name) === nKey);
                     if (idx !== -1) {
                         if (!packagesCatalog[idx].bnLabel && defPkg.bnLabel) {
                             packagesCatalog[idx].bnLabel = defPkg.bnLabel;
                         }
-                        if (is999 || isSilver999Package(packagesCatalog[idx])) {
-                            packagesCatalog[idx].id = 'pkg_slv_999';
-                            packagesCatalog[idx].name = '999 Silver Points';
-                            packagesCatalog[idx].bnLabel = '৯৯৯ সিলভার পয়েন্ট';
-                            packagesCatalog[idx].category = 'Silver Points';
-                            packagesCatalog[idx].price = SILVER_999_PRICE;
-                        } else if (is1999 || isSilver1999Package(packagesCatalog[idx])) {
-                            packagesCatalog[idx].id = 'pkg_slv_1999';
-                            packagesCatalog[idx].name = '1999 Silver Points';
-                            packagesCatalog[idx].bnLabel = '১৯৯৯ সিলভার পয়েন্ট';
-                            packagesCatalog[idx].category = 'Silver Points';
-                            packagesCatalog[idx].price = SILVER_1999_PRICE;
-                        } else {
-                            const refPrice = resolveReferencePrice(packagesCatalog[idx]);
-                            if (refPrice !== null) {
-                                packagesCatalog[idx].price = refPrice;
-                            }
+                        const refPrice = resolveReferencePrice(packagesCatalog[idx]);
+                        if (refPrice !== null) {
+                            packagesCatalog[idx].price = refPrice;
                         }
                         packagesCatalog[idx].bgStatus = 'BG ON • বিজি অন';
                     }
                 }
             });
             packagesCatalog = deduplicatePackages(packagesCatalog);
-        }
-
-        function getPkgDisplayPrice(pkg) {
-            if (!pkg) return 0;
-            if (isSilver999Package(pkg)) return SILVER_999_PRICE;
-            if (isSilver1999Package(pkg)) return SILVER_1999_PRICE;
-            return Math.max(1, Number(pkg.price) || 0);
         }
 
         function formatBdtPrice(amount) {
@@ -2058,45 +1662,10 @@
                     const safeName = escapeHtml(pkg.name);
                     const normCat = normalizeCategory(pkg.category);
                     const safeCat = escapeHtml(normCat);
-                    const safePriceFormatted = escapeHtml(formatBdtPrice(getPkgDisplayPrice(pkg)));
+                    const safePriceFormatted = escapeHtml(formatBdtPrice(pkg.price));
                     const safeBadge = escapeHtml(pkg.badge);
                     const safeBgStatus = escapeHtml(pkg.bgStatus || 'BG ON • বিজি অন');
                     const colors = getCategoryColors(normCat);
-                    const unavailable = isNoAvailablePackage(pkg);
-
-                    if (unavailable) {
-                        return `
-                            <div
-                                data-action="unavailable-package"
-                                data-pkg-id="${safeId}"
-                                role="button"
-                                tabindex="-1"
-                                aria-disabled="true"
-                                class="pkg-card-item border-rose-500/45 opacity-80 rounded-2xl p-4 flex flex-col justify-between cursor-not-allowed select-none"
-                            >
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 mb-2">
-                                        <span class="text-[11px] font-bold ${colors.catText}">${safeCat}</span>
-                                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-950/90 text-rose-300 border border-rose-500/55">
-                                            No Available
-                                        </span>
-                                    </div>
-                                    <h3 class="font-display font-bold text-sm sm:text-base text-slate-200 leading-snug">${safeName}</h3>
-                                    ${pkg.bnLabel ? `<p class="text-xs text-slate-400 mt-0.5">${escapeHtml(pkg.bnLabel)}</p>` : ''}
-                                </div>
-
-                                <div class="pt-3 mt-4 border-t border-neutral-800 flex items-center justify-between gap-2">
-                                    <div>
-                                        <span class="text-[10px] text-slate-400 block">মূল্য</span>
-                                        <strong class="font-display font-extrabold text-lg text-slate-300">৳${safePriceFormatted}</strong>
-                                    </div>
-                                    <span class="px-3 py-1.5 rounded-xl bg-rose-950/80 text-rose-300 border border-rose-500/50 font-extrabold text-xs">
-                                        No Available
-                                    </span>
-                                </div>
-                            </div>
-                        `;
-                    }
 
                     return `
                         <div
@@ -2104,7 +1673,7 @@
                             data-pkg-id="${safeId}"
                             role="button"
                             tabindex="0"
-                            class="pkg-card-item ${colors.border} rounded-2xl p-4 flex flex-col justify-between"
+                            class="pkg-card-item ${colors.border} rounded-2xl p-4 flex flex-col justify-between cursor-pointer"
                         >
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-2">
@@ -2126,9 +1695,9 @@
                                     <span class="text-[10px] text-slate-400 block">মূল্য</span>
                                     <strong class="font-display font-extrabold text-lg ${colors.price}">৳${safePriceFormatted}</strong>
                                 </div>
-                                <button type="button" data-action="select-package" data-pkg-id="${safeId}" class="px-3 py-1.5 rounded-xl ${colors.btn} font-extrabold text-xs">
+                                <span class="px-3 py-1.5 rounded-xl ${colors.btn} font-extrabold text-xs">
                                     সিলেক্ট করুন
-                                </button>
+                                </span>
                             </div>
                         </div>
                     `;
@@ -2156,27 +1725,10 @@
                 showToast('প্যাকেজটি খুঁজে পাওয়া যায়নি।', 'error');
                 return;
             }
-            if (isNoAvailablePackage(pkg)) {
-                showToast('এই প্যাকেজটি বর্তমানে No Available', 'error');
-                return;
-            }
-            if (!currentPlayer) {
-                pendingCheckoutPkgId = pkg.id;
-                const promptMsg = 'প্যাকেজ কিনতে লগইন করুন! (অ্যাকাউন্ট না থাকলে সাইন আপ ট্যাবে যান)';
-                showToast(promptMsg, 'info');
-                openAuthModal('login', promptMsg, 'info');
-                return;
-            }
+            activeCheckoutPackage = pkg;
 
-            const effectivePrice = getPkgDisplayPrice(pkg);
-            activeCheckoutPackage = {
-                ...pkg,
-                price: effectivePrice,
-                bgStatus: 'BG ON • বিজি অন'
-            };
-
-            const discountAmt = computeSpinDiscount(activeCheckoutPackage.price);
-            const finalAmount = Math.max(1, Number(activeCheckoutPackage.price) - discountAmt);
+            const discountAmt = computeSpinDiscount(pkg.price);
+            const finalAmount = Math.max(1, Number(pkg.price) - discountAmt);
 
             const catEl = document.getElementById('checkout-pkg-category');
             const nameEl = document.getElementById('checkout-pkg-name');
@@ -2187,7 +1739,7 @@
 
             if (catEl) catEl.textContent = `${normalizeCategory(pkg.category)} • ${pkg.bgStatus || 'BG ON • বিজি অন'}`;
             if (nameEl) nameEl.textContent = pkg.bnLabel ? `${pkg.name} (${pkg.bnLabel})` : pkg.name;
-            if (origEl) origEl.textContent = formatBdtPrice(activeCheckoutPackage.price);
+            if (origEl) origEl.textContent = formatBdtPrice(pkg.price);
             if (spinLblEl) spinLblEl.textContent = (activeSpinDiscount && discountAmt > 0) ? activeSpinDiscount.label : 'ছাড় নেই';
             if (discEl) discEl.textContent = formatBdtPrice(discountAmt);
             if (finalEl) finalEl.textContent = formatBdtPrice(finalAmount);
@@ -2220,13 +1772,13 @@
 
             if (nagadBtn) {
                 nagadBtn.className = selectedCheckoutMethod === 'Nagad'
-                    ? 'border-2 border-pink-500 bg-pink-500/20 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all'
-                    : 'border border-neutral-700 bg-black p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all';
+                    ? 'border-2 border-pink-500 bg-pink-500/20 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer'
+                    : 'border border-neutral-700 bg-black p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer';
             }
             if (upayBtn) {
                 upayBtn.className = selectedCheckoutMethod === 'Upay'
-                    ? 'border-2 border-amber-400 bg-amber-500/20 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all'
-                    : 'border border-neutral-700 bg-black p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all';
+                    ? 'border-2 border-amber-400 bg-amber-500/20 p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer'
+                    : 'border border-neutral-700 bg-black p-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer';
             }
 
             if (selectedCheckoutMethod === 'Upay') {
@@ -2241,33 +1793,19 @@
         function copyTextToClipboard(text, toastMsg) {
             const val = String(text || '');
             if (!val) return;
-            const runExecCommandFallback = () => {
-                try {
-                    const ta = document.createElement('textarea');
-                    ta.value = val;
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                } catch (err) {
-                    // Safe guard
-                }
-                showToast(toastMsg || 'কপি করা হয়েছে!', 'success');
-            };
-
             try {
-                if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                    navigator.clipboard.writeText(val)
-                        .then(() => showToast(toastMsg || 'কপি করা হয়েছে!', 'success'))
-                        .catch(runExecCommandFallback);
-                    return;
-                }
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
             } catch (err) {
-                // Fallback below
+                // Safe guard
             }
-            runExecCommandFallback();
+            showToast(toastMsg || 'কপি করা হয়েছে!', 'success');
         }
 
         function copyPaymentChannel(channel) {
@@ -2291,12 +1829,6 @@
         function submitCheckoutOrder(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
 
-            if (!currentPlayer) {
-                showToast('প্যাকেজ কিনতে লগইন করুন!', 'error');
-                openAuthModal('login', 'প্যাকেজ কিনতে লগইন করুন!', 'info');
-                return;
-            }
-
             if (!isStoreOpenForOrders()) {
                 refreshOperatingWindowUI();
                 showToast('অর্ডার সময় বন্ধ! বাংলাদেশ সময় ১:০০–৯:৩০ PM পর্যন্ত অর্ডার চালু থাকে।', 'error');
@@ -2312,12 +1844,12 @@
             const uidEl = document.getElementById('checkout-uid-input');
             const trxEl = document.getElementById('checkout-trx-input');
 
-            const validPhone = normalizeBdPhone(phoneEl ? phoneEl.value : '');
+            const phoneDigits = (phoneEl ? phoneEl.value.trim() : '').replace(/[^0-9]/g, '');
             const uidVal = uidEl ? uidEl.value.trim() : '';
             const trxVal = trxEl ? trxEl.value.trim().toUpperCase() : '';
 
-            if (!validPhone) {
-                showToast('সঠিক বাংলাদেশ মোবাইল নম্বর লিখুন (013–019 + ৮ ডিজিট বা +8801[3-9] + ৮ ডিজিট)!', 'error');
+            if (phoneDigits.length < 10) {
+                showToast('সঠিক ফোন নাম্বার লিখুন!', 'error');
                 if (phoneEl) phoneEl.focus();
                 return;
             }
@@ -2332,9 +1864,8 @@
                 return;
             }
 
-            const pkgBasePrice = getPkgDisplayPrice(activeCheckoutPackage);
-            const appliedDiscount = computeSpinDiscount(pkgBasePrice);
-            const finalPaid = Math.max(1, pkgBasePrice - appliedDiscount);
+            const appliedDiscount = computeSpinDiscount(activeCheckoutPackage.price);
+            const finalPaid = Math.max(1, Number(activeCheckoutPackage.price) - appliedDiscount);
 
             if (appliedDiscount > 0) {
                 activeSpinDiscount = null;
@@ -2342,13 +1873,12 @@
 
             const orderEntry = {
                 orderId: 'SFX' + Math.floor(100000 + Math.random() * 900000),
-                playerName: currentPlayer.name,
-                phone: validPhone,
+                playerName: currentPlayer ? currentPlayer.name : 'প্লেয়ার',
+                phone: phoneDigits,
                 uid: uidVal,
-                packageId: activeCheckoutPackage.id,
                 packageName: activeCheckoutPackage.name,
                 category: normalizeCategory(activeCheckoutPackage.category),
-                originalPrice: pkgBasePrice,
+                originalPrice: Number(activeCheckoutPackage.price),
                 discountUsed: appliedDiscount,
                 finalPaid,
                 method: selectedCheckoutMethod,
@@ -2612,14 +2142,7 @@
             const safePkg = escapeHtml(ord.packageName);
             const safeMethod = escapeHtml(ord.method);
             const safeTrx = escapeHtml(ord.trxId);
-            const pkgRef = { id: ord.packageId || '', name: ord.packageName || '' };
-            const enforcedOrderPrice = isSilver999Package(pkgRef)
-                ? SILVER_999_PRICE
-                : (isSilver1999Package(pkgRef) ? SILVER_1999_PRICE : null);
-            const displayPaid = enforcedOrderPrice !== null
-                ? Math.max(1, enforcedOrderPrice - Math.max(0, Number(ord.discountUsed) || 0))
-                : ord.finalPaid;
-            const safePaid = escapeHtml(formatBdtPrice(displayPaid));
+            const safePaid = escapeHtml(formatBdtPrice(ord.finalPaid));
             const safeCreated = escapeHtml(ord.createdAt || '');
 
             return `
@@ -2803,8 +2326,8 @@
             const openBtn = document.getElementById('adm-ovr-open');
             const closedBtn = document.getElementById('adm-ovr-closed');
 
-            const activeCls = 'px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald';
-            const idleCls = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-slate-300 border border-neutral-700';
+            const activeCls = 'px-3 py-1.5 rounded-xl text-xs font-bold neon-btn-emerald cursor-pointer';
+            const idleCls = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#050507] text-slate-300 border border-neutral-700 cursor-pointer';
 
             if (autoBtn) autoBtn.className = operatingOverride === 'AUTO' ? activeCls : idleCls;
             if (openBtn) openBtn.className = operatingOverride === 'FORCE_OPEN' ? activeCls : idleCls;
@@ -2871,10 +2394,10 @@
                                             <option value="✔️ ভেরিফাইড" ${String(ord.status || '').includes('ভেরিফাইড') ? 'selected' : ''}>✔️ ভেরিফাইড</option>
                                             <option value="❌ বাতিল" ${String(ord.status || '').includes('বাতিল') ? 'selected' : ''}>❌ বাতিল</option>
                                         </select>
-                                        <button type="button" data-action="admin-toggle-verify" data-order-id="${escapeHtml(ord.orderId)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-black border border-emerald-400/45 text-xs font-bold">
+                                        <button type="button" data-action="admin-toggle-verify" data-order-id="${escapeHtml(ord.orderId)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-black border border-emerald-400/45 text-xs font-bold cursor-pointer">
                                             ${verified ? '✅✔️ ভেরিফাইড' : '✔️ ভেরিফাই'}
                                         </button>
-                                        <button type="button" data-action="admin-delete-order" data-order-id="${escapeHtml(ord.orderId)}" class="px-2.5 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/45 text-xs font-bold">
+                                        <button type="button" data-action="admin-delete-order" data-order-id="${escapeHtml(ord.orderId)}" class="px-2.5 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/45 text-xs font-bold cursor-pointer">
                                             ডিলিট
                                         </button>
                                     </div>
@@ -2894,7 +2417,7 @@
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <span class="text-xs text-slate-400">৳</span>
-                                <input type="number" id="adm-pkg-price-${escapeHtml(pkg.id)}" value="${escapeHtml(getPkgDisplayPrice(pkg))}" min="1" class="w-24 bg-black border border-neutral-700 rounded-lg px-2 py-1 text-xs font-display text-emerald-400 text-right focus:outline-none" />
+                                <input type="number" id="adm-pkg-price-${escapeHtml(pkg.id)}" value="${escapeHtml(pkg.price)}" min="1" class="w-24 bg-black border border-neutral-700 rounded-lg px-2 py-1 text-xs font-display text-emerald-400 text-right focus:outline-none" />
                             </div>
                         </div>
                     `).join('');
@@ -2957,18 +2480,10 @@
             packagesCatalog = deduplicatePackages(packagesCatalog.map(pkg => {
                 const nameEl = document.getElementById(`adm-pkg-name-${pkg.id}`);
                 const priceEl = document.getElementById(`adm-pkg-price-${pkg.id}`);
-                const updatedName = nameEl && nameEl.value.trim() ? nameEl.value.trim() : pkg.name;
-                const is999 = isSilver999Package(pkg) || isSilver999Package({ id: pkg.id, name: updatedName });
-                const is1999 = !is999 && (isSilver1999Package(pkg) || isSilver1999Package({ id: pkg.id, name: updatedName }));
-                const refPrice = resolveReferencePrice({ id: pkg.id, name: updatedName });
-                const inputPrice = priceEl && Number(priceEl.value) > 0 ? Number(priceEl.value) : pkg.price;
                 return {
                     ...pkg,
-                    id: is999 ? 'pkg_slv_999' : (is1999 ? 'pkg_slv_1999' : pkg.id),
-                    name: is999 ? '999 Silver Points' : (is1999 ? '1999 Silver Points' : updatedName),
-                    bnLabel: is999 ? '৯৯৯ সিলভার পয়েন্ট' : (is1999 ? '১৯৯৯ সিলভার পয়েন্ট' : pkg.bnLabel),
-                    category: (is999 || is1999) ? 'Silver Points' : pkg.category,
-                    price: is999 ? SILVER_999_PRICE : (is1999 ? SILVER_1999_PRICE : (refPrice !== null ? refPrice : inputPrice)),
+                    name: nameEl && nameEl.value.trim() ? nameEl.value.trim() : pkg.name,
+                    price: priceEl && Number(priceEl.value) > 0 ? Number(priceEl.value) : pkg.price,
                     bgStatus: 'BG ON • বিজি অন'
                 };
             }));
@@ -3000,80 +2515,38 @@
             if (upayEl) upayEl.textContent = paymentConfig.upay || DEFAULT_UPAY_NUMBER;
         }
 
-        // --- Player Sign Up -> Login -> Package Purchase Flow ---
-        function openAuthModal(mode = 'login', presetMessage = '', presetTone = 'info') {
+        function updatePaymentNumberLabels() {
+            const nagadEl = document.getElementById('hero-nagad-number');
+            const upayEl = document.getElementById('hero-upay-number');
+            if (nagadEl) nagadEl.textContent = paymentConfig.nagad;
+            if (upayEl) upayEl.textContent = paymentConfig.upay;
+        }
+
+        // --- Player Sign Up & Login ---
+        function openAuthModal(mode = 'login') {
             setAuthTab(mode);
-            updateAuthPackagePromptUI();
-            if (presetMessage) {
-                setAuthInlineFeedback(presetMessage, presetTone);
-            }
             openModal('auth-modal');
-            setTimeout(() => {
-                try {
-                    if (mode === 'signup') {
-                        const suId = document.getElementById('auth-signup-id');
-                        if (suId) suId.focus();
-                    } else {
-                        const liId = document.getElementById('auth-login-id');
-                        const liPass = document.getElementById('auth-login-pass');
-                        if (liId && liId.value.trim() && liPass) {
-                            liPass.focus();
-                        } else if (liId) {
-                            liId.focus();
-                        }
-                    }
-                } catch (err) {}
-            }, 60);
         }
 
         function setAuthTab(mode) {
             const isSignup = mode === 'signup';
-            const heading = document.getElementById('auth-modal-heading');
             const loginForm = document.getElementById('auth-login-form');
             const signupForm = document.getElementById('auth-signup-form');
             const loginTab = document.getElementById('auth-tab-login');
             const signupTab = document.getElementById('auth-tab-signup');
 
-            if (heading) {
-                heading.textContent = isSignup ? 'নতুন প্লেয়ার সাইন আপ' : 'প্লেয়ার লগইন';
-            }
             if (loginForm) loginForm.classList.toggle('hidden', isSignup);
             if (signupForm) signupForm.classList.toggle('hidden', !isSignup);
-
             if (loginTab) {
-                loginTab.setAttribute('aria-selected', String(!isSignup));
                 loginTab.className = !isSignup
-                    ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 neon-btn-emerald ring-2 ring-emerald-300/60'
-                    : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 bg-[#050507] text-slate-300 hover:text-white border border-neutral-800';
+                    ? 'py-2 rounded-lg text-xs font-bold neon-btn-emerald cursor-pointer'
+                    : 'py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
             }
             if (signupTab) {
-                signupTab.setAttribute('aria-selected', String(isSignup));
                 signupTab.className = isSignup
-                    ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 neon-btn-violet ring-2 ring-violet-300/60'
-                    : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1.5 bg-[#050507] text-violet-300 hover:text-white border border-neutral-800';
+                    ? 'py-2 rounded-lg text-xs font-bold neon-btn-violet cursor-pointer'
+                    : 'py-2 rounded-lg text-xs font-bold text-violet-300 hover:text-white cursor-pointer';
             }
-
-            resetPasswordInputVisibility('auth-login-pass', 'auth-login-pass-icon');
-            resetPasswordInputVisibility('auth-signup-pass', 'auth-signup-pass-icon');
-            setAuthInlineFeedback('');
-            updateAuthPackagePromptUI();
-            refreshLucideIcons();
-        }
-
-        function focusQuickLoginFlow() {
-            setAuthTab('login');
-            const liId = document.getElementById('auth-login-id');
-            const liPass = document.getElementById('auth-login-pass');
-            setAuthInlineFeedback('প্যাকেজ কিনতে আপনার মোবাইল নম্বর বা ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।', 'info');
-            setTimeout(() => {
-                try {
-                    if (liId && liId.value.trim() && liPass) {
-                        liPass.focus();
-                    } else if (liId) {
-                        liId.focus();
-                    }
-                } catch (err) {}
-            }, 40);
         }
 
         function submitPlayerSignup(e) {
@@ -3082,144 +2555,60 @@
             const idEl = document.getElementById('auth-signup-id');
             const passEl = document.getElementById('auth-signup-pass');
 
-            const rawName = nameEl ? nameEl.value.trim() : '';
-            const identifierRaw = idEl ? idEl.value.trim() : '';
-            const passwordRaw = passEl ? passEl.value : '';
+            const name = nameEl ? nameEl.value.trim() : '';
+            const identifier = idEl ? idEl.value.trim() : '';
+            const password = passEl ? passEl.value.trim() : '';
 
-            const idCheck = parseAccountIdentifier(identifierRaw);
-            if (!idCheck.valid) {
-                setAuthInlineFeedback(idCheck.message, 'error');
-                showToast(idCheck.message, 'error');
-                if (idEl) idEl.focus();
+            if (!name || !identifier || !password) {
+                showToast('সব তথ্য সঠিকভাবে পূরণ করুন!', 'error');
                 return;
             }
 
-            const pwCheck = validateAccountPassword(passwordRaw);
-            if (!pwCheck.valid) {
-                setAuthInlineFeedback(pwCheck.message, 'error');
-                showToast(pwCheck.message, 'error');
-                if (passEl) passEl.focus();
-                return;
-            }
-
-            const finalName = rawName.length >= 2 ? rawName : deriveDefaultPlayerName(idCheck);
-
-            const existingIdx = playerUsers.findIndex(u =>
-                String(u.identifier || '').toLowerCase() === idCheck.normalized
-            );
-            if (existingIdx !== -1) {
-                const dupMsg = 'এই নম্বর বা ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট রয়েছে। পাসওয়ার্ড দিয়ে লগইন করুন!';
-                setAuthTab('login');
-                const loginIdEl = document.getElementById('auth-login-id');
-                const loginPassEl = document.getElementById('auth-login-pass');
-                if (loginIdEl) loginIdEl.value = idCheck.normalized;
-                if (loginPassEl) loginPassEl.value = '';
-                setAuthInlineFeedback(dupMsg, 'info');
-                showToast(dupMsg, 'error');
-                return;
-            }
-
+            const existingIdx = playerUsers.findIndex(u => String(u.identifier).toLowerCase() === identifier.toLowerCase());
             const userObj = {
-                id: 'PLR_' + Date.now(),
-                name: finalName,
-                identifier: idCheck.normalized,
-                identifierType: idCheck.type,
-                password: pwCheck.password
+                id: existingIdx !== -1 ? playerUsers[existingIdx].id : ('PLR_' + Date.now()),
+                name,
+                identifier,
+                password
             };
-            playerUsers.push(userObj);
+            if (existingIdx !== -1) playerUsers[existingIdx] = userObj;
+            else playerUsers.push(userObj);
 
-            // Keep user logged out until explicit Login, switch to Login tab with identifier prefilled
-            currentPlayer = null;
+            currentPlayer = userObj;
             persistState();
             updateAuthHeader();
-            if (nameEl) nameEl.value = '';
-            if (idEl) idEl.value = '';
-            if (passEl) passEl.value = '';
-
-            setAuthTab('login');
-            const loginIdEl = document.getElementById('auth-login-id');
-            const loginPassEl = document.getElementById('auth-login-pass');
-            if (loginIdEl) loginIdEl.value = idCheck.normalized;
-            if (loginPassEl) {
-                loginPassEl.value = '';
-                setTimeout(() => {
-                    try { loginPassEl.focus(); } catch (err) {}
-                }, 60);
-            }
-            const successMsg = 'সাইন আপ সম্পন্ন হয়েছে! এখন শুধু পাসওয়ার্ড লিখে লগইন করুন।';
-            setAuthInlineFeedback(successMsg, 'success');
-            showToast(successMsg, 'success');
+            closeModal('auth-modal');
+            showToast(`স্বাগতম, ${name}! সাইন আপ সম্পন্ন হয়েছে।`, 'success');
         }
 
         function submitPlayerLogin(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const idEl = document.getElementById('auth-login-id');
             const passEl = document.getElementById('auth-login-pass');
-            const identifierRaw = idEl ? idEl.value.trim() : '';
-            const passwordRaw = passEl ? passEl.value : '';
-
-            const idCheck = parseAccountIdentifier(identifierRaw);
-            if (!idCheck.valid) {
-                setAuthInlineFeedback(idCheck.message, 'error');
-                showToast(idCheck.message, 'error');
-                if (idEl) idEl.focus();
-                return;
-            }
-
-            if (!passwordRaw) {
-                const msg = 'পাসওয়ার্ড লিখুন!';
-                setAuthInlineFeedback(msg, 'error');
-                showToast(msg, 'error');
-                if (passEl) passEl.focus();
-                return;
-            }
+            const identifier = idEl ? idEl.value.trim() : '';
+            const password = passEl ? passEl.value.trim() : '';
 
             const found = playerUsers.find(u =>
-                String(u.identifier || '').toLowerCase() === idCheck.normalized
+                String(u.identifier).toLowerCase() === identifier.toLowerCase() &&
+                String(u.password) === password
             );
 
             if (!found) {
-                const msg = 'এই নম্বর বা ইমেইলে কোনো অ্যাকাউন্ট নেই। আগে সাইন আপ করুন!';
-                setAuthInlineFeedback(msg, 'error');
-                showToast(msg, 'error');
-                return;
-            }
-
-            if (String(found.password) !== passwordRaw) {
-                const msg = 'ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।';
-                setAuthInlineFeedback(msg, 'error');
-                showToast(msg, 'error');
-                if (passEl) {
-                    passEl.value = '';
-                    passEl.focus();
-                }
+                showToast('অ্যাকাউন্ট পাওয়া যায়নি বা পাসওয়ার্ড ভুল। আগে সাইন আপ করুন!', 'error');
                 return;
             }
 
             currentPlayer = found;
-            setAuthInlineFeedback('');
             persistState();
             updateAuthHeader();
             closeModal('auth-modal');
             showToast(`লগইন সফল! স্বাগতম, ${found.name}`, 'success');
-
-            if (pendingCheckoutPkgId) {
-                const resumeId = pendingCheckoutPkgId;
-                pendingCheckoutPkgId = null;
-                updateAuthPackagePromptUI();
-                setTimeout(() => {
-                    openPackageCheckout(resumeId);
-                }, 80);
-            }
         }
 
         function logoutPlayer() {
             currentPlayer = null;
-            pendingCheckoutPkgId = null;
-            activeCheckoutPackage = null;
             persistState();
             updateAuthHeader();
-            updateAuthPackagePromptUI();
             showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
         }
 
@@ -3227,17 +2616,10 @@
             const box = document.getElementById('nav-auth-area');
             if (!box) return;
             if (currentPlayer) {
-                const accountBadgeText = currentPlayer.identifier
-                    ? `${currentPlayer.name} • ${currentPlayer.identifier}`
-                    : currentPlayer.name;
                 box.innerHTML = `
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-200 px-2.5 py-1.5 rounded-xl bg-[#050507] border border-emerald-400/55 truncate max-w-[180px] sm:max-w-[230px] whitespace-nowrap shrink-0" title="${escapeHtml(accountBadgeText)}">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                        <span class="truncate">${escapeHtml(accountBadgeText)}</span>
-                    </span>
-                    <button type="button" data-action="logout-player" class="bg-[#050507] hover:bg-rose-950/50 text-rose-300 hover:text-white border border-rose-500/50 font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition-all">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
-                        <span>লগআউট</span>
+                    <span class="hidden sm:inline-block text-xs font-bold text-cyan-300 px-2.5 py-1.5 rounded-xl bg-black border border-cyan-400/45 truncate max-w-[110px] whitespace-nowrap shrink-0">${escapeHtml(currentPlayer.name)}</span>
+                    <button type="button" data-action="logout-player" class="bg-[#050507] hover:bg-neutral-900 text-slate-200 border border-neutral-700 font-bold text-xs px-3 py-1.5 rounded-xl whitespace-nowrap shrink-0 cursor-pointer">
+                        লগআউট
                     </button>
                 `;
             } else {
@@ -3246,7 +2628,7 @@
                         type="button"
                         id="nav-signup-btn"
                         data-action="open-signup"
-                        class="bg-[#050507] hover:bg-violet-950/50 text-violet-300 border border-violet-400/60 font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0"
+                        class="bg-[#050507] hover:bg-violet-950/50 text-violet-300 border border-violet-400/60 font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                     >
                         <i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0"></i>
                         <span class="whitespace-nowrap shrink-0">সাইন আপ</span>
@@ -3255,7 +2637,7 @@
                         type="button"
                         id="nav-login-btn"
                         data-action="open-login"
-                        class="neon-btn-emerald hover:brightness-110 font-extrabold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0"
+                        class="neon-btn-emerald hover:brightness-110 font-extrabold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                     >
                         <i data-lucide="log-in" class="w-3.5 h-3.5 shrink-0"></i>
                         <span class="whitespace-nowrap shrink-0">লগইন</span>
@@ -3265,162 +2647,102 @@
             refreshLucideIcons();
         }
 
-        // --- Single Non-Conflicting Delegated Click, Keyboard, Form & Change Event Handling ---
-        function dispatchAction(actionName, actionEl) {
-            try {
-                const action = String(actionName || '').trim();
-                if (!action) return;
-
-                switch (action) {
-                    case 'go-store':
-                        switchTab('store');
-                        break;
-                    case 'open-order-status':
-                        openOrderStatusModal();
-                        break;
-                    case 'open-admin-gate':
-                        openAdminGate();
-                        break;
-                    case 'open-spin':
-                        openSpinModal();
-                        break;
-                    case 'open-signup':
-                        openAuthModal('signup');
-                        break;
-                    case 'open-login':
-                        openAuthModal('login');
-                        break;
-                    case 'quick-login-focus':
-                        focusQuickLoginFlow();
-                        break;
-                    case 'logout-player':
-                        logoutPlayer();
-                        break;
-                    case 'toggle-password-visibility': {
-                        const targetInput = actionEl ? (actionEl.getAttribute('data-target-input') || '') : '';
-                        const targetIcon = actionEl ? (actionEl.getAttribute('data-icon-id') || '') : '';
-                        if (targetInput) togglePasswordVisibility(targetInput, targetIcon);
-                        break;
-                    }
-                    case 'select-category': {
-                        const cat = actionEl ? (actionEl.getAttribute('data-category') || 'ALL') : 'ALL';
-                        selectPackageOption(cat);
-                        break;
-                    }
-                    case 'scroll-catalog':
-                        scrollToCatalog();
-                        break;
-                    case 'copy-channel': {
-                        const ch = actionEl ? (actionEl.getAttribute('data-channel') || 'Nagad') : 'Nagad';
-                        copyPaymentChannel(ch);
-                        break;
-                    }
-                    case 'reset-catalog':
-                        resetCatalogFilters();
-                        break;
-                    case 'reset-tracker':
-                        resetLiveTrackerSearch();
-                        break;
-                    case 'lock-admin':
-                        lockAdminPanel();
-                        break;
-                    case 'admin-override': {
-                        const mode = actionEl ? (actionEl.getAttribute('data-mode') || 'AUTO') : 'AUTO';
-                        adminSetOperatingOverride(mode);
-                        break;
-                    }
-                    case 'admin-reset-spin':
-                        adminResetSpinCooldown();
-                        break;
-                    case 'admin-clear-orders':
-                        adminClearAllOrders();
-                        break;
-                    case 'admin-save-packages':
-                        adminSavePackageEdits();
-                        break;
-                    case 'admin-save-payments':
-                        adminSavePaymentNumbers();
-                        break;
-                    case 'close-modal': {
-                        const modalId = actionEl ? actionEl.getAttribute('data-modal-id') : '';
-                        if (modalId) closeModal(modalId);
-                        break;
-                    }
-                    case 'select-pay-method': {
-                        const method = actionEl ? (actionEl.getAttribute('data-method') || 'Nagad') : 'Nagad';
-                        selectCheckoutPayment(method);
-                        break;
-                    }
-                    case 'copy-checkout-number':
-                        copySelectedCheckoutNumber();
-                        break;
-                    case 'trigger-spin':
-                        startTwentyFourHourSpin();
-                        break;
-                    case 'spin-claim-package':
-                        closeModal('spin-modal');
-                        scrollToCatalog();
-                        break;
-                    case 'reset-order-modal':
-                        resetOrderModalSearch();
-                        break;
-                    case 'switch-auth-tab': {
-                        const authTab = actionEl ? (actionEl.getAttribute('data-auth-tab') || 'login') : 'login';
-                        setAuthTab(authTab);
-                        break;
-                    }
-                    case 'unavailable-package':
-                        showToast('এই প্যাকেজটি বর্তমানে No Available', 'error');
-                        break;
-                    case 'select-package': {
-                        const pkgId = actionEl ? (actionEl.getAttribute('data-pkg-id') || '') : '';
-                        if (pkgId) openPackageCheckout(pkgId);
-                        break;
-                    }
-                    case 'admin-toggle-verify': {
-                        const ordId = actionEl ? (actionEl.getAttribute('data-order-id') || '') : '';
-                        if (ordId) adminToggleOrderUidVerify(ordId);
-                        break;
-                    }
-                    case 'admin-delete-order': {
-                        const ordId = actionEl ? (actionEl.getAttribute('data-order-id') || '') : '';
-                        if (ordId) adminRemoveOrder(ordId);
-                        break;
-                    }
-                    default:
-                        break;
-                }
-            } catch (err) {
-                // Safe guard
+        // --- Single Non-Conflicting Delegated Click & Submit Event Handling ---
+        function dispatchAction(action, el) {
+            if (!action || !el) return;
+            switch (action) {
+                case 'go-store':
+                    switchTab('store');
+                    break;
+                case 'scroll-catalog':
+                    scrollToCatalog();
+                    break;
+                case 'open-order-status':
+                    openOrderStatusModal();
+                    break;
+                case 'open-admin-gate':
+                    openAdminGate();
+                    break;
+                case 'open-spin':
+                    openSpinModal();
+                    break;
+                case 'open-signup':
+                    openAuthModal('signup');
+                    break;
+                case 'open-login':
+                    openAuthModal('login');
+                    break;
+                case 'logout-player':
+                    logoutPlayer();
+                    break;
+                case 'switch-auth-tab':
+                    setAuthTab(el.getAttribute('data-auth-tab') || 'login');
+                    break;
+                case 'select-category':
+                    selectPackageOption(el.getAttribute('data-category') || 'ALL');
+                    break;
+                case 'reset-catalog':
+                    resetCatalogFilters();
+                    break;
+                case 'select-package':
+                    openPackageCheckout(el.getAttribute('data-pkg-id') || '');
+                    break;
+                case 'copy-channel':
+                    copyPaymentChannel(el.getAttribute('data-channel') || 'Nagad');
+                    break;
+                case 'select-pay-method':
+                    selectCheckoutPayment(el.getAttribute('data-method') || 'Nagad');
+                    break;
+                case 'copy-checkout-number':
+                    copySelectedCheckoutNumber();
+                    break;
+                case 'trigger-spin':
+                    startTwentyFourHourSpin();
+                    break;
+                case 'spin-claim-package':
+                    closeModal('spin-modal');
+                    scrollToCatalog();
+                    break;
+                case 'reset-tracker':
+                    resetLiveTrackerSearch();
+                    break;
+                case 'reset-order-modal':
+                    resetOrderModalSearch();
+                    break;
+                case 'close-modal':
+                    closeModal(el.getAttribute('data-modal-id') || '');
+                    break;
+                case 'lock-admin':
+                    lockAdminPanel();
+                    break;
+                case 'admin-override':
+                    adminSetOperatingOverride(el.getAttribute('data-mode') || 'AUTO');
+                    break;
+                case 'admin-reset-spin':
+                    adminResetSpinCooldown();
+                    break;
+                case 'admin-clear-orders':
+                    adminClearAllOrders();
+                    break;
+                case 'admin-save-packages':
+                    adminSavePackageEdits();
+                    break;
+                case 'admin-save-payments':
+                    adminSavePaymentNumbers();
+                    break;
+                case 'admin-toggle-verify':
+                    adminToggleOrderUidVerify(el.getAttribute('data-order-id') || '');
+                    break;
+                case 'admin-delete-order':
+                    adminRemoveOrder(el.getAttribute('data-order-id') || '');
+                    break;
+                default:
+                    break;
             }
-        }
-
-        function resolveActionElement(rawTarget) {
-            if (!rawTarget) return null;
-            const elTarget = rawTarget instanceof Element
-                ? rawTarget
-                : (rawTarget.parentElement instanceof Element ? rawTarget.parentElement : null);
-            if (!elTarget) return null;
-            return elTarget.closest('[data-action]');
-        }
-
-        function isDuplicateDispatch(actionName, actionEl) {
-            const extraAttr = actionEl
-                ? (actionEl.getAttribute('data-pkg-id') || actionEl.getAttribute('data-category') || actionEl.getAttribute('data-mode') || actionEl.getAttribute('data-order-id') || '')
-                : '';
-            const sig = `${actionName}::${extraAttr}`;
-            const now = Date.now();
-            if (sig === lastDispatchedSig && (now - lastDispatchedAt) < 160) {
-                return true;
-            }
-            lastDispatchedSig = sig;
-            lastDispatchedAt = now;
-            return false;
         }
 
         function handleDelegatedClick(event) {
             try {
-                if (event && typeof event.button === 'number' && event.button !== 0) return;
                 const rawTarget = event && event.target ? event.target : null;
                 const elTarget = rawTarget instanceof Element
                     ? rawTarget
@@ -3434,22 +2756,10 @@
                     return;
                 }
 
-                const actionEl = resolveActionElement(elTarget);
-                if (!actionEl) return;
-                const actionName = actionEl.getAttribute('data-action') || '';
-                const isDisabled = actionEl.getAttribute('aria-disabled') === 'true' ||
-                    actionEl.hasAttribute('disabled') ||
-                    Boolean(actionEl.disabled);
-
-                if (isDisabled) {
-                    if (actionName === 'unavailable-package' && !isDuplicateDispatch(actionName, actionEl)) {
-                        dispatchAction(actionName, actionEl);
-                    }
-                    return;
+                const actionEl = elTarget.closest('[data-action]');
+                if (actionEl) {
+                    dispatchAction(actionEl.getAttribute('data-action') || '', actionEl);
                 }
-
-                if (isDuplicateDispatch(actionName, actionEl)) return;
-                dispatchAction(actionName, actionEl);
             } catch (err) {
                 // Safe guard
             }
@@ -3459,7 +2769,6 @@
             try {
                 const form = event && event.target instanceof HTMLFormElement ? event.target : null;
                 if (!form || !form.id) return;
-                event.preventDefault();
                 if (form.id === 'checkout-order-form') {
                     submitCheckoutOrder(event);
                 } else if (form.id === 'admin-pin-form') {
@@ -3474,53 +2783,36 @@
             }
         }
 
-        function handleDelegatedKeydown(event) {
-            try {
-                if (event.key === 'Escape') {
-                    ['checkout-modal', 'spin-modal', 'order-status-modal', 'admin-pin-modal', 'auth-modal'].forEach(closeModal);
-                    return;
-                }
-                if (event.key === 'Enter' || event.key === ' ') {
-                    const actionEl = resolveActionElement(event.target);
-                    if (!actionEl) return;
-                    const actionName = actionEl.getAttribute('data-action') || '';
-                    const isDisabled = actionEl.getAttribute('aria-disabled') === 'true' ||
-                        actionEl.hasAttribute('disabled') ||
-                        Boolean(actionEl.disabled);
-                    if (isDisabled) return;
-                    if (!(actionEl instanceof HTMLButtonElement) && !(actionEl instanceof HTMLAnchorElement)) {
-                        event.preventDefault();
-                        if (!isDuplicateDispatch(actionName, actionEl)) {
-                            dispatchAction(actionName, actionEl);
-                        }
-                    }
-                }
-            } catch (err) {
-                // Safe guard
-            }
-        }
-
-        function handleDelegatedChange(event) {
-            try {
-                const target = event && event.target instanceof Element ? event.target : null;
-                if (!target) return;
-                const orderId = target.getAttribute('data-admin-status-select');
-                if (orderId && target instanceof HTMLSelectElement) {
-                    adminUpdateOrderStatus(orderId, target.value);
-                }
-            } catch (err) {
-                // Safe guard
-            }
-        }
-
         function bindEventsOnce() {
             if (window.__sifxSingleListenerBound) return;
             window.__sifxSingleListenerBound = true;
 
             document.addEventListener('click', handleDelegatedClick);
             document.addEventListener('submit', handleDelegatedSubmit);
-            document.addEventListener('keydown', handleDelegatedKeydown);
-            document.addEventListener('change', handleDelegatedChange);
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    ['checkout-modal', 'spin-modal', 'order-status-modal', 'admin-pin-modal', 'auth-modal'].forEach(closeModal);
+                    return;
+                }
+                if (event.key === 'Enter' || event.key === ' ') {
+                    const target = event.target instanceof Element ? event.target : null;
+                    const actionEl = target ? target.closest('[data-action]') : null;
+                    if (actionEl && !(actionEl instanceof HTMLButtonElement)) {
+                        event.preventDefault();
+                        dispatchAction(actionEl.getAttribute('data-action') || '', actionEl);
+                    }
+                }
+            });
+
+            document.addEventListener('change', (event) => {
+                const target = event.target instanceof Element ? event.target : null;
+                if (!target) return;
+                const orderId = target.getAttribute('data-admin-status-select');
+                if (orderId && target instanceof HTMLSelectElement) {
+                    adminUpdateOrderStatus(orderId, target.value);
+                }
+            });
 
             const pkgSearch = document.getElementById('package-search-input');
             if (pkgSearch) pkgSearch.addEventListener('input', renderPackagesCatalog);
@@ -3541,7 +2833,6 @@
                     packagesCatalog = deduplicatePackages(DEFAULT_PACKAGES);
                 }
                 ensureRequiredDefaultPackages();
-                ordersList = migrateStaleOrderPrices(ordersList);
                 persistState();
                 updatePaymentNumberLabels();
                 updateAuthHeader();
