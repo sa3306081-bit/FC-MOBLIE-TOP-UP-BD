@@ -973,7 +973,17 @@
                         <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">প্যাকেজ, সময়সূচি ও অর্ডার কন্ট্রোল</h2>
                     </div>
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Dedicated button to reset/clear মোট অর্ডার, ভেরিফাইড অর্ডার & মোট বিক্রি (৳) -->
+                        <button
+                            type="button"
+                            id="admin-reset-sales-counters-btn"
+                            data-action="admin-reset-sales-counters"
+                            class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-400 text-amber-200 hover:text-black border border-amber-400/60 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-all"
+                        >
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            <span>মোট বিক্রি ও অর্ডার রিসেট</span>
+                        </button>
                         <button
                             type="button"
                             data-action="go-store"
@@ -1980,6 +1990,15 @@
         let ordersList = safeParseJSON(safeStorageGet('sifx_orders_v1', '[]'), []);
         if (!Array.isArray(ordersList)) ordersList = [];
 
+        // Dedicated reset offset for মোট অর্ডার, ভেরিফাইড অর্ডার & মোট বিক্রি (৳)
+        let salesResetBaseline = safeParseJSON(
+            safeStorageGet('sifx_sales_reset_baseline_v1', '{"totalOrders":0,"verifiedOrders":0,"revenue":0}'),
+            { totalOrders: 0, verifiedOrders: 0, revenue: 0 }
+        );
+        if (!salesResetBaseline || typeof salesResetBaseline !== 'object') {
+            salesResetBaseline = { totalOrders: 0, verifiedOrders: 0, revenue: 0 };
+        }
+
         let playerUsers = safeParseJSON(safeStorageGet('sifx_users_v1', '[]'), []);
         if (!Array.isArray(playerUsers)) playerUsers = [];
 
@@ -2023,6 +2042,7 @@
         function persistState() {
             safeStorageSet(PACKAGE_STORAGE_KEY, JSON.stringify(enforceCatalogPricingRules(deduplicatePackages(packagesCatalog))));
             safeStorageSet('sifx_orders_v1', JSON.stringify(ordersList));
+            safeStorageSet('sifx_sales_reset_baseline_v1', JSON.stringify(salesResetBaseline));
             safeStorageSet('sifx_users_v1', JSON.stringify(playerUsers));
             safeStorageSet('sifx_current_user_v1', JSON.stringify(currentPlayer));
             safeStorageSet('sifx_spin_discount_v1', JSON.stringify(normalizeSpinDiscount(activeSpinDiscount)));
@@ -2341,7 +2361,7 @@
         }
 
         function formatBdtPrice(amount) {
-            const num = Math.max(1, Number(amount) || 0);
+            const num = Math.max(0, Number(amount) || 0);
             return num.toLocaleString('en-US');
         }
 
@@ -3269,6 +3289,27 @@
             showToast('২৪-ঘণ্টা লাকি স্পিন কুলডাউন রিসেট করা হয়েছে!', 'success');
         }
 
+        function computeRawOrderMetrics() {
+            const rawTotalOrders = ordersList.length;
+            const rawVerifiedOrders = ordersList.filter(isOrderVerified).length;
+            const rawRevenue = ordersList
+                .filter(o => !String(o.status || '').includes('বাতিল'))
+                .reduce((acc, o) => acc + (Number(o.finalPaid) || 0), 0);
+            return { rawTotalOrders, rawVerifiedOrders, rawRevenue };
+        }
+
+        function adminResetSalesAndOrderCounters() {
+            const { rawTotalOrders, rawVerifiedOrders, rawRevenue } = computeRawOrderMetrics();
+            salesResetBaseline = {
+                totalOrders: rawTotalOrders,
+                verifiedOrders: rawVerifiedOrders,
+                revenue: rawRevenue
+            };
+            persistState();
+            renderAdminPanel();
+            showToast('মোট অর্ডার, ভেরিফাইড অর্ডার ও মোট বিক্রি (৳) শূন্যে রিসেট করা হয়েছে!', 'success');
+        }
+
         function renderAdminPanel() {
             try {
                 packagesCatalog = enforceCatalogPricingRules(deduplicatePackages(packagesCatalog));
@@ -3281,14 +3322,14 @@
                 const revenueEl = document.getElementById('admin-stat-revenue');
                 const pkgCountEl = document.getElementById('admin-stat-packages');
 
-                const verifiedCount = ordersList.filter(isOrderVerified).length;
-                const totalRevenue = ordersList
-                    .filter(o => !String(o.status || '').includes('বাতিল'))
-                    .reduce((acc, o) => acc + (Number(o.finalPaid) || 0), 0);
+                const { rawTotalOrders, rawVerifiedOrders, rawRevenue } = computeRawOrderMetrics();
+                const displayTotalOrders = Math.max(0, rawTotalOrders - (Number(salesResetBaseline.totalOrders) || 0));
+                const displayVerifiedOrders = Math.max(0, rawVerifiedOrders - (Number(salesResetBaseline.verifiedOrders) || 0));
+                const displayRevenue = Math.max(0, rawRevenue - (Number(salesResetBaseline.revenue) || 0));
 
-                if (totalOrdersEl) totalOrdersEl.textContent = String(ordersList.length);
-                if (verifiedOrdersEl) verifiedOrdersEl.textContent = String(verifiedCount);
-                if (revenueEl) revenueEl.textContent = `৳${formatBdtPrice(totalRevenue)}`;
+                if (totalOrdersEl) totalOrdersEl.textContent = String(displayTotalOrders);
+                if (verifiedOrdersEl) verifiedOrdersEl.textContent = String(displayVerifiedOrders);
+                if (revenueEl) revenueEl.textContent = `৳${formatBdtPrice(displayRevenue)}`;
                 if (pkgCountEl) pkgCountEl.textContent = String(packagesCatalog.length);
 
                 const nagadInp = document.getElementById('admin-nagad-input');
@@ -3390,6 +3431,10 @@
 
         function adminRemoveOrder(orderId) {
             ordersList = ordersList.filter(o => o.orderId !== orderId);
+            const { rawTotalOrders, rawVerifiedOrders, rawRevenue } = computeRawOrderMetrics();
+            salesResetBaseline.totalOrders = Math.min(salesResetBaseline.totalOrders || 0, rawTotalOrders);
+            salesResetBaseline.verifiedOrders = Math.min(salesResetBaseline.verifiedOrders || 0, rawVerifiedOrders);
+            salesResetBaseline.revenue = Math.min(salesResetBaseline.revenue || 0, rawRevenue);
             persistState();
             updateOrderBadges();
             renderLiveOrderTracker();
@@ -3400,6 +3445,7 @@
 
         function adminClearAllOrders() {
             ordersList = [];
+            salesResetBaseline = { totalOrders: 0, verifiedOrders: 0, revenue: 0 };
             persistState();
             updateOrderBadges();
             renderLiveOrderTracker();
@@ -3727,6 +3773,9 @@
                     break;
                 case 'admin-reset-spin':
                     adminResetSpinCooldown();
+                    break;
+                case 'admin-reset-sales-counters':
+                    adminResetSalesAndOrderCounters();
                     break;
                 case 'admin-clear-orders':
                     adminClearAllOrders();
